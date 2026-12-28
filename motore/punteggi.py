@@ -10,7 +10,7 @@ stesso giorno; il punteggio è la media semplice. I pesi non sono ottimizzati su
 passato, così la prova storica resta una prova.
 """
 
-from typing import Dict
+from typing import Dict, Iterable, Optional
 
 import numpy as np
 import pandas as pd
@@ -18,6 +18,7 @@ import pandas as pd
 from motore.backtest import (
     COSTO, MIN_EVENTI, ORIZZONTI, QUOTA_SVILUPPO, aggiungi_extra, base_titolo, giudica, misura,
 )
+from motore.bilanci import INGREDIENTI_BILANCIO, ingredienti
 from motore.segnali import STORIA_MINIMA
 
 # ingrediente: +1 se è meglio alto, -1 se è meglio basso
@@ -25,7 +26,11 @@ PUNTEGGI: Dict[str, Dict[str, int]] = {
     "spinta": {"mom_12m": +1, "mom_6m": +1, "vicino_massimo": +1, "volumi": +1, "flusso": +1},
     "valore": {"da_massimo_2a": -1, "movimento_6m": -1, "oscillazione": -1, "compressione": -1, "flusso": +1},
 }
-NOMI = {"spinta": "Spinta", "valore": "Valore nascosto"}
+NOMI = {
+    "spinta": "Spinta", "valore": "Valore nascosto",
+    "bilanci": "Solo bilanci", "valore_bilanci": "Valore nascosto con i bilanci",
+}
+MIN_VOCI_BILANCIO = 3                # con meno ingredienti il titolo non ha un punteggio di bilancio
 INGREDIENTI = sorted({i for p in PUNTEGGI.values() for i in p})
 SCELTI = 20                          # quanti titoli mostra la classifica per area
 GRANDE_MOVIMENTO = 0.20
@@ -65,7 +70,27 @@ def assegna(tabella: pd.DataFrame) -> pd.DataFrame:
     return tabella
 
 
-def tabella_mensile(prezzi: Dict[str, pd.DataFrame], universo: pd.DataFrame) -> pd.DataFrame:
+def assegna_bilanci(tabella: pd.DataFrame) -> pd.DataFrame:
+    """Aggiunge "bilanci" (media dei ranghi di bilancio) e "valore_bilanci" (metà prezzi, metà bilanci)."""
+    gruppi = [tabella["area"], tabella["data"]]
+    voci = tabella[list(INGREDIENTI_BILANCIO)].where(tabella["valore"].notna())
+    ranghi = voci.groupby(gruppi).rank(pct=True)
+    for i, verso in INGREDIENTI_BILANCIO.items():
+        if verso < 0:
+            ranghi[i] = 1 - ranghi[i]
+    media = ranghi.mean(axis=1).where(ranghi.notna().sum(axis=1) >= MIN_VOCI_BILANCIO)
+    tabella["bilanci"] = media.groupby(gruppi).rank(pct=True) * 100
+    tabella["valore_bilanci"] = (tabella["valore"] + tabella["bilanci"]).groupby(gruppi).rank(pct=True) * 100
+    # Confronto alla pari: anche "valore" si classifica solo fra i titoli che hanno i bilanci.
+    for nome in ["valore", "bilanci", "valore_bilanci"]:
+        punti = tabella[nome].where(tabella["bilanci"].notna())
+        tabella[f"posto_{nome}"] = punti.groupby(gruppi).rank(ascending=False, method="first")
+    return tabella
+
+
+def tabella_mensile(
+    prezzi: Dict[str, pd.DataFrame], universo: pd.DataFrame, bilanci: Optional[Dict[str, pd.DataFrame]] = None
+) -> pd.DataFrame:
     """Una riga per titolo e mese (prima seduta dell'area), con ingredienti e rendimenti futuri."""
     info = universo.set_index("ticker")
     pezzi = []
@@ -73,6 +98,9 @@ def tabella_mensile(prezzi: Dict[str, pd.DataFrame], universo: pd.DataFrame) -> 
         if len(df) > STORIA_MINIMA:
             t = pd.concat([caratteristiche(df), base_titolo(ticker, df, info)], axis=1)
             t["uscita_3m"] = con_stop(df, ORIZZONTI["3m"])
+            if bilanci and ticker in bilanci:
+                finanziario = info.at[ticker, "settore"] == "Financials"
+                t = t.join(ingredienti(df, bilanci[ticker], finanziario))
             pezzi.append(t.rename_axis("data").reset_index())
     tutto = pd.concat(pezzi, ignore_index=True)
     # Prima seduta "vera" del mese: almeno metà dei titoli dell'area ha un prezzo.
@@ -128,9 +156,9 @@ def _errore(prove: pd.DataFrame, previste: pd.Series, soglia: float) -> float:
     return float((((prove["r_3m"] >= soglia).astype(float) - previste) ** 2).mean())
 
 
-def valuta(tabella: pd.DataFrame) -> dict:
+def valuta(tabella: pd.DataFrame, nomi: Iterable[str] = tuple(PUNTEGGI)) -> dict:
     """Prova storica dei punteggi: primi SCELTI titoli contro la media dell'area, e probabilità."""
-    validi = tabella[tabella["spinta"].notna()]
+    validi = tabella[tabella[list(nomi)].notna().all(axis=1)]
     date = np.sort(validi["data"].unique())
     taglio = pd.Timestamp(date[int(len(date) * QUOTA_SVILUPPO)])
     righe, probabilita, medie, verifica, uscite = [], {}, {}, [], []
@@ -139,7 +167,7 @@ def valuta(tabella: pd.DataFrame) -> dict:
         # Mesi in meno a cavallo del taglio, perché i tre mesi dopo non entrino nel controllo.
         prima = blocco[blocco["data"] < taglio - pd.DateOffset(months=3)]
         dopo = blocco[(blocco["data"] >= taglio) & blocco["r_3m"].notna()]
-        for p in PUNTEGGI:
+        for p in nomi:
             scelti = blocco[blocco[f"posto_{p}"] <= SCELTI]
             for o in ORIZZONTI:
                 righe.append({

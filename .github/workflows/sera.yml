@@ -6,7 +6,7 @@ on:
       comando:
         description: Cosa eseguire
         type: choice
-        options: [sera, backtest]
+        options: [sera, backtest, bilanci]
         default: sera
   schedule:
     # 21:30 UTC: le 22:30 italiane d'inverno, le 23:30 d'estate. Wall Street è già chiusa.
@@ -33,6 +33,7 @@ jobs:
       - run: python -m motore.esegui "$COMANDO"
         env:
           COMANDO: ${{ inputs.comando || 'sera' }}
+          CONTATTO_SEC: ${{ secrets.CONTATTO_SEC }}
       - name: Salva i risultati
         run: |
           git config user.name "github-actions[bot]"

@@ -16,6 +16,7 @@ import pandas as pd
 import requests
 
 COLONNE = ["open", "high", "low", "close", "volume"]
+PER_BILANCI = ["chiusura", "frazionamento"]      # facoltative: servono solo a bilanci.py
 
 
 class Fonte(Protocol):
@@ -69,6 +70,13 @@ def leggi_yahoo(risposta: dict, adesso: float) -> pd.DataFrame:
     momenti = pd.to_datetime(np.array(dati["timestamp"]) + meta.get("gmtoffset", 0), unit="s")
     df = pd.DataFrame({c: quote[c] for c in COLONNE}, index=momenti.normalize(), dtype=float)
     fattore = pd.Series(rettificati, index=df.index, dtype=float) / df["close"]
+    # Ai bilanci serve la chiusura non rettificata per i dividendi.
+    df["chiusura"] = df["close"]
+    df["frazionamento"] = 1.0
+    for s in (dati.get("events", {}).get("splits") or {}).values():
+        giorno = pd.Timestamp(s["date"] + meta.get("gmtoffset", 0), unit="s").normalize()
+        if giorno in df.index and s["denominator"] and s["numerator"]:
+            df.loc[giorno, "frazionamento"] = s["numerator"] / s["denominator"]
     for c in ["open", "high", "low", "close"]:
         df[c] = df[c] * fattore
 
@@ -96,7 +104,7 @@ def pulisci(df: pd.DataFrame) -> pd.DataFrame:
     # Alcune fonti danno massimi e minimi che non contengono apertura e chiusura.
     df["high"] = df[["open", "high", "close"]].max(axis=1)
     df["low"] = df[["open", "low", "close"]].min(axis=1)
-    return df[COLONNE]
+    return df[COLONNE + [c for c in PER_BILANCI if c in df]]
 
 
 def scarica_tutti(

@@ -3,6 +3,7 @@ esegui.py — Comandi del motore.
 
     python -m motore.esegui sera        prezzi di 3 anni, segnali delle ultime sedute e classifica
     python -m motore.esegui backtest    prezzi di 10 anni e prova storica di segnali e punteggi
+    python -m motore.esegui bilanci     prova storica dei bilanci USA (serve CONTATTO_SEC)
 """
 
 import argparse
@@ -13,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from motore import backtest, prezzi, punteggi
+from motore import backtest, bilanci, prezzi, punteggi
 from motore.segnali import SEGNALI
 
 DATI = Path(__file__).resolve().parent.parent / "dati"
@@ -57,17 +58,42 @@ def scrivi(nome: str, contenuto: dict) -> None:
     print(f"Scritto dati/{nome}")
 
 
+def prova_bilanci(tabella: dict, universo: pd.DataFrame) -> None:
+    fatti, errori = bilanci.scarica_tutti(bilanci.Sec(), universo["ticker"])
+    print(f"Bilanci scaricati: {len(fatti)} titoli, {len(errori)} senza dati: {errori}")
+    if len(errori) > MAX_MANCANTI * len(universo):
+        sys.exit("Troppi titoli senza bilanci: mi fermo senza aggiornare nulla.")
+    mensile = punteggi.assegna_bilanci(punteggi.tabella_mensile(tabella, universo, fatti))
+    voci = [*bilanci.INGREDIENTI_BILANCIO, "capitale"]
+    validi = mensile[mensile["valore"].notna()]
+    ultimi = validi[validi["data"] == validi["data"].max()].set_index("ticker")
+    with pd.option_context("display.width", 200, "display.max_columns", None, "display.max_rows", None):
+        print("Quota di titoli con ogni voce, per anno")
+        print(validi[voci].notna().groupby(validi["data"].dt.year).mean().round(2))
+        print(validi[voci].describe(percentiles=[0.01, 0.5, 0.99]).T)
+        # Controllo a occhio: valori estremi, dove si nascondono gli errori di lettura.
+        for v in ["utile_su_prezzo", "patrimonio_su_prezzo", "capitale"]:
+            ordine = ultimi[voci].sort_values(v)
+            print(pd.concat([ordine.head(6), ordine.dropna(subset=[v]).tail(6)]))
+    scrivi("bilanci.json", punteggi.valuta(mensile, ["valore", "bilanci", "valore_bilanci"]))
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="Motore di segnali e backtest")
-    p.add_argument("comando", choices=["sera", "backtest"])
+    p.add_argument("comando", choices=["sera", "backtest", "bilanci"])
     p.add_argument("--prezzi", help="file parquet già scaricato, al posto dello scarico")
     p.add_argument("--salva-prezzi", help="dove salvare i prezzi scaricati (parquet)")
     a = p.parse_args()
 
     universo = pd.read_csv(DATI / "universo.csv")
+    if a.comando == "bilanci":
+        universo = universo[universo["area"] == "USA"]
     tabella = prezzi.carica(a.prezzi) if a.prezzi else scarica(universo, 3 if a.comando == "sera" else 10)
     if a.salva_prezzi:
         prezzi.salva(tabella, a.salva_prezzi)
+    if a.comando == "bilanci":
+        prova_bilanci(tabella, universo)
+        return
     eventi = backtest.tabella_eventi(tabella, universo)
     if a.comando == "sera":
         scrivi("segnali.json", {"segnali": segnali_recenti(eventi, universo)})
