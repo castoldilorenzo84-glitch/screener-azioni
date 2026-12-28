@@ -22,4 +22,6 @@ Thumbs.db
 
 # Dati locali temporanei
 *.csv
+!dati/universo.csv
+*.parquet
 *.log

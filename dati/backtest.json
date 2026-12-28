@@ -1,0 +1,3172 @@
+{
+ "aggiornato": "2026-12-28T16:25+00:00",
+ "dal": "2017-12-21",
+ "al": "2026-12-24",
+ "controllo_dal": "2024-04-12",
+ "costo": 0.003,
+ "titoli": 781,
+ "prob_sale_media": {
+  "Europa": {
+   "1m": 0.5490739045263111,
+   "2m": 0.5653659523552046,
+   "3m": 0.5745116308561585
+  },
+  "USA": {
+   "1m": 0.5581383428854159,
+   "2m": 0.5765779485373512,
+   "3m": 0.5907501087989769
+  }
+ },
+ "risultati": [
+  {
+   "segnale": "incrocio_oro",
+   "nome": "Media 50 sopra media 200",
+   "famiglia": "Medie mobili",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 1274,
+    "mesi": 76,
+    "vantaggio": -0.006814505369430102,
+    "t": -2.333166790553436,
+    "prob_sale": 0.5259026687598116,
+    "prob_batte": 0.47331240188383045
+   },
+   "controllo": {
+    "eventi": 470,
+    "mesi": 32,
+    "vantaggio": -0.006104831053236443,
+    "t": -1.6167728108668442,
+    "prob_sale": 0.5297872340425532,
+    "prob_batte": 0.4723404255319149
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "incrocio_morte",
+   "nome": "Media 50 sotto media 200",
+   "famiglia": "Medie mobili",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 1280,
+    "mesi": 76,
+    "vantaggio": -0.003182924155467417,
+    "t": -1.0138751067517409,
+    "prob_sale": 0.57578125,
+    "prob_batte": 0.496875
+   },
+   "controllo": {
+    "eventi": 494,
+    "mesi": 32,
+    "vantaggio": -0.002732191956211473,
+    "t": -0.6102160913954776,
+    "prob_sale": 0.5647773279352226,
+    "prob_batte": 0.4352226720647773
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "sopra_media200",
+   "nome": "Prezzo torna sopra media 200",
+   "famiglia": "Medie mobili",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 7020,
+    "mesi": 76,
+    "vantaggio": -0.004090168125823573,
+    "t": -2.3422858013653505,
+    "prob_sale": 0.5478632478632479,
+    "prob_batte": 0.48162393162393163
+   },
+   "controllo": {
+    "eventi": 2704,
+    "mesi": 32,
+    "vantaggio": -0.00475695528752745,
+    "t": -2.171352852004471,
+    "prob_sale": 0.5473372781065089,
+    "prob_batte": 0.4770710059171598
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "sotto_media200",
+   "nome": "Prezzo scende sotto media 200",
+   "famiglia": "Medie mobili",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 7029,
+    "mesi": 76,
+    "vantaggio": -0.0026713415025987806,
+    "t": -1.6054734926810523,
+    "prob_sale": 0.5394793000426803,
+    "prob_batte": 0.48883198178972825
+   },
+   "controllo": {
+    "eventi": 2741,
+    "mesi": 32,
+    "vantaggio": -0.0025086227628117208,
+    "t": -1.4058542514702492,
+    "prob_sale": 0.5589201021524991,
+    "prob_batte": 0.48704852243706676
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "momentum_alto",
+   "nome": "Momentum 12 mesi nel 20% migliore",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 3584,
+    "mesi": 75,
+    "vantaggio": -0.003475755432101944,
+    "t": -1.280634071987592,
+    "prob_sale": 0.5373883928571429,
+    "prob_batte": 0.4966517857142857
+   },
+   "controllo": {
+    "eventi": 1532,
+    "mesi": 31,
+    "vantaggio": 0.006025993315078082,
+    "t": 1.4097632454753113,
+    "prob_sale": 0.5913838120104439,
+    "prob_batte": 0.564621409921671
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "momentum_basso",
+   "nome": "Momentum 12 mesi nel 20% peggiore",
+   "famiglia": "Momentum",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 3525,
+    "mesi": 75,
+    "vantaggio": -0.002514747197841699,
+    "t": -0.7030016839091116,
+    "prob_sale": 0.5202836879432624,
+    "prob_batte": 0.4879432624113475
+   },
+   "controllo": {
+    "eventi": 1508,
+    "mesi": 31,
+    "vantaggio": 0.00556836071677152,
+    "t": 1.4700701277690449,
+    "prob_sale": 0.5013262599469496,
+    "prob_batte": 0.45026525198938994
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "macd_su",
+   "nome": "MACD incrocia al rialzo",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 15600,
+    "mesi": 76,
+    "vantaggio": -0.004005897488805073,
+    "t": -4.618671742779361,
+    "prob_sale": 0.5528205128205128,
+    "prob_batte": 0.49006410256410254
+   },
+   "controllo": {
+    "eventi": 7039,
+    "mesi": 32,
+    "vantaggio": -0.0038001211181375224,
+    "t": -4.409147551126803,
+    "prob_sale": 0.5459582327035091,
+    "prob_batte": 0.483875550504333
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "macd_giu",
+   "nome": "MACD incrocia al ribasso",
+   "famiglia": "Momentum",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 15614,
+    "mesi": 76,
+    "vantaggio": -0.002772773174541058,
+    "t": -3.482564280448142,
+    "prob_sale": 0.5291405149225055,
+    "prob_batte": 0.4922505443832458
+   },
+   "controllo": {
+    "eventi": 7086,
+    "mesi": 32,
+    "vantaggio": -0.0035655240319766375,
+    "t": -2.7328904393843274,
+    "prob_sale": 0.5496754163138583,
+    "prob_batte": 0.5039514535704206
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "massimo_52s",
+   "nome": "Nuovo massimo a 52 settimane",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 2215,
+    "mesi": 76,
+    "vantaggio": -0.0046352056316925185,
+    "t": -1.9903301980195607,
+    "prob_sale": 0.5435665914221219,
+    "prob_batte": 0.5051918735891647
+   },
+   "controllo": {
+    "eventi": 1136,
+    "mesi": 32,
+    "vantaggio": -0.0004996655913639107,
+    "t": -0.18500527556006055,
+    "prob_sale": 0.5598591549295775,
+    "prob_batte": 0.511443661971831
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "rsi_esce_ipervenduto",
+   "nome": "RSI risale sopra 30",
+   "famiglia": "RSI",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 4694,
+    "mesi": 75,
+    "vantaggio": -0.0011597525030672224,
+    "t": -0.416592216533405,
+    "prob_sale": 0.5813804857264593,
+    "prob_batte": 0.49914784831700043
+   },
+   "controllo": {
+    "eventi": 1994,
+    "mesi": 32,
+    "vantaggio": -0.006976883681596928,
+    "t": -2.17331276184966,
+    "prob_sale": 0.59679037111334,
+    "prob_batte": 0.4618856569709127
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "rsi_esce_ipercomprato",
+   "nome": "RSI scende sotto 70",
+   "famiglia": "RSI",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 7035,
+    "mesi": 76,
+    "vantaggio": -0.0008202913981468509,
+    "t": -0.3917618722787094,
+    "prob_sale": 0.5215351812366738,
+    "prob_batte": 0.4987917555081734
+   },
+   "controllo": {
+    "eventi": 3541,
+    "mesi": 32,
+    "vantaggio": -0.004230883090400277,
+    "t": -1.7170503916605466,
+    "prob_sale": 0.5436317424456368,
+    "prob_batte": 0.5176503812482349
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "volume_acquisto",
+   "nome": "Volume doppio in giornata positiva",
+   "famiglia": "Volumi",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 7311,
+    "mesi": 75,
+    "vantaggio": -0.004692205718652311,
+    "t": -3.2342478238856884,
+    "prob_sale": 0.5270140883600055,
+    "prob_batte": 0.48474900834359186
+   },
+   "controllo": {
+    "eventi": 3643,
+    "mesi": 32,
+    "vantaggio": -0.0009070196512825654,
+    "t": -0.48262394886036153,
+    "prob_sale": 0.5531155640955256,
+    "prob_batte": 0.49547076585231953
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "volume_vendita",
+   "nome": "Volume doppio in giornata negativa",
+   "famiglia": "Volumi",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 8887,
+    "mesi": 76,
+    "vantaggio": -0.003594046238822577,
+    "t": -3.098743066979836,
+    "prob_sale": 0.5287498593451109,
+    "prob_batte": 0.49780578372904244
+   },
+   "controllo": {
+    "eventi": 4331,
+    "mesi": 32,
+    "vantaggio": -0.004612092106211859,
+    "t": -2.53589502557889,
+    "prob_sale": 0.5742322789194182,
+    "prob_batte": 0.49619025629184943
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "flusso_su",
+   "nome": "Flusso di denaro (CMF) diventa positivo",
+   "famiglia": "Volumi",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 18478,
+    "mesi": 76,
+    "vantaggio": -0.002123825600863817,
+    "t": -2.5307813567843205,
+    "prob_sale": 0.554767832016452,
+    "prob_batte": 0.4943175668362377
+   },
+   "controllo": {
+    "eventi": 7934,
+    "mesi": 32,
+    "vantaggio": -0.0045766152417957996,
+    "t": -4.652517989473726,
+    "prob_sale": 0.5409629442903958,
+    "prob_batte": 0.48638769851273
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "flusso_giu",
+   "nome": "Flusso di denaro (CMF) diventa negativo",
+   "famiglia": "Volumi",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 18464,
+    "mesi": 76,
+    "vantaggio": -0.003560197496940682,
+    "t": -4.17283237474546,
+    "prob_sale": 0.5407279029462738,
+    "prob_batte": 0.4927426343154246
+   },
+   "controllo": {
+    "eventi": 7966,
+    "mesi": 32,
+    "vantaggio": -0.002593111767919983,
+    "t": -2.8798141263165187,
+    "prob_sale": 0.5559879487823248,
+    "prob_batte": 0.4903339191564148
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "martello",
+   "nome": "Candela martello",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 4959,
+    "mesi": 76,
+    "vantaggio": -0.0015411523294783277,
+    "t": -1.0901742451215715,
+    "prob_sale": 0.569066344020972,
+    "prob_batte": 0.5057471264367817
+   },
+   "controllo": {
+    "eventi": 2227,
+    "mesi": 32,
+    "vantaggio": -0.003537013273448232,
+    "t": -1.8135919627143169,
+    "prob_sale": 0.553659631791648,
+    "prob_batte": 0.4755276156264032
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_cadente",
+   "nome": "Candela stella cadente",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 5933,
+    "mesi": 76,
+    "vantaggio": -0.0014117680236290138,
+    "t": -0.938890225018158,
+    "prob_sale": 0.5305916062700151,
+    "prob_batte": 0.49165683465363225
+   },
+   "controllo": {
+    "eventi": 2747,
+    "mesi": 32,
+    "vantaggio": -0.0019344041370159479,
+    "t": -0.8396519237808224,
+    "prob_sale": 0.5485984710593375,
+    "prob_batte": 0.49071714597742994
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "engulfing_rialzo",
+   "nome": "Engulfing rialzista",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 5454,
+    "mesi": 76,
+    "vantaggio": -0.002468932525510842,
+    "t": -1.7213064577489636,
+    "prob_sale": 0.5753575357535754,
+    "prob_batte": 0.5053171983865054
+   },
+   "controllo": {
+    "eventi": 2498,
+    "mesi": 32,
+    "vantaggio": -0.0038307320511020274,
+    "t": -2.1689646037021024,
+    "prob_sale": 0.5696557245796637,
+    "prob_batte": 0.48638911128903123
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "engulfing_ribasso",
+   "nome": "Engulfing ribassista",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 8128,
+    "mesi": 76,
+    "vantaggio": -0.0022613828703630726,
+    "t": -3.092080647150095,
+    "prob_sale": 0.531619094488189,
+    "prob_batte": 0.49593996062992124
+   },
+   "controllo": {
+    "eventi": 3504,
+    "mesi": 32,
+    "vantaggio": -0.002151375348497224,
+    "t": -1.3182380348181548,
+    "prob_sale": 0.5308219178082192,
+    "prob_batte": 0.492865296803653
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_mattino",
+   "nome": "Stella del mattino",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 3445,
+    "mesi": 76,
+    "vantaggio": -0.004907062038676048,
+    "t": -2.648271654297272,
+    "prob_sale": 0.532656023222061,
+    "prob_batte": 0.4737300435413643
+   },
+   "controllo": {
+    "eventi": 1460,
+    "mesi": 32,
+    "vantaggio": -0.004647414505384968,
+    "t": -1.5646142799871003,
+    "prob_sale": 0.5417808219178082,
+    "prob_batte": 0.47328767123287674
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_sera",
+   "nome": "Stella della sera",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 3549,
+    "mesi": 76,
+    "vantaggio": 0.0003209828311730938,
+    "t": 0.18750708479493616,
+    "prob_sale": 0.5373344604113834,
+    "prob_batte": 0.48520710059171596
+   },
+   "controllo": {
+    "eventi": 1587,
+    "mesi": 32,
+    "vantaggio": -0.003230799842920819,
+    "t": -1.290765495889567,
+    "prob_sale": 0.5343415248897291,
+    "prob_batte": 0.5066162570888468
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "incrocio_oro",
+   "nome": "Media 50 sopra media 200",
+   "famiglia": "Medie mobili",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 1256,
+    "mesi": 75,
+    "vantaggio": -0.01262017324346738,
+    "t": -2.900535359192916,
+    "prob_sale": 0.5549363057324841,
+    "prob_batte": 0.4753184713375796
+   },
+   "controllo": {
+    "eventi": 456,
+    "mesi": 31,
+    "vantaggio": -0.014982014490941045,
+    "t": -2.833201266180906,
+    "prob_sale": 0.5460526315789473,
+    "prob_batte": 0.45394736842105265
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "incrocio_morte",
+   "nome": "Media 50 sotto media 200",
+   "famiglia": "Medie mobili",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 1258,
+    "mesi": 75,
+    "vantaggio": 0.0006020920714879802,
+    "t": 0.13097142591224412,
+    "prob_sale": 0.5882352941176471,
+    "prob_batte": 0.4960254372019078
+   },
+   "controllo": {
+    "eventi": 480,
+    "mesi": 31,
+    "vantaggio": -0.0006166690057769657,
+    "t": -0.13395837038938224,
+    "prob_sale": 0.6041666666666666,
+    "prob_batte": 0.48125
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "sopra_media200",
+   "nome": "Prezzo torna sopra media 200",
+   "famiglia": "Medie mobili",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 6918,
+    "mesi": 75,
+    "vantaggio": -0.005197535021462596,
+    "t": -2.0112099270073305,
+    "prob_sale": 0.5643249494073431,
+    "prob_batte": 0.4839549002601908
+   },
+   "controllo": {
+    "eventi": 2587,
+    "mesi": 31,
+    "vantaggio": -0.007112660713445271,
+    "t": -1.784729258626443,
+    "prob_sale": 0.5523772709702358,
+    "prob_batte": 0.4692694240432934
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "sotto_media200",
+   "nome": "Prezzo scende sotto media 200",
+   "famiglia": "Medie mobili",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 6947,
+    "mesi": 75,
+    "vantaggio": -0.001953435208205932,
+    "t": -0.8567035639630488,
+    "prob_sale": 0.5641284007485245,
+    "prob_batte": 0.4881243702317547
+   },
+   "controllo": {
+    "eventi": 2618,
+    "mesi": 31,
+    "vantaggio": 0.0012306536165493012,
+    "t": 0.3397062072009662,
+    "prob_sale": 0.5595874713521772,
+    "prob_batte": 0.4709702062643239
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "momentum_alto",
+   "nome": "Momentum 12 mesi nel 20% migliore",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 3532,
+    "mesi": 74,
+    "vantaggio": -0.0010588003916899094,
+    "t": -0.26223020412834314,
+    "prob_sale": 0.568233295583239,
+    "prob_batte": 0.4951868629671574
+   },
+   "controllo": {
+    "eventi": 1479,
+    "mesi": 30,
+    "vantaggio": 0.010829326706257603,
+    "t": 1.1580024667555409,
+    "prob_sale": 0.6294793779580797,
+    "prob_batte": 0.563894523326572
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "momentum_basso",
+   "nome": "Momentum 12 mesi nel 20% peggiore",
+   "famiglia": "Momentum",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 3473,
+    "mesi": 74,
+    "vantaggio": -0.0012996178944414127,
+    "t": -0.22086413054207374,
+    "prob_sale": 0.5295133890008638,
+    "prob_batte": 0.46559170745752954
+   },
+   "controllo": {
+    "eventi": 1456,
+    "mesi": 30,
+    "vantaggio": 0.011606831747972494,
+    "t": 1.3144727480827016,
+    "prob_sale": 0.49862637362637363,
+    "prob_batte": 0.4217032967032967
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "macd_su",
+   "nome": "MACD incrocia al rialzo",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 15349,
+    "mesi": 75,
+    "vantaggio": -0.003487447952431865,
+    "t": -2.685358653111335,
+    "prob_sale": 0.5651833995700045,
+    "prob_batte": 0.49286598475470716
+   },
+   "controllo": {
+    "eventi": 6892,
+    "mesi": 31,
+    "vantaggio": -0.0027547191732959775,
+    "t": -2.431496033628656,
+    "prob_sale": 0.5753047011027278,
+    "prob_batte": 0.4869413813116657
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "macd_giu",
+   "nome": "MACD incrocia al ribasso",
+   "famiglia": "Momentum",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 15399,
+    "mesi": 75,
+    "vantaggio": -0.002983502827949666,
+    "t": -3.358496361131408,
+    "prob_sale": 0.5539970127930385,
+    "prob_batte": 0.4900318202480681
+   },
+   "controllo": {
+    "eventi": 6772,
+    "mesi": 31,
+    "vantaggio": -0.0018181887673699416,
+    "t": -0.9775521058184325,
+    "prob_sale": 0.5692557590076787,
+    "prob_batte": 0.4884819846426462
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "massimo_52s",
+   "nome": "Nuovo massimo a 52 settimane",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 2165,
+    "mesi": 75,
+    "vantaggio": -0.00795947886589839,
+    "t": -1.8323839144134146,
+    "prob_sale": 0.5367205542725173,
+    "prob_batte": 0.48221709006928404
+   },
+   "controllo": {
+    "eventi": 1095,
+    "mesi": 31,
+    "vantaggio": 0.0027175277751051727,
+    "t": 0.658566302288824,
+    "prob_sale": 0.5689497716894977,
+    "prob_batte": 0.508675799086758
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "rsi_esce_ipervenduto",
+   "nome": "RSI risale sopra 30",
+   "famiglia": "RSI",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 4648,
+    "mesi": 74,
+    "vantaggio": 0.003960058596736264,
+    "t": 0.9579038028879022,
+    "prob_sale": 0.5993975903614458,
+    "prob_batte": 0.5062392426850258
+   },
+   "controllo": {
+    "eventi": 1952,
+    "mesi": 31,
+    "vantaggio": -0.0151370329722461,
+    "t": -2.897835163332626,
+    "prob_sale": 0.586577868852459,
+    "prob_batte": 0.4405737704918033
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "rsi_esce_ipercomprato",
+   "nome": "RSI scende sotto 70",
+   "famiglia": "RSI",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 6887,
+    "mesi": 75,
+    "vantaggio": 0.00034235743454613427,
+    "t": 0.11148051096891472,
+    "prob_sale": 0.5443589371279222,
+    "prob_batte": 0.49934659503412226
+   },
+   "controllo": {
+    "eventi": 3366,
+    "mesi": 31,
+    "vantaggio": -0.003110721138641779,
+    "t": -0.8113246231977235,
+    "prob_sale": 0.5606060606060606,
+    "prob_batte": 0.5005941770647653
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "volume_acquisto",
+   "nome": "Volume doppio in giornata positiva",
+   "famiglia": "Volumi",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 7127,
+    "mesi": 74,
+    "vantaggio": -0.004856592325051832,
+    "t": -2.050585710751656,
+    "prob_sale": 0.5341658481829662,
+    "prob_batte": 0.47509471025677
+   },
+   "controllo": {
+    "eventi": 3560,
+    "mesi": 31,
+    "vantaggio": 0.001376768733075328,
+    "t": 0.6335737740420199,
+    "prob_sale": 0.5789325842696629,
+    "prob_batte": 0.5014044943820225
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "volume_vendita",
+   "nome": "Volume doppio in giornata negativa",
+   "famiglia": "Volumi",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 8717,
+    "mesi": 75,
+    "vantaggio": -0.0034516172952692424,
+    "t": -2.0632250328032145,
+    "prob_sale": 0.5645290811058851,
+    "prob_batte": 0.4905357347711369
+   },
+   "controllo": {
+    "eventi": 4229,
+    "mesi": 31,
+    "vantaggio": -0.0017272261315996722,
+    "t": -0.9205911568592797,
+    "prob_sale": 0.5776779380468196,
+    "prob_batte": 0.4767084417119887
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "flusso_su",
+   "nome": "Flusso di denaro (CMF) diventa positivo",
+   "famiglia": "Volumi",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 18219,
+    "mesi": 75,
+    "vantaggio": -0.0019061340900034507,
+    "t": -1.471263893270014,
+    "prob_sale": 0.5654536472912893,
+    "prob_batte": 0.49607552555024975
+   },
+   "controllo": {
+    "eventi": 7705,
+    "mesi": 31,
+    "vantaggio": -0.00215544032584217,
+    "t": -1.0715224286016385,
+    "prob_sale": 0.5776768332251785,
+    "prob_batte": 0.4925373134328358
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "flusso_giu",
+   "nome": "Flusso di denaro (CMF) diventa negativo",
+   "famiglia": "Volumi",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 18264,
+    "mesi": 75,
+    "vantaggio": -0.0037834622306518297,
+    "t": -3.549016536460324,
+    "prob_sale": 0.5592969776609724,
+    "prob_batte": 0.4940867279894875
+   },
+   "controllo": {
+    "eventi": 7694,
+    "mesi": 31,
+    "vantaggio": -0.003872927071056154,
+    "t": -1.8152914970168834,
+    "prob_sale": 0.5738237587730699,
+    "prob_batte": 0.48843254484013515
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "martello",
+   "nome": "Candela martello",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 4896,
+    "mesi": 75,
+    "vantaggio": -0.00034236480838612275,
+    "t": -0.14711223644929142,
+    "prob_sale": 0.5692401960784313,
+    "prob_batte": 0.49611928104575165
+   },
+   "controllo": {
+    "eventi": 2193,
+    "mesi": 31,
+    "vantaggio": -0.004015595814127851,
+    "t": -1.517880135350399,
+    "prob_sale": 0.583219334245326,
+    "prob_batte": 0.4774281805745554
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_cadente",
+   "nome": "Candela stella cadente",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 5853,
+    "mesi": 75,
+    "vantaggio": -0.0014840558694402572,
+    "t": -0.7016565179571123,
+    "prob_sale": 0.5460447633692124,
+    "prob_batte": 0.49410558687852385
+   },
+   "controllo": {
+    "eventi": 2625,
+    "mesi": 31,
+    "vantaggio": -0.0013546064153778636,
+    "t": -0.3811144758697772,
+    "prob_sale": 0.5577142857142857,
+    "prob_batte": 0.4826666666666667
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "engulfing_rialzo",
+   "nome": "Engulfing rialzista",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 5370,
+    "mesi": 75,
+    "vantaggio": -0.00035498506466430726,
+    "t": -0.24774048102540522,
+    "prob_sale": 0.5884543761638734,
+    "prob_batte": 0.5029795158286778
+   },
+   "controllo": {
+    "eventi": 2425,
+    "mesi": 31,
+    "vantaggio": -0.0030210662202632926,
+    "t": -1.1477685204581178,
+    "prob_sale": 0.5847422680412371,
+    "prob_batte": 0.4828865979381443
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "engulfing_ribasso",
+   "nome": "Engulfing ribassista",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 8023,
+    "mesi": 75,
+    "vantaggio": -0.001402450982673932,
+    "t": -1.2429494942523682,
+    "prob_sale": 0.5537828742365699,
+    "prob_batte": 0.4919606132369438
+   },
+   "controllo": {
+    "eventi": 3381,
+    "mesi": 31,
+    "vantaggio": -0.0009134153153978305,
+    "t": -0.4437715980049555,
+    "prob_sale": 0.5445134575569358,
+    "prob_batte": 0.4850635906536528
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_mattino",
+   "nome": "Stella del mattino",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 3402,
+    "mesi": 75,
+    "vantaggio": -0.00411472142513236,
+    "t": -1.8877987873156963,
+    "prob_sale": 0.5537918871252204,
+    "prob_batte": 0.49235743680188127
+   },
+   "controllo": {
+    "eventi": 1428,
+    "mesi": 31,
+    "vantaggio": -0.005385301710412469,
+    "t": -1.3595859871972173,
+    "prob_sale": 0.5630252100840336,
+    "prob_batte": 0.48599439775910364
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_sera",
+   "nome": "Stella della sera",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 3488,
+    "mesi": 75,
+    "vantaggio": 0.0011895254657002035,
+    "t": 0.559337058363215,
+    "prob_sale": 0.5470183486238532,
+    "prob_batte": 0.4919724770642202
+   },
+   "controllo": {
+    "eventi": 1537,
+    "mesi": 31,
+    "vantaggio": -0.004978684903691328,
+    "t": -1.9469627417835473,
+    "prob_sale": 0.5582303188028627,
+    "prob_batte": 0.5107351984385166
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "incrocio_oro",
+   "nome": "Media 50 sopra media 200",
+   "famiglia": "Medie mobili",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 1237,
+    "mesi": 74,
+    "vantaggio": -0.0172197136768238,
+    "t": -3.283871279248543,
+    "prob_sale": 0.5594179466451091,
+    "prob_batte": 0.4874696847210994
+   },
+   "controllo": {
+    "eventi": 446,
+    "mesi": 30,
+    "vantaggio": -0.015517941093822188,
+    "t": -1.7731967584481383,
+    "prob_sale": 0.5358744394618834,
+    "prob_batte": 0.4484304932735426
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "incrocio_morte",
+   "nome": "Media 50 sotto media 200",
+   "famiglia": "Medie mobili",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 1253,
+    "mesi": 74,
+    "vantaggio": 0.0006075187738709724,
+    "t": 0.10077583251955215,
+    "prob_sale": 0.581803671189146,
+    "prob_batte": 0.48124501197126895
+   },
+   "controllo": {
+    "eventi": 457,
+    "mesi": 30,
+    "vantaggio": -0.00113114442855736,
+    "t": -0.22193604684053636,
+    "prob_sale": 0.5951859956236324,
+    "prob_batte": 0.474835886214442
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "sopra_media200",
+   "nome": "Prezzo torna sopra media 200",
+   "famiglia": "Medie mobili",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 6815,
+    "mesi": 74,
+    "vantaggio": -0.006177024534925533,
+    "t": -1.9030698698691124,
+    "prob_sale": 0.5661041819515774,
+    "prob_batte": 0.4780630961115187
+   },
+   "controllo": {
+    "eventi": 2476,
+    "mesi": 30,
+    "vantaggio": -0.007948791138608201,
+    "t": -1.5878936853478725,
+    "prob_sale": 0.5638126009693053,
+    "prob_batte": 0.47495961227786754
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "sotto_media200",
+   "nome": "Prezzo scende sotto media 200",
+   "famiglia": "Medie mobili",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 6828,
+    "mesi": 74,
+    "vantaggio": -0.0011730805429432385,
+    "t": -0.345111067668305,
+    "prob_sale": 0.5716168717047452,
+    "prob_batte": 0.4882835383714118
+   },
+   "controllo": {
+    "eventi": 2507,
+    "mesi": 30,
+    "vantaggio": 0.0018767507778009681,
+    "t": 0.39008126401135035,
+    "prob_sale": 0.5791783007578779,
+    "prob_batte": 0.4694854407658556
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "momentum_alto",
+   "nome": "Momentum 12 mesi nel 20% migliore",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 3480,
+    "mesi": 73,
+    "vantaggio": 0.0036607366164706128,
+    "t": 0.6073417092193779,
+    "prob_sale": 0.575,
+    "prob_batte": 0.503448275862069
+   },
+   "controllo": {
+    "eventi": 1425,
+    "mesi": 29,
+    "vantaggio": 0.02274163638795259,
+    "t": 1.7772371871610955,
+    "prob_sale": 0.6484210526315789,
+    "prob_batte": 0.5564912280701755
+   },
+   "giudizio": "debole"
+  },
+  {
+   "segnale": "momentum_basso",
+   "nome": "Momentum 12 mesi nel 20% peggiore",
+   "famiglia": "Momentum",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 3421,
+    "mesi": 73,
+    "vantaggio": 0.0007935168890983268,
+    "t": 0.08558690644999023,
+    "prob_sale": 0.530254311604794,
+    "prob_batte": 0.47734580532008186
+   },
+   "controllo": {
+    "eventi": 1403,
+    "mesi": 29,
+    "vantaggio": 0.02138787524130735,
+    "t": 1.5848183621879925,
+    "prob_sale": 0.5010691375623664,
+    "prob_batte": 0.41696364932287955
+   },
+   "giudizio": "debole"
+  },
+  {
+   "segnale": "macd_su",
+   "nome": "MACD incrocia al rialzo",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 15116,
+    "mesi": 74,
+    "vantaggio": -0.005053480552383194,
+    "t": -2.8496962577620395,
+    "prob_sale": 0.5625165387668696,
+    "prob_batte": 0.4840566287377613
+   },
+   "controllo": {
+    "eventi": 6674,
+    "mesi": 30,
+    "vantaggio": -0.002454092379462403,
+    "t": -2.1053381631593164,
+    "prob_sale": 0.5900509439616421,
+    "prob_batte": 0.49100988912196586
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "macd_giu",
+   "nome": "MACD incrocia al ribasso",
+   "famiglia": "Momentum",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 15211,
+    "mesi": 74,
+    "vantaggio": -0.0013908622623063165,
+    "t": -1.0542476105593876,
+    "prob_sale": 0.562882124778121,
+    "prob_batte": 0.48918545789231477
+   },
+   "controllo": {
+    "eventi": 6614,
+    "mesi": 30,
+    "vantaggio": -0.0028487415821955137,
+    "t": -1.4518838369690195,
+    "prob_sale": 0.5916238282431207,
+    "prob_batte": 0.49425461143029936
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "massimo_52s",
+   "nome": "Nuovo massimo a 52 settimane",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 2125,
+    "mesi": 74,
+    "vantaggio": -0.010894815920078842,
+    "t": -1.8661894281415925,
+    "prob_sale": 0.5378823529411765,
+    "prob_batte": 0.48
+   },
+   "controllo": {
+    "eventi": 1062,
+    "mesi": 30,
+    "vantaggio": 0.003688977758529882,
+    "t": 0.6807174722306336,
+    "prob_sale": 0.5856873822975518,
+    "prob_batte": 0.5169491525423728
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "rsi_esce_ipervenduto",
+   "nome": "RSI risale sopra 30",
+   "famiglia": "RSI",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 4578,
+    "mesi": 73,
+    "vantaggio": 0.0030633866707695354,
+    "t": 0.503385246764613,
+    "prob_sale": 0.6203582350371342,
+    "prob_batte": 0.48623853211009177
+   },
+   "controllo": {
+    "eventi": 1845,
+    "mesi": 30,
+    "vantaggio": -0.01941643473922453,
+    "t": -2.378220091555254,
+    "prob_sale": 0.5951219512195122,
+    "prob_batte": 0.42872628726287265
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "rsi_esce_ipercomprato",
+   "nome": "RSI scende sotto 70",
+   "famiglia": "RSI",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 6775,
+    "mesi": 74,
+    "vantaggio": 0.0007913924063899259,
+    "t": 0.2813309891450489,
+    "prob_sale": 0.548929889298893,
+    "prob_batte": 0.4913653136531365
+   },
+   "controllo": {
+    "eventi": 3293,
+    "mesi": 30,
+    "vantaggio": -0.0038197999124026847,
+    "t": -0.7930511424162962,
+    "prob_sale": 0.588521105375038,
+    "prob_batte": 0.5095657455208017
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "volume_acquisto",
+   "nome": "Volume doppio in giornata positiva",
+   "famiglia": "Volumi",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 7007,
+    "mesi": 73,
+    "vantaggio": -0.006254921015243812,
+    "t": -2.3246437274899385,
+    "prob_sale": 0.5417439703153989,
+    "prob_batte": 0.4713857571000428
+   },
+   "controllo": {
+    "eventi": 3493,
+    "mesi": 30,
+    "vantaggio": 0.0018798113672980209,
+    "t": 0.6784178008348398,
+    "prob_sale": 0.5969081019181219,
+    "prob_batte": 0.5021471514457486
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "volume_vendita",
+   "nome": "Volume doppio in giornata negativa",
+   "famiglia": "Volumi",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 8586,
+    "mesi": 74,
+    "vantaggio": -0.004456417797310811,
+    "t": -2.4220872304707797,
+    "prob_sale": 0.5772187281621244,
+    "prob_batte": 0.4903331003959935
+   },
+   "controllo": {
+    "eventi": 4148,
+    "mesi": 30,
+    "vantaggio": -0.0027285949397902773,
+    "t": -1.2339776146941037,
+    "prob_sale": 0.6123432979749277,
+    "prob_batte": 0.48939247830279653
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "flusso_su",
+   "nome": "Flusso di denaro (CMF) diventa positivo",
+   "famiglia": "Volumi",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 17956,
+    "mesi": 74,
+    "vantaggio": -0.00347869773682023,
+    "t": -3.2218181555183016,
+    "prob_sale": 0.5664401871240811,
+    "prob_batte": 0.48240142570728445
+   },
+   "controllo": {
+    "eventi": 7455,
+    "mesi": 30,
+    "vantaggio": -0.003539394570287413,
+    "t": -1.4711408560793697,
+    "prob_sale": 0.5759892689470154,
+    "prob_batte": 0.4857142857142857
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "flusso_giu",
+   "nome": "Flusso di denaro (CMF) diventa negativo",
+   "famiglia": "Volumi",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 17997,
+    "mesi": 74,
+    "vantaggio": -0.0027859199621950285,
+    "t": -2.9312743735356688,
+    "prob_sale": 0.5623715063621715,
+    "prob_batte": 0.4855253653386676
+   },
+   "controllo": {
+    "eventi": 7531,
+    "mesi": 30,
+    "vantaggio": -0.0036438010783599577,
+    "t": -1.3107637502262186,
+    "prob_sale": 0.591289337405391,
+    "prob_batte": 0.4869207276590094
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "martello",
+   "nome": "Candela martello",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 4820,
+    "mesi": 74,
+    "vantaggio": -5.587767460154239e-05,
+    "t": -0.018852655984315056,
+    "prob_sale": 0.5807053941908714,
+    "prob_batte": 0.4975103734439834
+   },
+   "controllo": {
+    "eventi": 2132,
+    "mesi": 30,
+    "vantaggio": -0.005733597109022506,
+    "t": -1.9470426482041039,
+    "prob_sale": 0.5787992495309568,
+    "prob_batte": 0.4695121951219512
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_cadente",
+   "nome": "Candela stella cadente",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 5758,
+    "mesi": 74,
+    "vantaggio": -0.0024651600420364296,
+    "t": -0.9345311485948693,
+    "prob_sale": 0.5562695380340396,
+    "prob_batte": 0.49600555748523795
+   },
+   "controllo": {
+    "eventi": 2541,
+    "mesi": 30,
+    "vantaggio": 0.0031794636457757046,
+    "t": 0.5793957592243077,
+    "prob_sale": 0.5493900039354584,
+    "prob_batte": 0.4624163715072806
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "engulfing_rialzo",
+   "nome": "Engulfing rialzista",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 5306,
+    "mesi": 74,
+    "vantaggio": -0.0030471199930106724,
+    "t": -1.6449353665053614,
+    "prob_sale": 0.5861289106671692,
+    "prob_batte": 0.49189596683000375
+   },
+   "controllo": {
+    "eventi": 2357,
+    "mesi": 30,
+    "vantaggio": -0.008345390497069557,
+    "t": -2.0349765124455117,
+    "prob_sale": 0.5867628341111583,
+    "prob_batte": 0.4705133644463301
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "engulfing_ribasso",
+   "nome": "Engulfing ribassista",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 7904,
+    "mesi": 74,
+    "vantaggio": -0.0028438416459840832,
+    "t": -1.8794238957260274,
+    "prob_sale": 0.562753036437247,
+    "prob_batte": 0.4889929149797571
+   },
+   "controllo": {
+    "eventi": 3301,
+    "mesi": 30,
+    "vantaggio": -0.00013091404476222405,
+    "t": -0.058429653666955364,
+    "prob_sale": 0.5649803089972736,
+    "prob_batte": 0.4877309906089064
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_mattino",
+   "nome": "Stella del mattino",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 3348,
+    "mesi": 74,
+    "vantaggio": -0.0012345068831357158,
+    "t": -0.5599720167928738,
+    "prob_sale": 0.5627240143369175,
+    "prob_batte": 0.49910394265232977
+   },
+   "controllo": {
+    "eventi": 1351,
+    "mesi": 30,
+    "vantaggio": -0.0024971387586019593,
+    "t": -0.5865901092383509,
+    "prob_sale": 0.5899333826794967,
+    "prob_batte": 0.47816432272390824
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_sera",
+   "nome": "Stella della sera",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "Europa",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 3451,
+    "mesi": 74,
+    "vantaggio": -0.00018305474562658878,
+    "t": -0.08406528310678216,
+    "prob_sale": 0.5517241379310345,
+    "prob_batte": 0.4902926687916546
+   },
+   "controllo": {
+    "eventi": 1502,
+    "mesi": 30,
+    "vantaggio": -0.0053031210306195235,
+    "t": -1.4199810304621392,
+    "prob_sale": 0.5712383488681758,
+    "prob_batte": 0.4980026631158455
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "incrocio_oro",
+   "nome": "Media 50 sopra media 200",
+   "famiglia": "Medie mobili",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 2001,
+    "mesi": 75,
+    "vantaggio": -0.005143759449928676,
+    "t": -1.8138632665187808,
+    "prob_sale": 0.5632183908045977,
+    "prob_batte": 0.49225387306346824
+   },
+   "controllo": {
+    "eventi": 868,
+    "mesi": 32,
+    "vantaggio": -0.008445060667567904,
+    "t": -1.6272586600708712,
+    "prob_sale": 0.5529953917050692,
+    "prob_batte": 0.5023041474654378
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "incrocio_morte",
+   "nome": "Media 50 sotto media 200",
+   "famiglia": "Medie mobili",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 2014,
+    "mesi": 75,
+    "vantaggio": -0.004690305296006631,
+    "t": -1.680867974620729,
+    "prob_sale": 0.6032770605759682,
+    "prob_batte": 0.4955312810327706
+   },
+   "controllo": {
+    "eventi": 1008,
+    "mesi": 32,
+    "vantaggio": -0.005236079203575186,
+    "t": -1.4886755111708074,
+    "prob_sale": 0.6021825396825397,
+    "prob_batte": 0.5109126984126984
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "sopra_media200",
+   "nome": "Prezzo torna sopra media 200",
+   "famiglia": "Medie mobili",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 11239,
+    "mesi": 75,
+    "vantaggio": -0.0038460863472895256,
+    "t": -2.1430172508259453,
+    "prob_sale": 0.5734495951597117,
+    "prob_batte": 0.494794910579233
+   },
+   "controllo": {
+    "eventi": 5533,
+    "mesi": 32,
+    "vantaggio": -0.0057398068905441454,
+    "t": -3.6413997083181733,
+    "prob_sale": 0.5393095969636725,
+    "prob_batte": 0.4717151635640701
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "sotto_media200",
+   "nome": "Prezzo scende sotto media 200",
+   "famiglia": "Medie mobili",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 11243,
+    "mesi": 76,
+    "vantaggio": -0.004130803582046911,
+    "t": -1.978660756345367,
+    "prob_sale": 0.5437160900115627,
+    "prob_batte": 0.4836787334341368
+   },
+   "controllo": {
+    "eventi": 5653,
+    "mesi": 32,
+    "vantaggio": -0.0023356713661554554,
+    "t": -1.4769014447185516,
+    "prob_sale": 0.5460817265168937,
+    "prob_batte": 0.4732000707588891
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "momentum_alto",
+   "nome": "Momentum 12 mesi nel 20% migliore",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 6159,
+    "mesi": 75,
+    "vantaggio": -0.005557378063254437,
+    "t": -1.9968726646818298,
+    "prob_sale": 0.551063484331872,
+    "prob_batte": 0.47426530280889756
+   },
+   "controllo": {
+    "eventi": 2930,
+    "mesi": 31,
+    "vantaggio": 0.0010051357393231388,
+    "t": 0.1584257799258637,
+    "prob_sale": 0.5488054607508532,
+    "prob_batte": 0.4880546075085324
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "momentum_basso",
+   "nome": "Momentum 12 mesi nel 20% peggiore",
+   "famiglia": "Momentum",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 6095,
+    "mesi": 75,
+    "vantaggio": -0.007445025282850684,
+    "t": -2.0431584404706693,
+    "prob_sale": 0.5593109105824446,
+    "prob_batte": 0.503363412633306
+   },
+   "controllo": {
+    "eventi": 2904,
+    "mesi": 31,
+    "vantaggio": -0.0014822602089986905,
+    "t": -0.4286777547332866,
+    "prob_sale": 0.5457988980716253,
+    "prob_batte": 0.48174931129476584
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "macd_su",
+   "nome": "MACD incrocia al rialzo",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 25041,
+    "mesi": 76,
+    "vantaggio": -0.004039781072782608,
+    "t": -2.9701515220542616,
+    "prob_sale": 0.5748172996286091,
+    "prob_batte": 0.495707040453656
+   },
+   "controllo": {
+    "eventi": 12560,
+    "mesi": 32,
+    "vantaggio": -0.0040027210267301215,
+    "t": -2.6946058336846814,
+    "prob_sale": 0.5451433121019108,
+    "prob_batte": 0.47659235668789807
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "macd_giu",
+   "nome": "MACD incrocia al ribasso",
+   "famiglia": "Momentum",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 24959,
+    "mesi": 76,
+    "vantaggio": -0.002871414562153543,
+    "t": -3.2758880766260954,
+    "prob_sale": 0.5414880403862334,
+    "prob_batte": 0.4897632116671341
+   },
+   "controllo": {
+    "eventi": 12593,
+    "mesi": 32,
+    "vantaggio": -0.004274700962515969,
+    "t": -2.790361610682758,
+    "prob_sale": 0.5503851345985865,
+    "prob_batte": 0.4889224172159136
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "massimo_52s",
+   "nome": "Nuovo massimo a 52 settimane",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 4013,
+    "mesi": 76,
+    "vantaggio": -0.006278329837494439,
+    "t": -2.6136706633069804,
+    "prob_sale": 0.5551956142536756,
+    "prob_batte": 0.47296287067032144
+   },
+   "controllo": {
+    "eventi": 1955,
+    "mesi": 32,
+    "vantaggio": -0.004209222354222197,
+    "t": -1.0771003617338282,
+    "prob_sale": 0.5386189258312021,
+    "prob_batte": 0.4925831202046036
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "rsi_esce_ipervenduto",
+   "nome": "RSI risale sopra 30",
+   "famiglia": "RSI",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 7109,
+    "mesi": 76,
+    "vantaggio": 0.0036983584290623925,
+    "t": 0.9934437371122097,
+    "prob_sale": 0.6228724152482769,
+    "prob_batte": 0.5024616683077788
+   },
+   "controllo": {
+    "eventi": 3553,
+    "mesi": 32,
+    "vantaggio": -0.00509069952414209,
+    "t": -1.126850702641722,
+    "prob_sale": 0.5859836757669575,
+    "prob_batte": 0.48325358851674644
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "rsi_esce_ipercomprato",
+   "nome": "RSI scende sotto 70",
+   "famiglia": "RSI",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 12284,
+    "mesi": 76,
+    "vantaggio": 0.0014991483664677722,
+    "t": 0.5201893094438778,
+    "prob_sale": 0.5269456203191143,
+    "prob_batte": 0.4864864864864865
+   },
+   "controllo": {
+    "eventi": 5928,
+    "mesi": 32,
+    "vantaggio": -0.002670309075295737,
+    "t": -0.775076047587027,
+    "prob_sale": 0.5516194331983806,
+    "prob_batte": 0.5143387314439946
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "volume_acquisto",
+   "nome": "Volume doppio in giornata positiva",
+   "famiglia": "Volumi",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 8170,
+    "mesi": 75,
+    "vantaggio": -0.0073123900233279795,
+    "t": -5.031052482279267,
+    "prob_sale": 0.5522643818849449,
+    "prob_batte": 0.4791921664626683
+   },
+   "controllo": {
+    "eventi": 4749,
+    "mesi": 32,
+    "vantaggio": -0.004988657918012917,
+    "t": -2.91859597107979,
+    "prob_sale": 0.5670667508949252,
+    "prob_batte": 0.46873025900189513
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "volume_vendita",
+   "nome": "Volume doppio in giornata negativa",
+   "famiglia": "Volumi",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 10401,
+    "mesi": 76,
+    "vantaggio": -0.004532083266876252,
+    "t": -4.679994337237222,
+    "prob_sale": 0.5710989327949235,
+    "prob_batte": 0.4963945774444765
+   },
+   "controllo": {
+    "eventi": 5423,
+    "mesi": 32,
+    "vantaggio": -0.005274911335787233,
+    "t": -2.738465387027608,
+    "prob_sale": 0.5862068965517241,
+    "prob_batte": 0.504148995021206
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "flusso_su",
+   "nome": "Flusso di denaro (CMF) diventa positivo",
+   "famiglia": "Volumi",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 32386,
+    "mesi": 76,
+    "vantaggio": -0.0026719659382819136,
+    "t": -3.7043617239480464,
+    "prob_sale": 0.5675291792749954,
+    "prob_batte": 0.49163218674736
+   },
+   "controllo": {
+    "eventi": 15117,
+    "mesi": 32,
+    "vantaggio": -0.004196655684939206,
+    "t": -4.36417680471565,
+    "prob_sale": 0.5425679698352848,
+    "prob_batte": 0.4853476218826487
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "flusso_giu",
+   "nome": "Flusso di denaro (CMF) diventa negativo",
+   "famiglia": "Volumi",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 32239,
+    "mesi": 76,
+    "vantaggio": -0.003484160798907438,
+    "t": -5.112631862254394,
+    "prob_sale": 0.5686900958466453,
+    "prob_batte": 0.49309842116690966
+   },
+   "controllo": {
+    "eventi": 15200,
+    "mesi": 32,
+    "vantaggio": -0.0010862235220445299,
+    "t": -0.8074576967069469,
+    "prob_sale": 0.545921052631579,
+    "prob_batte": 0.4753289473684211
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "martello",
+   "nome": "Candela martello",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 6841,
+    "mesi": 75,
+    "vantaggio": 0.001117167199077622,
+    "t": 0.8825356381093447,
+    "prob_sale": 0.5686303172050869,
+    "prob_batte": 0.5015348633240754
+   },
+   "controllo": {
+    "eventi": 3486,
+    "mesi": 32,
+    "vantaggio": -0.002317567643635019,
+    "t": -1.1578353758519357,
+    "prob_sale": 0.5593803786574871,
+    "prob_batte": 0.47561675272518644
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_cadente",
+   "nome": "Candela stella cadente",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 7668,
+    "mesi": 76,
+    "vantaggio": -0.0019411626006248153,
+    "t": -1.5511960361439254,
+    "prob_sale": 0.5670318205529473,
+    "prob_batte": 0.49113197704747
+   },
+   "controllo": {
+    "eventi": 3681,
+    "mesi": 32,
+    "vantaggio": -0.0027603014677185437,
+    "t": -1.362692383827906,
+    "prob_sale": 0.5313773431132844,
+    "prob_batte": 0.49117087747894594
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "engulfing_rialzo",
+   "nome": "Engulfing rialzista",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 8705,
+    "mesi": 75,
+    "vantaggio": -0.0034209037192759473,
+    "t": -2.397318400701794,
+    "prob_sale": 0.5630097645031591,
+    "prob_batte": 0.4883400344629523
+   },
+   "controllo": {
+    "eventi": 4423,
+    "mesi": 32,
+    "vantaggio": -0.001980137556511631,
+    "t": -1.093592552554033,
+    "prob_sale": 0.5887406737508478,
+    "prob_batte": 0.49807822744743385
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "engulfing_ribasso",
+   "nome": "Engulfing ribassista",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 13125,
+    "mesi": 76,
+    "vantaggio": -0.002287462788613128,
+    "t": -2.312297734159382,
+    "prob_sale": 0.5573333333333333,
+    "prob_batte": 0.48525714285714283
+   },
+   "controllo": {
+    "eventi": 5897,
+    "mesi": 32,
+    "vantaggio": -0.0002665994733990804,
+    "t": -0.10682246368714841,
+    "prob_sale": 0.5323045616415126,
+    "prob_batte": 0.47888756995082243
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_mattino",
+   "nome": "Stella del mattino",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 5699,
+    "mesi": 76,
+    "vantaggio": -0.0055959870461453004,
+    "t": -2.608527569637991,
+    "prob_sale": 0.5629057729426216,
+    "prob_batte": 0.4902614493770837
+   },
+   "controllo": {
+    "eventi": 2598,
+    "mesi": 32,
+    "vantaggio": -0.004735532990022122,
+    "t": -1.5968691428191664,
+    "prob_sale": 0.5334872979214781,
+    "prob_batte": 0.45958429561200925
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_sera",
+   "nome": "Stella della sera",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 5929,
+    "mesi": 76,
+    "vantaggio": -0.001685167473544692,
+    "t": -1.1893950098240522,
+    "prob_sale": 0.5478158205430933,
+    "prob_batte": 0.4865913307471749
+   },
+   "controllo": {
+    "eventi": 2948,
+    "mesi": 32,
+    "vantaggio": -0.0030670108425584616,
+    "t": -1.7402063781615789,
+    "prob_sale": 0.5407055630936228,
+    "prob_batte": 0.48202170963364993
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "incrocio_oro",
+   "nome": "Media 50 sopra media 200",
+   "famiglia": "Medie mobili",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 1981,
+    "mesi": 74,
+    "vantaggio": -0.007912610472811997,
+    "t": -1.339798726931481,
+    "prob_sale": 0.5845532559313478,
+    "prob_batte": 0.49823321554770317
+   },
+   "controllo": {
+    "eventi": 841,
+    "mesi": 31,
+    "vantaggio": -0.0134429752474259,
+    "t": -1.763776645785078,
+    "prob_sale": 0.5291319857312723,
+    "prob_batte": 0.4589774078478002
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "incrocio_morte",
+   "nome": "Media 50 sotto media 200",
+   "famiglia": "Medie mobili",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 1997,
+    "mesi": 74,
+    "vantaggio": -0.0034743778441227477,
+    "t": -0.7196367798816862,
+    "prob_sale": 0.6389584376564847,
+    "prob_batte": 0.49323985978968454
+   },
+   "controllo": {
+    "eventi": 958,
+    "mesi": 31,
+    "vantaggio": -0.009416520704632237,
+    "t": -1.4084326758947798,
+    "prob_sale": 0.6221294363256785,
+    "prob_batte": 0.5271398747390397
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "sopra_media200",
+   "nome": "Prezzo torna sopra media 200",
+   "famiglia": "Medie mobili",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 11083,
+    "mesi": 74,
+    "vantaggio": -0.00479090705636685,
+    "t": -1.5064941551672728,
+    "prob_sale": 0.581431020481819,
+    "prob_batte": 0.48263105657313005
+   },
+   "controllo": {
+    "eventi": 5243,
+    "mesi": 31,
+    "vantaggio": -0.006371921662255604,
+    "t": -3.1547970137061774,
+    "prob_sale": 0.5573145145908831,
+    "prob_batte": 0.4602326912073241
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "sotto_media200",
+   "nome": "Prezzo scende sotto media 200",
+   "famiglia": "Medie mobili",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 11121,
+    "mesi": 75,
+    "vantaggio": -0.0039951107470474825,
+    "t": -1.2159591863245358,
+    "prob_sale": 0.5837604531966549,
+    "prob_batte": 0.4822408056829422
+   },
+   "controllo": {
+    "eventi": 5338,
+    "mesi": 31,
+    "vantaggio": -0.0013834690286872288,
+    "t": -0.6056169953756663,
+    "prob_sale": 0.5719370550768078,
+    "prob_batte": 0.4638441363806669
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "momentum_alto",
+   "nome": "Momentum 12 mesi nel 20% migliore",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 6069,
+    "mesi": 74,
+    "vantaggio": -0.004454949481871429,
+    "t": -0.968236840081355,
+    "prob_sale": 0.563684297248311,
+    "prob_batte": 0.47635524798154555
+   },
+   "controllo": {
+    "eventi": 2831,
+    "mesi": 30,
+    "vantaggio": 0.0012432331978062302,
+    "t": 0.12743226651201633,
+    "prob_sale": 0.5464500176616037,
+    "prob_batte": 0.4669728011303426
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "momentum_basso",
+   "nome": "Momentum 12 mesi nel 20% peggiore",
+   "famiglia": "Momentum",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 6006,
+    "mesi": 74,
+    "vantaggio": -0.00929598340922308,
+    "t": -1.5531036821332758,
+    "prob_sale": 0.5830835830835831,
+    "prob_batte": 0.5044955044955045
+   },
+   "controllo": {
+    "eventi": 2805,
+    "mesi": 30,
+    "vantaggio": -0.0024059982243677808,
+    "t": -0.46319001940501914,
+    "prob_sale": 0.5518716577540107,
+    "prob_batte": 0.47593582887700536
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "macd_su",
+   "nome": "MACD incrocia al rialzo",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 24678,
+    "mesi": 75,
+    "vantaggio": -0.0030218817628330672,
+    "t": -2.460244935638304,
+    "prob_sale": 0.5854202123348732,
+    "prob_batte": 0.4947726720155604
+   },
+   "controllo": {
+    "eventi": 12304,
+    "mesi": 31,
+    "vantaggio": -0.004515825334159643,
+    "t": -2.127158395686019,
+    "prob_sale": 0.5580299089726918,
+    "prob_batte": 0.46562093628088425
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "macd_giu",
+   "nome": "MACD incrocia al ribasso",
+   "famiglia": "Momentum",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 24625,
+    "mesi": 75,
+    "vantaggio": -0.0037031430727028428,
+    "t": -3.4051571475678726,
+    "prob_sale": 0.5824162436548224,
+    "prob_batte": 0.48970558375634515
+   },
+   "controllo": {
+    "eventi": 12040,
+    "mesi": 31,
+    "vantaggio": -0.0012745882933880308,
+    "t": -0.48678311976701344,
+    "prob_sale": 0.56578073089701,
+    "prob_batte": 0.4670265780730897
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "massimo_52s",
+   "nome": "Nuovo massimo a 52 settimane",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 3937,
+    "mesi": 75,
+    "vantaggio": -0.010136728243828936,
+    "t": -3.22504799238524,
+    "prob_sale": 0.5527051054102108,
+    "prob_batte": 0.46736093472186946
+   },
+   "controllo": {
+    "eventi": 1890,
+    "mesi": 31,
+    "vantaggio": -0.004054398892683018,
+    "t": -0.5827300509043485,
+    "prob_sale": 0.5354497354497354,
+    "prob_batte": 0.4798941798941799
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "rsi_esce_ipervenduto",
+   "nome": "RSI risale sopra 30",
+   "famiglia": "RSI",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 7080,
+    "mesi": 75,
+    "vantaggio": 0.010822414201148819,
+    "t": 1.5946911529866,
+    "prob_sale": 0.6248587570621469,
+    "prob_batte": 0.5098870056497176
+   },
+   "controllo": {
+    "eventi": 3420,
+    "mesi": 31,
+    "vantaggio": -0.002371309532859662,
+    "t": -0.28305498964608805,
+    "prob_sale": 0.6111111111111112,
+    "prob_batte": 0.5090643274853801
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "rsi_esce_ipercomprato",
+   "nome": "RSI scende sotto 70",
+   "famiglia": "RSI",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 12013,
+    "mesi": 75,
+    "vantaggio": 0.004104819581685492,
+    "t": 0.9150145094549074,
+    "prob_sale": 0.5378340131524182,
+    "prob_batte": 0.47998002164321985
+   },
+   "controllo": {
+    "eventi": 5630,
+    "mesi": 31,
+    "vantaggio": 0.0019321838025988434,
+    "t": 0.3986108517576838,
+    "prob_sale": 0.5518650088809947,
+    "prob_batte": 0.477797513321492
+   },
+   "giudizio": "debole"
+  },
+  {
+   "segnale": "volume_acquisto",
+   "nome": "Volume doppio in giornata positiva",
+   "famiglia": "Volumi",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 8043,
+    "mesi": 74,
+    "vantaggio": -0.007297080947403003,
+    "t": -4.58678031345447,
+    "prob_sale": 0.5694392639562352,
+    "prob_batte": 0.4774337933606863
+   },
+   "controllo": {
+    "eventi": 4594,
+    "mesi": 31,
+    "vantaggio": -0.006437536986565514,
+    "t": -1.9049126481957543,
+    "prob_sale": 0.5505006530256856,
+    "prob_batte": 0.4625598606878537
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "volume_vendita",
+   "nome": "Volume doppio in giornata negativa",
+   "famiglia": "Volumi",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 10302,
+    "mesi": 75,
+    "vantaggio": -0.006527554761521699,
+    "t": -3.464377215473027,
+    "prob_sale": 0.588429431178412,
+    "prob_batte": 0.4953407105416424
+   },
+   "controllo": {
+    "eventi": 5187,
+    "mesi": 31,
+    "vantaggio": -0.006344848060992951,
+    "t": -1.988894556997213,
+    "prob_sale": 0.5804896857528437,
+    "prob_batte": 0.48891459417775207
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "flusso_su",
+   "nome": "Flusso di denaro (CMF) diventa positivo",
+   "famiglia": "Volumi",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 32033,
+    "mesi": 75,
+    "vantaggio": -0.003066021102776073,
+    "t": -3.134230783552075,
+    "prob_sale": 0.5931383261012081,
+    "prob_batte": 0.49224237505072893
+   },
+   "controllo": {
+    "eventi": 14717,
+    "mesi": 31,
+    "vantaggio": -0.00579307517898207,
+    "t": -2.878989529322434,
+    "prob_sale": 0.5490249371475164,
+    "prob_batte": 0.4649045321736767
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "flusso_giu",
+   "nome": "Flusso di denaro (CMF) diventa negativo",
+   "famiglia": "Volumi",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 31868,
+    "mesi": 75,
+    "vantaggio": -0.0034085684536569474,
+    "t": -3.5369561643834477,
+    "prob_sale": 0.596931090749341,
+    "prob_batte": 0.491747207229823
+   },
+   "controllo": {
+    "eventi": 14615,
+    "mesi": 31,
+    "vantaggio": -0.0005114745994928692,
+    "t": -0.3657496345792922,
+    "prob_sale": 0.5661991105029079,
+    "prob_batte": 0.4667807047553883
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "martello",
+   "nome": "Candela martello",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 6779,
+    "mesi": 74,
+    "vantaggio": 0.002306523557577046,
+    "t": 1.5978160072787746,
+    "prob_sale": 0.6028912818999852,
+    "prob_batte": 0.5044991886708954
+   },
+   "controllo": {
+    "eventi": 3385,
+    "mesi": 31,
+    "vantaggio": -0.002482373528146889,
+    "t": -1.0287468243223692,
+    "prob_sale": 0.5766617429837518,
+    "prob_batte": 0.48212703101920235
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_cadente",
+   "nome": "Candela stella cadente",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 7530,
+    "mesi": 75,
+    "vantaggio": -0.0026488567023502455,
+    "t": -1.9997300779528444,
+    "prob_sale": 0.5794156706507304,
+    "prob_batte": 0.49163346613545816
+   },
+   "controllo": {
+    "eventi": 3575,
+    "mesi": 31,
+    "vantaggio": -0.005040669466518441,
+    "t": -1.7173889590027762,
+    "prob_sale": 0.5650349650349651,
+    "prob_batte": 0.48055944055944055
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "engulfing_rialzo",
+   "nome": "Engulfing rialzista",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 8602,
+    "mesi": 74,
+    "vantaggio": -0.0008151641143800701,
+    "t": -0.4017454604084352,
+    "prob_sale": 0.6000930016275284,
+    "prob_batte": 0.4998837479655894
+   },
+   "controllo": {
+    "eventi": 4338,
+    "mesi": 31,
+    "vantaggio": -0.0016336616195168554,
+    "t": -0.7589497928326969,
+    "prob_sale": 0.590825265099124,
+    "prob_batte": 0.4827109266943292
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "engulfing_ribasso",
+   "nome": "Engulfing ribassista",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 12945,
+    "mesi": 75,
+    "vantaggio": -0.0005600477204814604,
+    "t": -0.2979695988418884,
+    "prob_sale": 0.5729625337968327,
+    "prob_batte": 0.4835843955195056
+   },
+   "controllo": {
+    "eventi": 5635,
+    "mesi": 31,
+    "vantaggio": 0.002799973245066356,
+    "t": 0.5968895912837342,
+    "prob_sale": 0.540550133096717,
+    "prob_batte": 0.4683229813664596
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_mattino",
+   "nome": "Stella del mattino",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 5637,
+    "mesi": 75,
+    "vantaggio": -0.0010074678499147794,
+    "t": -0.508019293387092,
+    "prob_sale": 0.5728224232747916,
+    "prob_batte": 0.4958311158417598
+   },
+   "controllo": {
+    "eventi": 2525,
+    "mesi": 31,
+    "vantaggio": -0.0069012239714827455,
+    "t": -1.4629326802062563,
+    "prob_sale": 0.5370297029702971,
+    "prob_batte": 0.4538613861386139
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_sera",
+   "nome": "Stella della sera",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 5829,
+    "mesi": 75,
+    "vantaggio": -0.0009275070562667838,
+    "t": -0.5043513610615749,
+    "prob_sale": 0.5683650711957454,
+    "prob_batte": 0.4870475210156116
+   },
+   "controllo": {
+    "eventi": 2887,
+    "mesi": 31,
+    "vantaggio": -0.0014378970879918706,
+    "t": -0.3763129758428121,
+    "prob_sale": 0.5725666782126775,
+    "prob_batte": 0.4825077935573259
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "incrocio_oro",
+   "nome": "Media 50 sopra media 200",
+   "famiglia": "Medie mobili",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 1934,
+    "mesi": 73,
+    "vantaggio": -0.009741230957655125,
+    "t": -1.406810929592503,
+    "prob_sale": 0.5760082730093071,
+    "prob_batte": 0.4891416752843847
+   },
+   "controllo": {
+    "eventi": 819,
+    "mesi": 30,
+    "vantaggio": -0.013487383141980329,
+    "t": -1.3764644475567926,
+    "prob_sale": 0.557997557997558,
+    "prob_batte": 0.47741147741147744
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "incrocio_morte",
+   "nome": "Media 50 sotto media 200",
+   "famiglia": "Medie mobili",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 1988,
+    "mesi": 73,
+    "vantaggio": -0.003654184368118704,
+    "t": -0.6216928543430554,
+    "prob_sale": 0.6368209255533199,
+    "prob_batte": 0.48390342052313884
+   },
+   "controllo": {
+    "eventi": 894,
+    "mesi": 30,
+    "vantaggio": -0.009849487696535023,
+    "t": -1.133335644804457,
+    "prob_sale": 0.639821029082774,
+    "prob_batte": 0.5156599552572707
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "sopra_media200",
+   "nome": "Prezzo torna sopra media 200",
+   "famiglia": "Medie mobili",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 10949,
+    "mesi": 73,
+    "vantaggio": -0.004374634890969529,
+    "t": -1.2021635398854333,
+    "prob_sale": 0.604530094072518,
+    "prob_batte": 0.4771211982829482
+   },
+   "controllo": {
+    "eventi": 4959,
+    "mesi": 30,
+    "vantaggio": -0.006599210484957772,
+    "t": -3.0407337629364863,
+    "prob_sale": 0.5702762653760839,
+    "prob_batte": 0.4545271224037104
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "sotto_media200",
+   "nome": "Prezzo scende sotto media 200",
+   "famiglia": "Medie mobili",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 10972,
+    "mesi": 74,
+    "vantaggio": -0.0037808367346198243,
+    "t": -0.9161006986314707,
+    "prob_sale": 0.6025337222019687,
+    "prob_batte": 0.47949325555960626
+   },
+   "controllo": {
+    "eventi": 5114,
+    "mesi": 30,
+    "vantaggio": -0.002869272212411039,
+    "t": -0.9050119522710768,
+    "prob_sale": 0.5973797418850215,
+    "prob_batte": 0.4720375439968713
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "momentum_alto",
+   "nome": "Momentum 12 mesi nel 20% migliore",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 5979,
+    "mesi": 73,
+    "vantaggio": -0.0071327232311300115,
+    "t": -1.0785568991276722,
+    "prob_sale": 0.5684897139989965,
+    "prob_batte": 0.4632881752801472
+   },
+   "controllo": {
+    "eventi": 2732,
+    "mesi": 29,
+    "vantaggio": 0.006366403816610986,
+    "t": 0.6531483271551787,
+    "prob_sale": 0.5625915080527086,
+    "prob_batte": 0.46888726207906295
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "momentum_basso",
+   "nome": "Momentum 12 mesi nel 20% peggiore",
+   "famiglia": "Momentum",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 5917,
+    "mesi": 73,
+    "vantaggio": -0.013525228267728562,
+    "t": -1.4721282245843486,
+    "prob_sale": 0.6008112219029914,
+    "prob_batte": 0.5176609768463748
+   },
+   "controllo": {
+    "eventi": 2707,
+    "mesi": 29,
+    "vantaggio": -0.003449872829556034,
+    "t": -0.527854891512751,
+    "prob_sale": 0.5644625046176579,
+    "prob_batte": 0.4772811230144071
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "macd_su",
+   "nome": "MACD incrocia al rialzo",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 24255,
+    "mesi": 74,
+    "vantaggio": -0.002598416536608107,
+    "t": -2.4437398896528517,
+    "prob_sale": 0.6025561739847454,
+    "prob_batte": 0.49029066171923313
+   },
+   "controllo": {
+    "eventi": 11882,
+    "mesi": 30,
+    "vantaggio": -0.004589249298455564,
+    "t": -1.5853912348635075,
+    "prob_sale": 0.5675812152836223,
+    "prob_batte": 0.4638108062615721
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "macd_giu",
+   "nome": "MACD incrocia al ribasso",
+   "famiglia": "Momentum",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 24334,
+    "mesi": 74,
+    "vantaggio": -0.004118385717161644,
+    "t": -3.162726398903474,
+    "prob_sale": 0.5957097065833813,
+    "prob_batte": 0.49104134133311417
+   },
+   "controllo": {
+    "eventi": 11810,
+    "mesi": 30,
+    "vantaggio": -0.0025014340465352326,
+    "t": -1.4512698142174838,
+    "prob_sale": 0.5787468247248095,
+    "prob_batte": 0.45893310753598643
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "massimo_52s",
+   "nome": "Nuovo massimo a 52 settimane",
+   "famiglia": "Momentum",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 3864,
+    "mesi": 74,
+    "vantaggio": -0.010633945079418752,
+    "t": -2.91054276508702,
+    "prob_sale": 0.5745341614906833,
+    "prob_batte": 0.4668737060041408
+   },
+   "controllo": {
+    "eventi": 1826,
+    "mesi": 30,
+    "vantaggio": -0.004401628557708276,
+    "t": -0.49233450398857315,
+    "prob_sale": 0.5553121577217963,
+    "prob_batte": 0.4649507119386637
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "rsi_esce_ipervenduto",
+   "nome": "RSI risale sopra 30",
+   "famiglia": "RSI",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 7031,
+    "mesi": 74,
+    "vantaggio": 0.010342469058728362,
+    "t": 2.1072801177222953,
+    "prob_sale": 0.6620679846394538,
+    "prob_batte": 0.5059024320864742
+   },
+   "controllo": {
+    "eventi": 3214,
+    "mesi": 30,
+    "vantaggio": -0.004909606733564599,
+    "t": -0.6306531867639957,
+    "prob_sale": 0.6138767890479153,
+    "prob_batte": 0.48755444928438085
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "rsi_esce_ipercomprato",
+   "nome": "RSI scende sotto 70",
+   "famiglia": "RSI",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 11783,
+    "mesi": 74,
+    "vantaggio": 0.004777318428270572,
+    "t": 1.1603948819071364,
+    "prob_sale": 0.5511329882033438,
+    "prob_batte": 0.4729695323771535
+   },
+   "controllo": {
+    "eventi": 5444,
+    "mesi": 30,
+    "vantaggio": 0.009054146829700686,
+    "t": 1.1636589581775947,
+    "prob_sale": 0.5596987509184423,
+    "prob_batte": 0.45499632623071273
+   },
+   "giudizio": "debole"
+  },
+  {
+   "segnale": "volume_acquisto",
+   "nome": "Volume doppio in giornata positiva",
+   "famiglia": "Volumi",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 7865,
+    "mesi": 73,
+    "vantaggio": -0.0077814171858418026,
+    "t": -4.025758777375686,
+    "prob_sale": 0.5741894469167197,
+    "prob_batte": 0.47285441830896374
+   },
+   "controllo": {
+    "eventi": 4508,
+    "mesi": 30,
+    "vantaggio": -0.008390322153952304,
+    "t": -1.9305529373216943,
+    "prob_sale": 0.5654392191659272,
+    "prob_batte": 0.4594055013309672
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "volume_vendita",
+   "nome": "Volume doppio in giornata negativa",
+   "famiglia": "Volumi",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 10126,
+    "mesi": 74,
+    "vantaggio": -0.007997140667961594,
+    "t": -3.6563344432488023,
+    "prob_sale": 0.6121864507209165,
+    "prob_batte": 0.4930871025083942
+   },
+   "controllo": {
+    "eventi": 5090,
+    "mesi": 30,
+    "vantaggio": -0.0023124156647154766,
+    "t": -0.5913418378996566,
+    "prob_sale": 0.5913555992141454,
+    "prob_batte": 0.47544204322200395
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "flusso_su",
+   "nome": "Flusso di denaro (CMF) diventa positivo",
+   "famiglia": "Volumi",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 31567,
+    "mesi": 74,
+    "vantaggio": -0.004483448335712717,
+    "t": -2.9612782146121104,
+    "prob_sale": 0.6092438305825704,
+    "prob_batte": 0.4819273291728704
+   },
+   "controllo": {
+    "eventi": 14127,
+    "mesi": 30,
+    "vantaggio": -0.0054920365042118785,
+    "t": -2.405333700853959,
+    "prob_sale": 0.5677072272952502,
+    "prob_batte": 0.4623770085651589
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "flusso_giu",
+   "nome": "Flusso di denaro (CMF) diventa negativo",
+   "famiglia": "Volumi",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 31494,
+    "mesi": 74,
+    "vantaggio": -0.003494274484070869,
+    "t": -3.024849087398789,
+    "prob_sale": 0.614339239220169,
+    "prob_batte": 0.4882834825681082
+   },
+   "controllo": {
+    "eventi": 14271,
+    "mesi": 30,
+    "vantaggio": -0.0011521400162208164,
+    "t": -0.6646700015994897,
+    "prob_sale": 0.5774647887323944,
+    "prob_batte": 0.4603041132366337
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "martello",
+   "nome": "Candela martello",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 6616,
+    "mesi": 73,
+    "vantaggio": 0.0033695635007911125,
+    "t": 1.8182722738900383,
+    "prob_sale": 0.6210701330108828,
+    "prob_batte": 0.5025695284159613
+   },
+   "controllo": {
+    "eventi": 3263,
+    "mesi": 30,
+    "vantaggio": -0.0001419187254267525,
+    "t": -0.051924311521602616,
+    "prob_sale": 0.5816733067729084,
+    "prob_batte": 0.4799264480539381
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_cadente",
+   "nome": "Candela stella cadente",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 7460,
+    "mesi": 74,
+    "vantaggio": -0.001062371029179955,
+    "t": -0.5776272673898385,
+    "prob_sale": 0.5957104557640751,
+    "prob_batte": 0.48552278820375333
+   },
+   "controllo": {
+    "eventi": 3473,
+    "mesi": 30,
+    "vantaggio": -0.00321207982833182,
+    "t": -1.0797001299243294,
+    "prob_sale": 0.5539879067088972,
+    "prob_batte": 0.46300028793550246
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "engulfing_rialzo",
+   "nome": "Engulfing rialzista",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 8437,
+    "mesi": 73,
+    "vantaggio": -0.002199143873146104,
+    "t": -0.9940320010347139,
+    "prob_sale": 0.6163328197226502,
+    "prob_batte": 0.49662202204575084
+   },
+   "controllo": {
+    "eventi": 4126,
+    "mesi": 30,
+    "vantaggio": -0.0002916944933284967,
+    "t": -0.0847292157515958,
+    "prob_sale": 0.6068831798351915,
+    "prob_batte": 0.48327678138633057
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "engulfing_ribasso",
+   "nome": "Engulfing ribassista",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 12721,
+    "mesi": 74,
+    "vantaggio": 0.0016991742831500849,
+    "t": 0.8001031015021338,
+    "prob_sale": 0.5946859523622356,
+    "prob_batte": 0.4809370332521028
+   },
+   "controllo": {
+    "eventi": 5487,
+    "mesi": 30,
+    "vantaggio": 0.0038556197992898338,
+    "t": 0.6054161866297204,
+    "prob_sale": 0.5564060506652087,
+    "prob_batte": 0.45161290322580644
+   },
+   "giudizio": "debole"
+  },
+  {
+   "segnale": "stella_mattino",
+   "nome": "Stella del mattino",
+   "famiglia": "Candele",
+   "direzione": 1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 5596,
+    "mesi": 74,
+    "vantaggio": 0.0026228528938337923,
+    "t": 1.3043289054496927,
+    "prob_sale": 0.6056111508220158,
+    "prob_batte": 0.49696211579699784
+   },
+   "controllo": {
+    "eventi": 2434,
+    "mesi": 30,
+    "vantaggio": -0.00829178646803277,
+    "t": -1.6714025111027946,
+    "prob_sale": 0.557518488085456,
+    "prob_batte": 0.45480690221857023
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "segnale": "stella_sera",
+   "nome": "Stella della sera",
+   "famiglia": "Candele",
+   "direzione": -1,
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 5726,
+    "mesi": 74,
+    "vantaggio": 0.0010225486862269477,
+    "t": 0.3566222583882667,
+    "prob_sale": 0.5874956339504017,
+    "prob_batte": 0.47502619629758996
+   },
+   "controllo": {
+    "eventi": 2791,
+    "mesi": 30,
+    "vantaggio": -0.00014438556707690325,
+    "t": -0.04706074486057469,
+    "prob_sale": 0.5804371193120745,
+    "prob_batte": 0.4600501612325331
+   },
+   "giudizio": "scartato"
+  }
+ ]
+}

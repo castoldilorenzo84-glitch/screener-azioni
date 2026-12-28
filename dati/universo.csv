@@ -1,0 +1,791 @@
+ticker,nome,settore,area,indice,dal
+MMM,3M,Industrials,USA,S&P 500,1957-03-04
+AOS,A. O. Smith,Industrials,USA,S&P 500,2017-07-26
+ABT,Abbott Laboratories,Health Care,USA,S&P 500,1957-03-04
+ABBV,AbbVie,Health Care,USA,S&P 500,2012-12-31
+ACN,Accenture,Information Technology,USA,S&P 500,2011-07-06
+ADBE,Adobe Inc.,Information Technology,USA,S&P 500,1997-05-05
+AMD,Advanced Micro Devices,Information Technology,USA,S&P 500,2017-03-20
+AFL,Aflac,Financials,USA,S&P 500,1999-05-28
+A,Agilent Technologies,Health Care,USA,S&P 500,2000-06-05
+APD,Air Products,Materials,USA,S&P 500,1985-04-30
+ABNB,Airbnb,Consumer Discretionary,USA,S&P 500,2023-09-18
+AKAM,Akamai Technologies,Information Technology,USA,S&P 500,2007-07-12
+ALB,Albemarle Corporation,Materials,USA,S&P 500,2016-07-01
+ALGN,Align Technology,Health Care,USA,S&P 500,2017-06-19
+ALLE,Allegion,Industrials,USA,S&P 500,2013-12-02
+LNT,Alliant Energy,Utilities,USA,S&P 500,2016-07-01
+ALL,Allstate,Financials,USA,S&P 500,1995-07-13
+GOOGL,Alphabet Inc. (Class A),Communication Services,USA,S&P 500,2006-04-03
+GOOG,Alphabet Inc. (Class C),Communication Services,USA,S&P 500,2014-04-03
+MO,Altria,Consumer Staples,USA,S&P 500,1957-03-04
+AMZN,Amazon,Consumer Discretionary,USA,S&P 500,2005-11-18
+AMCR,Amcor,Materials,USA,S&P 500,2019-06-07
+AEE,Ameren,Utilities,USA,S&P 500,1991-09-19
+AEP,American Electric Power,Utilities,USA,S&P 500,1957-03-04
+AXP,American Express,Financials,USA,S&P 500,1976-06-30
+AIG,American International Group,Financials,USA,S&P 500,1980-03-31
+AMT,American Tower,Real Estate,USA,S&P 500,2007-11-19
+AWK,American Water Works,Utilities,USA,S&P 500,2016-03-04
+AMP,Ameriprise Financial,Financials,USA,S&P 500,2005-10-03
+AME,Ametek,Industrials,USA,S&P 500,2013-09-23
+AMGN,Amgen,Health Care,USA,S&P 500,1992-01-02
+APH,Amphenol,Information Technology,USA,S&P 500,2008-09-30
+ADI,Analog Devices,Information Technology,USA,S&P 500,1999-10-12
+AON,Aon plc,Financials,USA,S&P 500,1996-04-23
+APA,APA Corporation,Energy,USA,S&P 500,1997-07-28
+APO,Apollo Global Management,Financials,USA,S&P 500,2024-12-23
+AAPL,Apple Inc.,Information Technology,USA,S&P 500,1982-11-30
+AMAT,Applied Materials,Information Technology,USA,S&P 500,1995-03-16
+APP,AppLovin,Communication Services,USA,S&P 500,2025-09-22
+APTV,Aptiv,Consumer Discretionary,USA,S&P 500,2012-12-24
+ACGL,Arch Capital Group,Financials,USA,S&P 500,2022-11-01
+ADM,Archer Daniels Midland,Consumer Staples,USA,S&P 500,1957-03-04
+ARES,Ares Management,Financials,USA,S&P 500,2025-12-11
+ANET,Arista Networks,Information Technology,USA,S&P 500,2018-08-28
+AJG,Arthur J. Gallagher & Co.,Financials,USA,S&P 500,2016-05-31
+AIZ,Assurant,Financials,USA,S&P 500,2007-04-10
+T,AT&T,Communication Services,USA,S&P 500,1983-11-30
+ATO,Atmos Energy,Utilities,USA,S&P 500,2019-02-15
+ADSK,Autodesk,Information Technology,USA,S&P 500,1989-12-01
+ADP,Automatic Data Processing,Industrials,USA,S&P 500,1981-03-31
+AZO,AutoZone,Consumer Discretionary,USA,S&P 500,1997-01-02
+AVY,Avery Dennison,Materials,USA,S&P 500,1987-12-31
+AXON,Axon Enterprise,Industrials,USA,S&P 500,2023-05-04
+BKR,Baker Hughes,Energy,USA,S&P 500,2017-07-07
+BALL,Ball Corporation,Materials,USA,S&P 500,1984-10-31
+BAC,Bank of America,Financials,USA,S&P 500,1976-06-30
+BAX,Baxter International,Health Care,USA,S&P 500,1972-09-30
+BDX,Becton Dickinson,Health Care,USA,S&P 500,1972-09-30
+BRK-B,Berkshire Hathaway,Financials,USA,S&P 500,2010-02-16
+BBY,Best Buy,Consumer Discretionary,USA,S&P 500,1999-06-29
+BIIB,Biogen,Health Care,USA,S&P 500,2003-11-13
+BLK,BlackRock,Financials,USA,S&P 500,2011-04-04
+BX,Blackstone Inc.,Financials,USA,S&P 500,2023-09-18
+XYZ,"Block, Inc.",Financials,USA,S&P 500,2025-07-23
+BE,Bloom Energy,Industrials,USA,S&P 500,2026-09-21
+BNY,BNY Mellon,Financials,USA,S&P 500,1995-03-31
+BA,Boeing,Industrials,USA,S&P 500,1957-03-04
+BKNG,Booking Holdings,Consumer Discretionary,USA,S&P 500,2009-11-06
+BSX,Boston Scientific,Health Care,USA,S&P 500,1995-02-24
+BMY,Bristol Myers Squibb,Health Care,USA,S&P 500,1957-03-04
+AVGO,Broadcom,Information Technology,USA,S&P 500,2014-05-08
+BR,Broadridge Financial Solutions,Industrials,USA,S&P 500,2018-06-18
+BRO,Brown & Brown,Financials,USA,S&P 500,2021-09-20
+BF-B,Brown–Forman,Consumer Staples,USA,S&P 500,1982-10-31
+BG,Bunge Global,Consumer Staples,USA,S&P 500,2023-03-15
+BXP,"BXP, Inc.",Real Estate,USA,S&P 500,2006-04-03
+CHRW,C.H. Robinson,Industrials,USA,S&P 500,2007-03-02
+CDNS,Cadence Design Systems,Information Technology,USA,S&P 500,2017-09-18
+CPT,Camden Property Trust,Real Estate,USA,S&P 500,2022-04-04
+COF,Capital One,Financials,USA,S&P 500,1998-07-01
+CAH,Cardinal Health,Health Care,USA,S&P 500,1997-05-27
+CCL,Carnival Corporation,Consumer Discretionary,USA,S&P 500,1998-12-22
+CARR,Carrier Global,Industrials,USA,S&P 500,2020-04-03
+CVNA,Carvana,Consumer Discretionary,USA,S&P 500,2025-12-22
+CASY,Casey's,Consumer Staples,USA,S&P 500,2026-04-09
+CAT,Caterpillar Inc.,Industrials,USA,S&P 500,1957-03-04
+CBOE,Cboe Global Markets,Financials,USA,S&P 500,2017-03-01
+CBRE,CBRE Group,Real Estate,USA,S&P 500,2006-11-10
+CDW,CDW Corporation,Information Technology,USA,S&P 500,2019-09-23
+COR,Cencora,Health Care,USA,S&P 500,2001-08-30
+CNC,Centene Corporation,Health Care,USA,S&P 500,2016-03-30
+CNP,CenterPoint Energy,Utilities,USA,S&P 500,1985-07-31
+CF,CF Industries,Materials,USA,S&P 500,2008-08-27
+CRL,Charles River Laboratories,Health Care,USA,S&P 500,2021-05-14
+SCHW,Charles Schwab Corporation,Financials,USA,S&P 500,1997-06-02
+CHTR,Charter Communications,Communication Services,USA,S&P 500,2016-09-08
+LNG,Cheniere Energy,Energy,USA,S&P 500,2026-12-21
+CVX,Chevron Corporation,Energy,USA,S&P 500,1957-03-04
+CMG,Chipotle Mexican Grill,Consumer Discretionary,USA,S&P 500,2011-04-28
+CB,Chubb Limited,Financials,USA,S&P 500,2010-07-15
+CHD,Church & Dwight,Consumer Staples,USA,S&P 500,2015-12-29
+CIEN,Ciena,Information Technology,USA,S&P 500,2026-02-09
+CI,Cigna,Health Care,USA,S&P 500,1976-06-30
+CINF,Cincinnati Financial,Financials,USA,S&P 500,1997-12-18
+CTAS,Cintas,Industrials,USA,S&P 500,2001-03-01
+CSCO,Cisco,Information Technology,USA,S&P 500,1993-12-01
+C,Citigroup,Financials,USA,S&P 500,1988-05-31
+CFG,Citizens Financial Group,Financials,USA,S&P 500,2016-01-29
+CLX,Clorox,Consumer Staples,USA,S&P 500,1969-03-31
+CME,CME Group,Financials,USA,S&P 500,2006-08-11
+CMS,CMS Energy,Utilities,USA,S&P 500,1957-03-04
+KO,Coca-Cola Company (The),Consumer Staples,USA,S&P 500,1957-03-04
+CTSH,Cognizant,Information Technology,USA,S&P 500,2006-11-17
+COHR,Coherent Corp.,Information Technology,USA,S&P 500,2026-03-23
+COIN,Coinbase,Financials,USA,S&P 500,2025-05-19
+CL,Colgate-Palmolive,Consumer Staples,USA,S&P 500,1957-03-04
+CMCSA,Comcast,Communication Services,USA,S&P 500,2002-11-19
+FIX,Comfort Systems USA,Industrials,USA,S&P 500,2025-12-22
+COP,ConocoPhillips,Energy,USA,S&P 500,1957-03-04
+ED,Consolidated Edison,Utilities,USA,S&P 500,1957-03-04
+STZ,Constellation Brands,Consumer Staples,USA,S&P 500,2005-07-01
+CEG,Constellation Energy,Utilities,USA,S&P 500,2022-02-02
+COO,Cooper Companies (The),Health Care,USA,S&P 500,2016-09-23
+CPRT,Copart,Industrials,USA,S&P 500,2018-07-02
+GLW,Corning Inc.,Information Technology,USA,S&P 500,1995-02-27
+CPAY,Corpay,Financials,USA,S&P 500,2018-06-20
+CSGP,CoStar Group,Real Estate,USA,S&P 500,2022-09-19
+COST,Costco,Consumer Staples,USA,S&P 500,1993-10-01
+CRH,CRH plc,Materials,USA,S&P 500,2025-12-22
+CRWD,CrowdStrike,Information Technology,USA,S&P 500,2024-06-24
+CCI,Crown Castle,Real Estate,USA,S&P 500,2012-03-14
+CSX,CSX Corporation,Industrials,USA,S&P 500,1957-03-04
+CMI,Cummins,Industrials,USA,S&P 500,1965-03-31
+CVS,CVS Health,Health Care,USA,S&P 500,1957-03-04
+DHR,Danaher Corporation,Health Care,USA,S&P 500,1998-11-18
+DRI,Darden Restaurants,Consumer Discretionary,USA,S&P 500,1995-05-31
+DDOG,Datadog,Information Technology,USA,S&P 500,2025-07-09
+DVA,DaVita,Health Care,USA,S&P 500,2008-07-31
+DECK,Deckers Brands,Consumer Discretionary,USA,S&P 500,2024-03-18
+DE,Deere & Company,Industrials,USA,S&P 500,1957-03-04
+DELL,Dell Technologies,Information Technology,USA,S&P 500,2024-09-23
+DAL,Delta Air Lines,Industrials,USA,S&P 500,2013-09-11
+DVN,Devon Energy,Energy,USA,S&P 500,2000-08-30
+DXCM,Dexcom,Health Care,USA,S&P 500,2020-05-12
+FANG,Diamondback Energy,Energy,USA,S&P 500,2018-12-03
+DLR,Digital Realty,Real Estate,USA,S&P 500,2016-05-18
+DG,Dollar General,Consumer Staples,USA,S&P 500,2012-12-03
+DLTR,Dollar Tree,Consumer Staples,USA,S&P 500,2011-12-19
+D,Dominion Energy,Utilities,USA,S&P 500,2016-11-30
+DPZ,Domino's,Consumer Discretionary,USA,S&P 500,2020-05-12
+DASH,DoorDash,Consumer Discretionary,USA,S&P 500,2025-03-24
+DOV,Dover Corporation,Industrials,USA,S&P 500,1985-10-31
+DOW,Dow Inc.,Materials,USA,S&P 500,2019-04-01
+DHI,D. R. Horton,Consumer Discretionary,USA,S&P 500,2005-06-22
+DTE,DTE Energy,Utilities,USA,S&P 500,1957-03-04
+DUK,Duke Energy,Utilities,USA,S&P 500,1976-06-30
+DD,DuPont,Industrials,USA,S&P 500,2019-06-03
+ETN,Eaton Corporation,Industrials,USA,S&P 500,1957-03-04
+EBAY,eBay Inc.,Consumer Discretionary,USA,S&P 500,2002-07-22
+ECHO,EchoStar,Communication Services,USA,S&P 500,2026-03-23
+ECL,Ecolab,Materials,USA,S&P 500,1989-01-31
+EIX,Edison International,Utilities,USA,S&P 500,1957-03-04
+EW,Edwards Lifesciences,Health Care,USA,S&P 500,2011-04-01
+ELV,Elevance Health,Health Care,USA,S&P 500,2002-07-25
+EME,Emcor,Industrials,USA,S&P 500,2025-09-22
+EMR,Emerson Electric,Industrials,USA,S&P 500,1965-03-31
+ETR,Entergy,Utilities,USA,S&P 500,1957-03-04
+EOG,EOG Resources,Energy,USA,S&P 500,2000-11-02
+EQT,EQT Corporation,Energy,USA,S&P 500,2022-10-03
+EFX,Equifax,Industrials,USA,S&P 500,1997-06-19
+EQIX,Equinix,Real Estate,USA,S&P 500,2015-03-20
+ERIE,Erie Indemnity,Financials,USA,S&P 500,2024-09-23
+ESS,Essex Property Trust,Real Estate,USA,S&P 500,2014-04-02
+EL,Estée Lauder Companies (The),Consumer Staples,USA,S&P 500,2006-01-05
+EG,Everest Group,Financials,USA,S&P 500,2017-06-19
+EVRG,Evergy,Utilities,USA,S&P 500,2018-06-05
+P,Everpure,Information Technology,USA,S&P 500,2026-09-21
+ES,Eversource Energy,Utilities,USA,S&P 500,2009-07-24
+EXC,Exelon,Utilities,USA,S&P 500,1957-03-04
+EXE,Expand Energy,Energy,USA,S&P 500,2025-03-24
+EXPE,Expedia Group,Consumer Discretionary,USA,S&P 500,2007-10-02
+EXPD,Expeditors International,Industrials,USA,S&P 500,2007-10-10
+EXR,Extra Space Storage,Real Estate,USA,S&P 500,2016-01-19
+XOM,ExxonMobil,Energy,USA,S&P 500,1957-03-04
+FFIV,"F5, Inc.",Information Technology,USA,S&P 500,2010-12-20
+FDS,FactSet,Financials,USA,S&P 500,2021-12-20
+FICO,Fair Isaac,Information Technology,USA,S&P 500,2023-03-20
+FAST,Fastenal,Industrials,USA,S&P 500,2008-09-15
+FRT,Federal Realty Investment Trust,Real Estate,USA,S&P 500,2016-02-01
+FDX,FedEx,Industrials,USA,S&P 500,1980-12-31
+FDXF,FedEx Freight,Industrials,USA,S&P 500,2026-06-01
+FERG,Ferguson Enterprises,Industrials,USA,S&P 500,2026-08-05
+FIS,Fidelity National Information Services,Financials,USA,S&P 500,2006-11-10
+FITB,Fifth Third Bancorp,Financials,USA,S&P 500,1996-03-29
+FSLR,First Solar,Information Technology,USA,S&P 500,2022-12-19
+FE,FirstEnergy,Utilities,USA,S&P 500,1997-11-28
+FISV,Fiserv,Financials,USA,S&P 500,2001-04-02
+FLEX,Flex Ltd.,Information Technology,USA,S&P 500,2026-06-22
+F,Ford Motor Company,Consumer Discretionary,USA,S&P 500,1957-03-04
+FTNT,Fortinet,Information Technology,USA,S&P 500,2018-10-11
+FTV,Fortive,Industrials,USA,S&P 500,2016-07-01
+FOXA,Fox Corporation (Class A),Communication Services,USA,S&P 500,2019-03-19
+FOX,Fox Corporation (Class B),Communication Services,USA,S&P 500,2019-03-19
+BEN,Franklin Resources,Financials,USA,S&P 500,1998-04-30
+FCX,Freeport-McMoRan,Materials,USA,S&P 500,2011-07-01
+GRMN,Garmin,Consumer Discretionary,USA,S&P 500,2012-12-12
+IT,Gartner,Information Technology,USA,S&P 500,2017-04-05
+GE,GE Aerospace,Industrials,USA,S&P 500,1957-03-04
+GEHC,GE HealthCare,Health Care,USA,S&P 500,2023-01-04
+GEV,GE Vernova,Industrials,USA,S&P 500,2024-04-02
+GEN,Gen Digital,Information Technology,USA,S&P 500,2003-03-25
+GNRC,Generac,Industrials,USA,S&P 500,2021-03-22
+GD,General Dynamics,Industrials,USA,S&P 500,1957-03-04
+GIS,General Mills,Consumer Staples,USA,S&P 500,1957-03-04
+GM,General Motors,Consumer Discretionary,USA,S&P 500,2013-06-06
+GPC,Genuine Parts Company,Consumer Discretionary,USA,S&P 500,1973-12-31
+GILD,Gilead Sciences,Health Care,USA,S&P 500,2004-07-01
+GPN,Global Payments,Financials,USA,S&P 500,2016-04-25
+GL,Globe Life,Financials,USA,S&P 500,1989-04-30
+GDDY,GoDaddy,Information Technology,USA,S&P 500,2024-06-24
+GS,Goldman Sachs,Financials,USA,S&P 500,2002-07-22
+HAL,Halliburton,Energy,USA,S&P 500,1957-03-04
+HIG,Hartford (The),Financials,USA,S&P 500,1957-03-04
+HAS,Hasbro,Consumer Discretionary,USA,S&P 500,1984-09-30
+HCA,HCA Healthcare,Health Care,USA,S&P 500,2015-01-27
+DOC,Healthpeak Properties,Real Estate,USA,S&P 500,2008-03-31
+HSIC,Henry Schein,Health Care,USA,S&P 500,2015-03-17
+HSY,Hershey Company (The),Consumer Staples,USA,S&P 500,1957-03-04
+HPE,Hewlett Packard Enterprise,Information Technology,USA,S&P 500,2015-11-02
+HLT,Hilton Worldwide,Consumer Discretionary,USA,S&P 500,2017-06-19
+HD,Home Depot (The),Consumer Discretionary,USA,S&P 500,1988-03-31
+HONA,Honeywell Aerospace,Industrials,USA,S&P 500,2026-06-29
+HON,Honeywell Technologies,Industrials,USA,S&P 500,1957-03-04
+HRL,Hormel Foods,Consumer Staples,USA,S&P 500,2009-03-04
+HST,Host Hotels & Resorts,Real Estate,USA,S&P 500,2007-03-20
+HWM,Howmet Aerospace,Industrials,USA,S&P 500,2016-10-21
+HPQ,HP Inc.,Information Technology,USA,S&P 500,1974-12-31
+HUBB,Hubbell Incorporated,Industrials,USA,S&P 500,2023-10-18
+HUM,Humana,Health Care,USA,S&P 500,2012-12-10
+HBAN,Huntington Bancshares,Financials,USA,S&P 500,1997-08-28
+HII,Huntington Ingalls Industries,Industrials,USA,S&P 500,2018-01-03
+IBM,IBM,Information Technology,USA,S&P 500,1957-03-04
+IEX,IDEX Corporation,Industrials,USA,S&P 500,2019-08-09
+IDXX,Idexx Laboratories,Health Care,USA,S&P 500,2017-01-05
+ITW,Illinois Tool Works,Industrials,USA,S&P 500,1986-02-28
+ILMN,"Illumina, Inc.",Health Care,USA,S&P 500,2026-09-21
+INCY,Incyte,Health Care,USA,S&P 500,2017-02-28
+IR,Ingersoll Rand,Industrials,USA,S&P 500,2020-03-03
+PODD,Insulet Corporation,Health Care,USA,S&P 500,2023-03-15
+INTC,Intel,Information Technology,USA,S&P 500,1976-12-31
+IBKR,Interactive Brokers,Financials,USA,S&P 500,2025-08-28
+ICE,Intercontinental Exchange,Financials,USA,S&P 500,2007-09-26
+IFF,International Flavors & Fragrances,Materials,USA,S&P 500,1976-03-31
+IP,International Paper,Materials,USA,S&P 500,1957-03-04
+INTU,Intuit,Information Technology,USA,S&P 500,2000-12-05
+ISRG,Intuitive Surgical,Health Care,USA,S&P 500,2008-06-02
+IVZ,Invesco,Financials,USA,S&P 500,2008-08-21
+INVH,Invitation Homes,Real Estate,USA,S&P 500,2022-09-19
+IQV,IQVIA,Health Care,USA,S&P 500,2017-08-29
+IRM,Iron Mountain,Real Estate,USA,S&P 500,2009-01-06
+JBHT,J.B. Hunt,Industrials,USA,S&P 500,2015-07-01
+JBL,Jabil,Information Technology,USA,S&P 500,2023-12-18
+JKHY,Jack Henry & Associates,Financials,USA,S&P 500,2018-11-13
+J,Jacobs Solutions,Industrials,USA,S&P 500,2007-10-26
+JNJ,Johnson & Johnson,Health Care,USA,S&P 500,1973-06-30
+JCI,Johnson Controls,Industrials,USA,S&P 500,2010-08-27
+JPM,JPMorgan Chase,Financials,USA,S&P 500,1975-06-30
+KDP,Keurig Dr Pepper,Consumer Staples,USA,S&P 500,2022-06-21
+KEY,KeyCorp,Financials,USA,S&P 500,1994-03-01
+KEYS,Keysight Technologies,Information Technology,USA,S&P 500,2018-11-06
+KMB,Kimberly-Clark,Consumer Staples,USA,S&P 500,1957-03-04
+KIM,Kimco Realty,Real Estate,USA,S&P 500,2006-04-04
+KMI,Kinder Morgan,Energy,USA,S&P 500,2012-05-25
+KKR,KKR & Co.,Financials,USA,S&P 500,2024-06-24
+KLAC,KLA Corporation,Information Technology,USA,S&P 500,1997-09-30
+KHC,Kraft Heinz,Consumer Staples,USA,S&P 500,2015-07-06
+KR,Kroger,Consumer Staples,USA,S&P 500,1957-03-04
+LHX,L3Harris,Industrials,USA,S&P 500,2008-09-22
+LH,Labcorp,Health Care,USA,S&P 500,2004-11-01
+LRCX,Lam Research,Information Technology,USA,S&P 500,2012-06-29
+LVS,Las Vegas Sands,Consumer Discretionary,USA,S&P 500,2019-10-03
+LDOS,Leidos,Industrials,USA,S&P 500,2019-08-09
+LEN,Lennar,Consumer Discretionary,USA,S&P 500,2005-10-04
+LII,Lennox International,Industrials,USA,S&P 500,2024-12-23
+LLY,Lilly (Eli),Health Care,USA,S&P 500,1970-12-31
+LIN,Linde plc,Materials,USA,S&P 500,1992-07-01
+LYV,Live Nation Entertainment,Communication Services,USA,S&P 500,2019-12-23
+LMT,Lockheed Martin,Industrials,USA,S&P 500,1957-03-04
+L,Loews Corporation,Financials,USA,S&P 500,1995-05-31
+LOW,Lowe's,Consumer Discretionary,USA,S&P 500,1984-02-29
+LULU,Lululemon Athletica,Consumer Discretionary,USA,S&P 500,2023-10-18
+LITE,Lumentum,Information Technology,USA,S&P 500,2026-03-23
+LYB,LyondellBasell,Materials,USA,S&P 500,2012-09-05
+MTB,M&T Bank,Financials,USA,S&P 500,2004-02-23
+MPC,Marathon Petroleum,Energy,USA,S&P 500,2011-07-01
+MAR,Marriott International,Consumer Discretionary,USA,S&P 500,1998-05-29
+MRSH,Marsh McLennan,Financials,USA,S&P 500,1987-08-31
+MLM,Martin Marietta Materials,Materials,USA,S&P 500,2014-07-02
+MRVL,Marvell Technology,Information Technology,USA,S&P 500,2026-06-22
+MAS,Masco,Industrials,USA,S&P 500,1981-06-30
+MA,Mastercard,Financials,USA,S&P 500,2008-07-18
+MKC,McCormick & Company,Consumer Staples,USA,S&P 500,2003-03-20
+MCD,McDonald's,Consumer Discretionary,USA,S&P 500,1970-06-30
+MCK,McKesson,Health Care,USA,S&P 500,1999-01-13
+MDT,Medtronic,Health Care,USA,S&P 500,1986-10-31
+MRK,Merck & Co.,Health Care,USA,S&P 500,1957-03-04
+META,Meta Platforms,Communication Services,USA,S&P 500,2013-12-23
+MET,MetLife,Financials,USA,S&P 500,2000-12-11
+MTD,Mettler Toledo,Health Care,USA,S&P 500,2016-09-06
+MGM,MGM Resorts,Consumer Discretionary,USA,S&P 500,2017-07-26
+MCHP,Microchip Technology,Information Technology,USA,S&P 500,2007-09-07
+MU,Micron Technology,Information Technology,USA,S&P 500,1994-09-27
+MSFT,Microsoft,Information Technology,USA,S&P 500,1994-06-01
+MAA,Mid-America Apartment Communities,Real Estate,USA,S&P 500,2016-12-02
+MRNA,Moderna,Health Care,USA,S&P 500,2021-07-21
+MDLZ,Mondelez International,Consumer Staples,USA,S&P 500,2012-10-02
+MPWR,Monolithic Power Systems,Information Technology,USA,S&P 500,2021-02-12
+MNST,Monster Beverage,Consumer Staples,USA,S&P 500,2012-06-28
+MCO,Moody's Corporation,Financials,USA,S&P 500,1998-07-01
+MS,Morgan Stanley,Financials,USA,S&P 500,1993-07-29
+MSI,Motorola Solutions,Information Technology,USA,S&P 500,1957-03-04
+MSCI,MSCI,Financials,USA,S&P 500,2018-04-04
+NDAQ,"Nasdaq, Inc.",Financials,USA,S&P 500,2008-10-22
+NTAP,NetApp,Information Technology,USA,S&P 500,1999-06-25
+NFLX,Netflix,Communication Services,USA,S&P 500,2010-12-20
+NEM,Newmont,Materials,USA,S&P 500,1969-06-30
+NWSA,News Corp (Class A),Communication Services,USA,S&P 500,2013-08-01
+NWS,News Corp (Class B),Communication Services,USA,S&P 500,2015-09-18
+NEE,NextEra Energy,Utilities,USA,S&P 500,1976-06-30
+NKE,"Nike, Inc.",Consumer Discretionary,USA,S&P 500,1988-11-30
+NI,NiSource,Utilities,USA,S&P 500,2000-11-02
+NDSN,Nordson Corporation,Industrials,USA,S&P 500,2022-02-15
+NSC,Norfolk Southern,Industrials,USA,S&P 500,1957-03-04
+NTRS,Northern Trust,Financials,USA,S&P 500,1998-01-30
+NOC,Northrop Grumman,Industrials,USA,S&P 500,1957-03-04
+NCLH,Norwegian Cruise Line Holdings,Consumer Discretionary,USA,S&P 500,2017-10-13
+NRG,NRG Energy,Utilities,USA,S&P 500,2010-01-29
+NUE,Nucor,Materials,USA,S&P 500,1985-04-30
+NVDA,Nvidia,Information Technology,USA,S&P 500,2001-11-30
+NVR,"NVR, Inc.",Consumer Discretionary,USA,S&P 500,2019-09-26
+NXPI,NXP Semiconductors,Information Technology,USA,S&P 500,2021-03-22
+ORLY,O'Reilly Automotive,Consumer Discretionary,USA,S&P 500,2009-03-27
+OXY,Occidental Petroleum,Energy,USA,S&P 500,1957-03-04
+OKTA,"Okta, Inc.",Information Technology,USA,S&P 500,2026-11-04
+ODFL,Old Dominion,Industrials,USA,S&P 500,2019-12-09
+OMC,Omnicom Group,Communication Services,USA,S&P 500,1997-12-31
+ON,ON Semiconductor,Information Technology,USA,S&P 500,2022-06-21
+OKE,Oneok,Energy,USA,S&P 500,2010-03-15
+ORCL,Oracle Corporation,Information Technology,USA,S&P 500,1989-08-31
+OTIS,Otis Worldwide,Industrials,USA,S&P 500,2020-04-03
+PCAR,Paccar,Industrials,USA,S&P 500,1980-12-31
+PKG,Packaging Corporation of America,Materials,USA,S&P 500,2017-07-26
+PLTR,Palantir Technologies,Information Technology,USA,S&P 500,2024-09-23
+PANW,Palo Alto Networks,Information Technology,USA,S&P 500,2023-06-20
+PH,Parker Hannifin,Industrials,USA,S&P 500,1985-11-30
+PAYX,Paychex,Industrials,USA,S&P 500,1998-10-01
+PYPL,PayPal,Financials,USA,S&P 500,2015-07-20
+PNR,Pentair,Industrials,USA,S&P 500,2012-10-01
+PEP,PepsiCo,Consumer Staples,USA,S&P 500,1957-03-04
+PFE,Pfizer,Health Care,USA,S&P 500,1957-03-04
+PCG,PG&E Corporation,Utilities,USA,S&P 500,2022-10-03
+PM,Philip Morris International,Consumer Staples,USA,S&P 500,2008-03-31
+PSX,Phillips 66,Energy,USA,S&P 500,2012-05-01
+PNW,Pinnacle West Capital,Utilities,USA,S&P 500,1999-10-04
+PNC,PNC Financial Services,Financials,USA,S&P 500,1988-04-30
+PPG,PPG Industries,Materials,USA,S&P 500,1957-03-04
+PPL,PPL Corporation,Utilities,USA,S&P 500,2001-10-01
+PFG,Principal Financial Group,Financials,USA,S&P 500,2002-07-22
+PG,Procter & Gamble,Consumer Staples,USA,S&P 500,1957-03-04
+PGR,Progressive Corporation,Financials,USA,S&P 500,1997-08-04
+PLD,Prologis,Real Estate,USA,S&P 500,2003-07-17
+PRU,Prudential Financial,Financials,USA,S&P 500,2002-07-22
+PTC,PTC Inc.,Information Technology,USA,S&P 500,2021-04-20
+PEG,Public Service Enterprise Group,Utilities,USA,S&P 500,1957-03-04
+PSA,Public Storage,Real Estate,USA,S&P 500,2005-08-19
+PHM,PulteGroup,Consumer Discretionary,USA,S&P 500,1984-04-30
+Q,Qnity Electronics,Information Technology,USA,S&P 500,2025-11-03
+QCOM,Qualcomm,Information Technology,USA,S&P 500,1999-07-22
+PWR,Quanta Services,Industrials,USA,S&P 500,2009-07-01
+DGX,Quest Diagnostics,Health Care,USA,S&P 500,2002-12-12
+RL,Ralph Lauren Corporation,Consumer Discretionary,USA,S&P 500,2007-02-02
+RJF,Raymond James Financial,Financials,USA,S&P 500,2017-03-20
+RDDT,Reddit,Communication Services,USA,S&P 500,2026-08-18
+O,Realty Income,Real Estate,USA,S&P 500,2015-04-07
+REG,Regency Centers,Real Estate,USA,S&P 500,2017-03-02
+REGN,Regeneron Pharmaceuticals,Health Care,USA,S&P 500,2013-05-01
+RF,Regions Financial Corporation,Financials,USA,S&P 500,1998-08-28
+RSG,Republic Services,Industrials,USA,S&P 500,2008-12-05
+RMD,ResMed,Health Care,USA,S&P 500,2017-07-26
+RVTY,Revvity,Health Care,USA,S&P 500,1985-05-31
+HOOD,Robinhood Markets,Financials,USA,S&P 500,2025-09-22
+RKT,Rocket Companies,Financials,USA,S&P 500,2026-12-04
+ROK,Rockwell Automation,Industrials,USA,S&P 500,2000-03-12
+ROIV,Roivant Sciences,Health Care,USA,S&P 500,2026-12-21
+ROL,"Rollins, Inc.",Industrials,USA,S&P 500,2018-10-01
+ROP,Roper Technologies,Information Technology,USA,S&P 500,2009-12-23
+ROST,Ross Stores,Consumer Discretionary,USA,S&P 500,2009-12-21
+RCL,Royal Caribbean Group,Consumer Discretionary,USA,S&P 500,2014-12-05
+RTX,RTX Corporation,Industrials,USA,S&P 500,1957-03-04
+SPGI,S&P Global,Financials,USA,S&P 500,1957-03-04
+CRM,Salesforce,Information Technology,USA,S&P 500,2008-09-15
+SNDK,Sandisk,Information Technology,USA,S&P 500,2025-11-28
+SBAC,SBA Communications,Real Estate,USA,S&P 500,2017-09-01
+SLB,Schlumberger,Energy,USA,S&P 500,1957-03-04
+STX,Seagate Technology,Information Technology,USA,S&P 500,2012-07-02
+SRE,Sempra,Utilities,USA,S&P 500,2017-03-17
+NOW,ServiceNow,Information Technology,USA,S&P 500,2019-11-21
+SN,SharkNinja,Consumer Discretionary,USA,S&P 500,2026-12-02
+SHW,Sherwin-Williams,Materials,USA,S&P 500,1964-06-30
+SPG,Simon Property Group,Real Estate,USA,S&P 500,2002-06-26
+SKYD,Skydance,Communication Services,USA,S&P 500,1994-09-30
+SWKS,Skyworks Solutions,Information Technology,USA,S&P 500,2015-03-12
+SJM,J.M. Smucker Company (The),Consumer Staples,USA,S&P 500,2008-11-06
+SW,Smurfit Westrock,Materials,USA,S&P 500,2024-07-08
+SNA,Snap-on,Industrials,USA,S&P 500,1982-09-30
+SOLV,Solventum,Health Care,USA,S&P 500,2024-04-01
+SO,Southern Company,Utilities,USA,S&P 500,1957-03-04
+LUV,Southwest Airlines,Industrials,USA,S&P 500,1994-07-01
+SWK,Stanley Black & Decker,Industrials,USA,S&P 500,1982-09-30
+SBUX,Starbucks,Consumer Discretionary,USA,S&P 500,2000-06-07
+STT,State Street Corporation,Financials,USA,S&P 500,2003-03-14
+STLD,Steel Dynamics,Materials,USA,S&P 500,2022-12-22
+STE,Steris,Health Care,USA,S&P 500,2019-12-23
+SYK,Stryker Corporation,Health Care,USA,S&P 500,2000-12-12
+SMCI,Supermicro,Information Technology,USA,S&P 500,2024-03-18
+SYF,Synchrony Financial,Financials,USA,S&P 500,2015-11-18
+SNPS,Synopsys,Information Technology,USA,S&P 500,2017-03-16
+SYY,Sysco,Consumer Staples,USA,S&P 500,1986-12-31
+TMUS,T-Mobile US,Communication Services,USA,S&P 500,2019-07-15
+TROW,T. Rowe Price,Financials,USA,S&P 500,2019-07-29
+TTWO,Take-Two Interactive,Communication Services,USA,S&P 500,2018-03-19
+TPR,"Tapestry, Inc.",Consumer Discretionary,USA,S&P 500,2004-09-01
+TRGP,Targa Resources,Energy,USA,S&P 500,2022-10-12
+TGT,Target Corporation,Consumer Staples,USA,S&P 500,1976-12-31
+TEL,TE Connectivity,Information Technology,USA,S&P 500,2011-10-17
+TDY,Teledyne Technologies,Information Technology,USA,S&P 500,2020-06-22
+TER,Teradyne,Information Technology,USA,S&P 500,2020-09-21
+TSLA,"Tesla, Inc.",Consumer Discretionary,USA,S&P 500,2020-12-21
+TXN,Texas Instruments,Information Technology,USA,S&P 500,2001-03-12
+TPL,Texas Pacific Land Corporation,Energy,USA,S&P 500,2024-11-26
+TXT,Textron,Industrials,USA,S&P 500,1978-12-31
+TMO,Thermo Fisher Scientific,Health Care,USA,S&P 500,2004-08-03
+TJX,TJX Companies,Consumer Discretionary,USA,S&P 500,1985-09-30
+TKO,TKO Group Holdings,Communication Services,USA,S&P 500,2025-03-24
+TSCO,Tractor Supply,Consumer Discretionary,USA,S&P 500,2014-01-24
+TT,Trane Technologies,Industrials,USA,S&P 500,2010-11-17
+TDG,TransDigm Group,Industrials,USA,S&P 500,2016-06-03
+TRV,Travelers Companies (The),Financials,USA,S&P 500,2002-08-21
+TRMB,Trimble Inc.,Information Technology,USA,S&P 500,2021-01-21
+TFC,Truist Financial,Financials,USA,S&P 500,1997-12-04
+TWLO,Twilio,Information Technology,USA,S&P 500,2026-10-06
+TYL,Tyler Technologies,Information Technology,USA,S&P 500,2020-06-22
+TSN,Tyson Foods,Consumer Staples,USA,S&P 500,2005-08-10
+USB,U.S. Bancorp,Financials,USA,S&P 500,1999-11-01
+UBER,Uber,Industrials,USA,S&P 500,2023-12-18
+UDR,"UDR, Inc.",Real Estate,USA,S&P 500,2016-03-07
+ULTA,Ulta Beauty,Consumer Discretionary,USA,S&P 500,2016-04-18
+UNP,Union Pacific Corporation,Industrials,USA,S&P 500,1957-03-04
+UAL,United Airlines Holdings,Industrials,USA,S&P 500,2015-09-03
+UPS,United Parcel Service,Industrials,USA,S&P 500,2002-07-22
+URI,United Rentals,Industrials,USA,S&P 500,2014-09-20
+UNH,UnitedHealth Group,Health Care,USA,S&P 500,1994-07-01
+UHS,Universal Health Services,Health Care,USA,S&P 500,2014-09-20
+VLO,Valero Energy,Energy,USA,S&P 500,2002-12-20
+VEEV,Veeva Systems,Health Care,USA,S&P 500,2026-05-07
+VTR,Ventas,Real Estate,USA,S&P 500,2009-03-04
+VLTO,Veralto,Industrials,USA,S&P 500,2023-10-02
+VRSN,Verisign,Information Technology,USA,S&P 500,2006-02-01
+VRSK,Verisk Analytics,Industrials,USA,S&P 500,2015-10-08
+VZ,Verizon,Communication Services,USA,S&P 500,1983-11-30
+VRTX,Vertex Pharmaceuticals,Health Care,USA,S&P 500,2013-09-23
+VRT,Vertiv,Industrials,USA,S&P 500,2026-03-23
+VTRS,Viatris,Health Care,USA,S&P 500,2004-04-23
+VICI,Vici Properties,Real Estate,USA,S&P 500,2022-06-08
+V,Visa Inc.,Financials,USA,S&P 500,2009-12-21
+VST,Vistra Corp.,Utilities,USA,S&P 500,2024-05-08
+VMRK,Vivmark Residential,Real Estate,USA,S&P 500,2001-12-03
+VMC,Vulcan Materials Company,Materials,USA,S&P 500,1999-06-30
+VYLR,Vylor,Consumer Staples,USA,S&P 500,2026-10-01
+WRB,W. R. Berkley Corporation,Financials,USA,S&P 500,2019-12-05
+GWW,W. W. Grainger,Industrials,USA,S&P 500,1981-06-30
+WAB,Wabtec,Industrials,USA,S&P 500,2019-02-27
+WMT,Walmart,Consumer Staples,USA,S&P 500,1982-08-31
+DIS,Walt Disney Company (The),Communication Services,USA,S&P 500,1976-06-30
+WM,Waste Management,Industrials,USA,S&P 500,1998-08-31
+WAT,Waters Corporation,Health Care,USA,S&P 500,2002-01-02
+WEC,WEC Energy Group,Utilities,USA,S&P 500,2008-10-31
+WFC,Wells Fargo,Financials,USA,S&P 500,1976-06-30
+WELL,Welltower,Real Estate,USA,S&P 500,2009-01-30
+WST,West Pharmaceutical Services,Health Care,USA,S&P 500,2020-05-22
+WDC,Western Digital,Information Technology,USA,S&P 500,2009-07-01
+WY,Weyerhaeuser,Real Estate,USA,S&P 500,1979-10-01
+WSM,"Williams-Sonoma, Inc.",Consumer Discretionary,USA,S&P 500,2025-03-24
+WMB,Williams Companies,Energy,USA,S&P 500,1975-03-31
+WTW,Willis Towers Watson,Financials,USA,S&P 500,2016-01-05
+WDAY,"Workday, Inc.",Information Technology,USA,S&P 500,2024-12-23
+WYNN,Wynn Resorts,Consumer Discretionary,USA,S&P 500,2008-11-14
+XEL,Xcel Energy,Utilities,USA,S&P 500,1957-03-04
+XYL,Xylem Inc.,Industrials,USA,S&P 500,2011-11-01
+YUM,Yum! Brands,Consumer Discretionary,USA,S&P 500,1997-10-06
+ZBRA,Zebra Technologies,Information Technology,USA,S&P 500,2019-12-23
+ZBH,Zimmer Biomet,Health Care,USA,S&P 500,2001-08-07
+ZTS,Zoetis,Health Care,USA,S&P 500,2013-06-21
+ADS.DE,,,Europa,DAX,
+ALV.DE,,,Europa,DAX,
+BAS.DE,,,Europa,DAX,
+BAYN.DE,,,Europa,DAX,
+BEI.DE,,,Europa,DAX,
+BMW.DE,,,Europa,DAX,
+BNR.DE,,,Europa,DAX,
+CON.DE,,,Europa,DAX,
+DB1.DE,,,Europa,DAX,
+DBK.DE,,,Europa,DAX,
+DHL.DE,,,Europa,DAX,
+DTE.DE,,,Europa,DAX,
+EOAN.DE,,,Europa,DAX,
+FME.DE,,,Europa,DAX,
+FRE.DE,,,Europa,DAX,
+HEI.DE,,,Europa,DAX,
+HEN3.DE,,,Europa,DAX,
+HNR1.DE,,,Europa,DAX,
+IFX.DE,,,Europa,DAX,
+MBG.DE,,,Europa,DAX,
+MRK.DE,,,Europa,DAX,
+MTX.DE,,,Europa,DAX,
+MUV2.DE,,,Europa,DAX,
+P911.DE,,,Europa,DAX,
+PAH3.DE,,,Europa,DAX,
+PUM.DE,,,Europa,DAX,
+QIA.DE,,,Europa,DAX,
+RHM.DE,,,Europa,DAX,
+RWE.DE,,,Europa,DAX,
+SAP.DE,,,Europa,DAX,
+SHL.DE,,,Europa,DAX,
+SIE.DE,,,Europa,DAX,
+SY1.DE,,,Europa,DAX,
+VNA.DE,,,Europa,DAX,
+VOW3.DE,,,Europa,DAX,
+ZAL.DE,,,Europa,DAX,
+ENR.DE,,,Europa,DAX,
+AZN.L,,,Europa,FTSE 100,
+SHEL.L,,,Europa,FTSE 100,
+HSBA.L,,,Europa,FTSE 100,
+ULVR.L,,,Europa,FTSE 100,
+BP.L,,,Europa,FTSE 100,
+GSK.L,,,Europa,FTSE 100,
+RIO.L,,,Europa,FTSE 100,
+BATS.L,,,Europa,FTSE 100,
+LSEG.L,,,Europa,FTSE 100,
+NG.L,,,Europa,FTSE 100,
+VOD.L,,,Europa,FTSE 100,
+DGE.L,,,Europa,FTSE 100,
+GLEN.L,,,Europa,FTSE 100,
+BARC.L,,,Europa,FTSE 100,
+LLOY.L,,,Europa,FTSE 100,
+REL.L,,,Europa,FTSE 100,
+NWG.L,,,Europa,FTSE 100,
+PRU.L,,,Europa,FTSE 100,
+IMB.L,,,Europa,FTSE 100,
+AAL.L,,,Europa,FTSE 100,
+EXPN.L,,,Europa,FTSE 100,
+RR.L,,,Europa,FTSE 100,
+STAN.L,,,Europa,FTSE 100,
+TSCO.L,,,Europa,FTSE 100,
+PSON.L,,,Europa,FTSE 100,
+SGE.L,,,Europa,FTSE 100,
+BA.L,,,Europa,FTSE 100,
+ABF.L,,,Europa,FTSE 100,
+WPP.L,,,Europa,FTSE 100,
+HIK.L,,,Europa,FTSE 100,
+HLN.L,,,Europa,FTSE 100,
+HLMA.L,,,Europa,FTSE 100,
+IHG.L,,,Europa,FTSE 100,
+KGF.L,,,Europa,FTSE 100,
+NXT.L,,,Europa,FTSE 100,
+OCDO.L,,,Europa,FTSE 100,
+RTO.L,,,Europa,FTSE 100,
+SGRO.L,,,Europa,FTSE 100,
+SMIN.L,,,Europa,FTSE 100,
+SMT.L,,,Europa,FTSE 100,
+SN.L,,,Europa,FTSE 100,
+SSE.L,,,Europa,FTSE 100,
+SVT.L,,,Europa,FTSE 100,
+WEIR.L,,,Europa,FTSE 100,
+III.L,,,Europa,FTSE 100,
+CRDA.L,,,Europa,FTSE 100,
+LAND.L,,,Europa,FTSE 100,
+MNG.L,,,Europa,FTSE 100,
+PSN.L,,,Europa,FTSE 100,
+JD.L,,,Europa,FTSE 100,
+MKS.L,,,Europa,FTSE 100,
+RKT.L,,,Europa,FTSE 100,
+UTG.L,,,Europa,FTSE 100,
+CCH.L,,,Europa,FTSE 100,
+DCC.L,,,Europa,FTSE 100,
+FRAS.L,,,Europa,FTSE 100,
+WTB.L,,,Europa,FTSE 100,
+ENT.L,,,Europa,FTSE 100,
+IMI.L,,,Europa,FTSE 100,
+RS1.L,,,Europa,FTSE 100,
+CPG.L,,,Europa,FTSE 100,
+ITRK.L,,,Europa,FTSE 100,
+PAG.L,,,Europa,FTSE 100,
+MNDI.L,,,Europa,FTSE 100,
+AUTO.L,,,Europa,FTSE 100,
+BNZL.L,,,Europa,FTSE 100,
+BWY.L,,,Europa,FTSE 100,
+CNA.L,,,Europa,FTSE 100,
+DPLM.L,,,Europa,FTSE 100,
+EZJ.L,,,Europa,FTSE 100,
+HWDN.L,,,Europa,FTSE 100,
+IGG.L,,,Europa,FTSE 100,
+JMAT.L,,,Europa,FTSE 100,
+LMP.L,,,Europa,FTSE 100,
+MSLH.L,,,Europa,FTSE 100,
+SPX.L,,,Europa,FTSE 100,
+TBCG.L,,,Europa,FTSE 100,
+TRIG.L,,,Europa,FTSE 100,
+UU.L,,,Europa,FTSE 100,
+VCT.L,,,Europa,FTSE 100,
+WISE.L,,,Europa,FTSE 100,
+OXIG.L,,,Europa,FTSE 100,
+AI.PA,,,Europa,CAC 40,
+AIR.PA,,,Europa,CAC 40,
+ALO.PA,,,Europa,CAC 40,
+BN.PA,,,Europa,CAC 40,
+BNP.PA,,,Europa,CAC 40,
+CA.PA,,,Europa,CAC 40,
+CAP.PA,,,Europa,CAC 40,
+DG.PA,,,Europa,CAC 40,
+DSY.PA,,,Europa,CAC 40,
+ENGI.PA,,,Europa,CAC 40,
+EL.PA,,,Europa,CAC 40,
+GLE.PA,,,Europa,CAC 40,
+HO.PA,,,Europa,CAC 40,
+KER.PA,,,Europa,CAC 40,
+LR.PA,,,Europa,CAC 40,
+MC.PA,,,Europa,CAC 40,
+ML.PA,,,Europa,CAC 40,
+ORA.PA,,,Europa,CAC 40,
+RI.PA,,,Europa,CAC 40,
+RMS.PA,,,Europa,CAC 40,
+RNO.PA,,,Europa,CAC 40,
+SAF.PA,,,Europa,CAC 40,
+SAN.PA,,,Europa,CAC 40,
+SGO.PA,,,Europa,CAC 40,
+SU.PA,,,Europa,CAC 40,
+TTE.PA,,,Europa,CAC 40,
+VIE.PA,,,Europa,CAC 40,
+VIV.PA,,,Europa,CAC 40,
+FR.PA,,,Europa,CAC 40,
+PUB.PA,,,Europa,CAC 40,
+SW.PA,,,Europa,CAC 40,
+AC.PA,,,Europa,CAC 40,
+WLN.PA,,,Europa,CAC 40,
+TE.PA,,,Europa,CAC 40,
+RCO.PA,,,Europa,CAC 40,
+TFI.PA,,,Europa,CAC 40,
+URW.PA,,,Europa,CAC 40,
+CS.PA,,,Europa,CAC 40,
+A2A.MI,,,Europa,FTSE MIB,
+AMP.MI,,,Europa,FTSE MIB,
+AZM.MI,,,Europa,FTSE MIB,
+BAMI.MI,,,Europa,FTSE MIB,
+CPR.MI,,,Europa,FTSE MIB,
+ENEL.MI,,,Europa,FTSE MIB,
+ENI.MI,,,Europa,FTSE MIB,
+ERG.MI,,,Europa,FTSE MIB,
+FBK.MI,,,Europa,FTSE MIB,
+G.MI,,,Europa,FTSE MIB,
+HER.MI,,,Europa,FTSE MIB,
+ISP.MI,,,Europa,FTSE MIB,
+LDO.MI,,,Europa,FTSE MIB,
+MB.MI,,,Europa,FTSE MIB,
+MONC.MI,,,Europa,FTSE MIB,
+NEXI.MI,,,Europa,FTSE MIB,
+PRY.MI,,,Europa,FTSE MIB,
+PST.MI,,,Europa,FTSE MIB,
+RACE.MI,,,Europa,FTSE MIB,
+SRG.MI,,,Europa,FTSE MIB,
+TEN.MI,,,Europa,FTSE MIB,
+TIT.MI,,,Europa,FTSE MIB,
+TRN.MI,,,Europa,FTSE MIB,
+UCG.MI,,,Europa,FTSE MIB,
+SFER.MI,,,Europa,FTSE MIB,
+SPM.MI,,,Europa,FTSE MIB,
+DIA.MI,,,Europa,FTSE MIB,
+INW.MI,,,Europa,FTSE MIB,
+PIRC.MI,,,Europa,FTSE MIB,
+BGN.MI,,,Europa,FTSE MIB,
+BMED.MI,,,Europa,FTSE MIB,
+SFL.MI,,,Europa,FTSE MIB,
+UNI.MI,,,Europa,FTSE MIB,
+BZU.MI,,,Europa,FTSE MIB,
+BPE.MI,,,Europa,FTSE MIB,
+BMPS.MI,,,Europa,FTSE MIB,
+LTMC.MI,,,Europa,FTSE MIB,
+STLAM.MI,,,Europa,FTSE MIB,
+STMMI.MI,,,Europa,FTSE MIB,
+IG.MI,,,Europa,FTSE MIB,
+IVG.MI,,,Europa,FTSE MIB,
+REY.MI,,,Europa,FTSE MIB,
+ASML.AS,,,Europa,AEX,
+ADYEN.AS,,,Europa,AEX,
+HEIA.AS,,,Europa,AEX,
+INGA.AS,,,Europa,AEX,
+PHIA.AS,,,Europa,AEX,
+AKZA.AS,,,Europa,AEX,
+ABN.AS,,,Europa,AEX,
+AGN.AS,,,Europa,AEX,
+ASM.AS,,,Europa,AEX,
+BESI.AS,,,Europa,AEX,
+IMCD.AS,,,Europa,AEX,
+KPN.AS,,,Europa,AEX,
+NN.AS,,,Europa,AEX,
+RAND.AS,,,Europa,AEX,
+SBMO.AS,,,Europa,AEX,
+UMG.AS,,,Europa,AEX,
+WKL.AS,,,Europa,AEX,
+DSFIR.AS,,,Europa,AEX,
+LIGHT.AS,,,Europa,AEX,
+MT.AS,,,Europa,AEX,
+AD.AS,,,Europa,AEX,
+PRX.AS,,,Europa,AEX,
+ASRNL.AS,,,Europa,AEX,
+ACS.MC,,,Europa,IBEX 35,
+ACX.MC,,,Europa,IBEX 35,
+AENA.MC,,,Europa,IBEX 35,
+ANA.MC,,,Europa,IBEX 35,
+BBVA.MC,,,Europa,IBEX 35,
+BKT.MC,,,Europa,IBEX 35,
+CABK.MC,,,Europa,IBEX 35,
+CLNX.MC,,,Europa,IBEX 35,
+COL.MC,,,Europa,IBEX 35,
+ELE.MC,,,Europa,IBEX 35,
+ENG.MC,,,Europa,IBEX 35,
+GRF.MC,,,Europa,IBEX 35,
+IAG.MC,,,Europa,IBEX 35,
+IBE.MC,,,Europa,IBEX 35,
+IDR.MC,,,Europa,IBEX 35,
+ITX.MC,,,Europa,IBEX 35,
+MAP.MC,,,Europa,IBEX 35,
+MEL.MC,,,Europa,IBEX 35,
+NTGY.MC,,,Europa,IBEX 35,
+RED.MC,,,Europa,IBEX 35,
+REP.MC,,,Europa,IBEX 35,
+ROVI.MC,,,Europa,IBEX 35,
+SAB.MC,,,Europa,IBEX 35,
+SAN.MC,,,Europa,IBEX 35,
+TEF.MC,,,Europa,IBEX 35,
+VIS.MC,,,Europa,IBEX 35,
+FER.MC,,,Europa,IBEX 35,
+LOG.MC,,,Europa,IBEX 35,
+AMS.MC,,,Europa,IBEX 35,
+CAF.MC,,,Europa,IBEX 35,
+CIE.MC,,,Europa,IBEX 35,
+PHM.MC,,,Europa,IBEX 35,
+TRE.MC,,,Europa,IBEX 35,
+ABBN.SW,,,Europa,SMI,
+ALC.SW,,,Europa,SMI,
+GEBN.SW,,,Europa,SMI,
+GIVN.SW,,,Europa,SMI,
+HOLN.SW,,,Europa,SMI,
+KNIN.SW,,,Europa,SMI,
+LONN.SW,,,Europa,SMI,
+LOGN.SW,,,Europa,SMI,
+NESN.SW,,,Europa,SMI,
+NOVN.SW,,,Europa,SMI,
+PGHN.SW,,,Europa,SMI,
+CFR.SW,,,Europa,SMI,
+SIKA.SW,,,Europa,SMI,
+SLHN.SW,,,Europa,SMI,
+SREN.SW,,,Europa,SMI,
+SCMN.SW,,,Europa,SMI,
+SGSN.SW,,,Europa,SMI,
+UBSG.SW,,,Europa,SMI,
+ZURN.SW,,,Europa,SMI,
+ROP.SW,,,Europa,SMI,
+EXO.AS,,,Europa,AEX,
+BT-A.L,,,Europa,FTSE 100,
+IRE.MI,,,Europa,FTSE MIB,
+SLR.MC,,,Europa,IBEX 35,
+BTRW.L,,,Europa,FTSE 100,
+ICG.L,,,Europa,FTSE 100,
+ANTO.L,,,Europa,FTSE 100,
+INF.L,,,Europa,FTSE 100,
+LGEN.L,,,Europa,FTSE 100,
+AV.L,,,Europa,FTSE 100,
+HSX.L,,,Europa,FTSE 100,
+ADM.L,,,Europa,FTSE 100,
