@@ -1,10 +1,10 @@
 {
- "aggiornato": "2026-12-28T16:32+00:00",
+ "aggiornato": "2026-12-28T17:17+00:00",
  "segnali": [
   {
    "data": "2026-12-28",
    "ticker": "WKL.AS",
-   "nome": "",
+   "nome": "Wolters Kluwer N.V.",
    "area": "Europa",
    "segnale": "rsi_esce_ipercomprato",
    "descrizione": "RSI scende sotto 70",
@@ -13,7 +13,7 @@
   {
    "data": "2026-12-28",
    "ticker": "VOW3.DE",
-   "nome": "",
+   "nome": "Volkswagen AG",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -22,7 +22,7 @@
   {
    "data": "2026-12-28",
    "ticker": "UNI.MI",
-   "nome": "",
+   "nome": "Unipol Assicurazioni S.p.A.",
    "area": "Europa",
    "segnale": "massimo_52s",
    "descrizione": "Nuovo massimo a 52 settimane",
@@ -31,7 +31,7 @@
   {
    "data": "2026-12-28",
    "ticker": "UMG.AS",
-   "nome": "",
+   "nome": "Universal Music Group N.V.",
    "area": "Europa",
    "segnale": "rsi_esce_ipercomprato",
    "descrizione": "RSI scende sotto 70",
@@ -40,7 +40,7 @@
   {
    "data": "2026-12-28",
    "ticker": "UBSG.SW",
-   "nome": "",
+   "nome": "UBS Group AG",
    "area": "Europa",
    "segnale": "incrocio_morte",
    "descrizione": "Media 50 sotto media 200",
@@ -49,7 +49,7 @@
   {
    "data": "2026-12-28",
    "ticker": "TIT.MI",
-   "nome": "",
+   "nome": "Telecom Italia S.p.A.",
    "area": "Europa",
    "segnale": "rsi_esce_ipercomprato",
    "descrizione": "RSI scende sotto 70",
@@ -58,7 +58,7 @@
   {
    "data": "2026-12-28",
    "ticker": "TEF.MC",
-   "nome": "",
+   "nome": "Telefónica, S.A.",
    "area": "Europa",
    "segnale": "rsi_esce_ipercomprato",
    "descrizione": "RSI scende sotto 70",
@@ -67,7 +67,7 @@
   {
    "data": "2026-12-28",
    "ticker": "SY1.DE",
-   "nome": "",
+   "nome": "Symrise AG",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -76,7 +76,7 @@
   {
    "data": "2026-12-28",
    "ticker": "SIKA.SW",
-   "nome": "",
+   "nome": "Sika AG",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -84,8 +84,35 @@
   },
   {
    "data": "2026-12-28",
+   "ticker": "SCMN.SW",
+   "nome": "Swisscom AG",
+   "area": "Europa",
+   "segnale": "stella_cadente",
+   "descrizione": "Candela stella cadente",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-28",
+   "ticker": "SAN.PA",
+   "nome": "Sanofi",
+   "area": "Europa",
+   "segnale": "stella_cadente",
+   "descrizione": "Candela stella cadente",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-28",
+   "ticker": "ROVI.MC",
+   "nome": "Laboratorios Farmaceuticos Rovi, S.A.",
+   "area": "Europa",
+   "segnale": "engulfing_ribasso",
+   "descrizione": "Engulfing ribassista",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-28",
    "ticker": "RMS.PA",
-   "nome": "",
+   "nome": "Hermès International Société en commandite par actions",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -94,7 +121,7 @@
   {
    "data": "2026-12-28",
    "ticker": "PUB.PA",
-   "nome": "",
+   "nome": "Publicis Groupe S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -103,7 +130,7 @@
   {
    "data": "2026-12-28",
    "ticker": "PIRC.MI",
-   "nome": "",
+   "nome": "Pirelli & C. S.p.A.",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -112,7 +139,7 @@
   {
    "data": "2026-12-28",
    "ticker": "PHIA.AS",
-   "nome": "",
+   "nome": "Koninklijke Philips N.V.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -121,7 +148,7 @@
   {
    "data": "2026-12-28",
    "ticker": "PGHN.SW",
-   "nome": "",
+   "nome": "Partners Group Holding AG",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -130,7 +157,7 @@
   {
    "data": "2026-12-28",
    "ticker": "MRK.DE",
-   "nome": "",
+   "nome": "Merck KGaA",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -139,7 +166,7 @@
   {
    "data": "2026-12-28",
    "ticker": "MONC.MI",
-   "nome": "",
+   "nome": "Moncler S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -147,8 +174,26 @@
   },
   {
    "data": "2026-12-28",
+   "ticker": "MAP.MC",
+   "nome": "Mapfre, S.A.",
+   "area": "Europa",
+   "segnale": "sopra_media200",
+   "descrizione": "Prezzo torna sopra media 200",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-28",
+   "ticker": "KPN.AS",
+   "nome": "Koninklijke KPN N.V.",
+   "area": "Europa",
+   "segnale": "stella_cadente",
+   "descrizione": "Candela stella cadente",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-28",
    "ticker": "KNIN.SW",
-   "nome": "",
+   "nome": "Kuehne + Nagel International AG",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -157,7 +202,7 @@
   {
    "data": "2026-12-28",
    "ticker": "IAG.MC",
-   "nome": "",
+   "nome": "International Consolidated Airlines Group S.A.",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -166,7 +211,7 @@
   {
    "data": "2026-12-28",
    "ticker": "HOLN.SW",
-   "nome": "",
+   "nome": "Holcim AG",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -175,7 +220,7 @@
   {
    "data": "2026-12-28",
    "ticker": "HNR1.DE",
-   "nome": "",
+   "nome": "Hannover Rück SE",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -183,26 +228,26 @@
   },
   {
    "data": "2026-12-28",
-   "ticker": "HER.MI",
-   "nome": "",
-   "area": "Europa",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-28",
    "ticker": "FR.PA",
-   "nome": "",
+   "nome": "Valeo SE",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-28",
+   "ticker": "FBK.MI",
+   "nome": "FinecoBank Banca Fineco S.p.A.",
+   "area": "Europa",
+   "segnale": "sopra_media200",
+   "descrizione": "Prezzo torna sopra media 200",
    "direzione": 1
   },
   {
    "data": "2026-12-28",
    "ticker": "ENR.DE",
-   "nome": "",
+   "nome": "Siemens Energy AG",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -210,8 +255,8 @@
   },
   {
    "data": "2026-12-28",
-   "ticker": "DHL.DE",
-   "nome": "",
+   "ticker": "ENEL.MI",
+   "nome": "Enel SpA",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -219,17 +264,26 @@
   },
   {
    "data": "2026-12-28",
-   "ticker": "DHL.DE",
-   "nome": "",
+   "ticker": "ELE.MC",
+   "nome": "Endesa, S.A.",
    "area": "Europa",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
+   "segnale": "stella_cadente",
+   "descrizione": "Candela stella cadente",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-28",
+   "ticker": "DHL.DE",
+   "nome": "DHL AG",
+   "area": "Europa",
+   "segnale": "macd_su",
+   "descrizione": "MACD incrocia al rialzo",
    "direzione": 1
   },
   {
    "data": "2026-12-28",
    "ticker": "DBK.DE",
-   "nome": "",
+   "nome": "Deutsche Bank Aktiengesellschaft",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -238,7 +292,7 @@
   {
    "data": "2026-12-28",
    "ticker": "CA.PA",
-   "nome": "",
+   "nome": "Carrefour SA",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -247,7 +301,7 @@
   {
    "data": "2026-12-28",
    "ticker": "BZU.MI",
-   "nome": "",
+   "nome": "Buzzi S.p.A.",
    "area": "Europa",
    "segnale": "incrocio_oro",
    "descrizione": "Media 50 sopra media 200",
@@ -256,7 +310,7 @@
   {
    "data": "2026-12-28",
    "ticker": "BPE.MI",
-   "nome": "",
+   "nome": "BPER Banca SpA",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -265,7 +319,7 @@
   {
    "data": "2026-12-28",
    "ticker": "AZM.MI",
-   "nome": "",
+   "nome": "Azimut Holding S.p.A.",
    "area": "Europa",
    "segnale": "incrocio_oro",
    "descrizione": "Media 50 sopra media 200",
@@ -273,17 +327,8 @@
   },
   {
    "data": "2026-12-28",
-   "ticker": "ALO.PA",
-   "nome": "",
-   "area": "Europa",
-   "segnale": "engulfing_ribasso",
-   "descrizione": "Engulfing ribassista",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-28",
    "ticker": "AD.AS",
-   "nome": "",
+   "nome": "Koninklijke Ahold Delhaize N.V.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -292,7 +337,7 @@
   {
    "data": "2026-12-28",
    "ticker": "ACX.MC",
-   "nome": "",
+   "nome": "Acerinox, S.A.",
    "area": "Europa",
    "segnale": "sotto_media200",
    "descrizione": "Prezzo scende sotto media 200",
@@ -346,7 +391,7 @@
   {
    "data": "2026-12-24",
    "ticker": "UU.L",
-   "nome": "",
+   "nome": "United Utilities Group PLC",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -364,7 +409,7 @@
   {
    "data": "2026-12-24",
    "ticker": "URW.PA",
-   "nome": "",
+   "nome": "Unibail-Rodamco-Westfield SE",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -418,7 +463,7 @@
   {
    "data": "2026-12-24",
    "ticker": "TSCO.L",
-   "nome": "",
+   "nome": "Tesco PLC",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -436,7 +481,7 @@
   {
    "data": "2026-12-24",
    "ticker": "TRE.MC",
-   "nome": "",
+   "nome": "Técnicas Reunidas, S.A.",
    "area": "Europa",
    "segnale": "rsi_esce_ipercomprato",
    "descrizione": "RSI scende sotto 70",
@@ -463,7 +508,7 @@
   {
    "data": "2026-12-24",
    "ticker": "SVT.L",
-   "nome": "",
+   "nome": "Severn Trent PLC",
    "area": "Europa",
    "segnale": "engulfing_rialzo",
    "descrizione": "Engulfing rialzista",
@@ -481,7 +526,7 @@
   {
    "data": "2026-12-24",
    "ticker": "STAN.L",
-   "nome": "",
+   "nome": "Standard Chartered PLC",
    "area": "Europa",
    "segnale": "incrocio_morte",
    "descrizione": "Media 50 sotto media 200",
@@ -490,7 +535,7 @@
   {
    "data": "2026-12-24",
    "ticker": "SPX.L",
-   "nome": "",
+   "nome": "Spirax Group plc",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -526,7 +571,7 @@
   {
    "data": "2026-12-24",
    "ticker": "SMT.L",
-   "nome": "",
+   "nome": "Scottish Mortgage Ord",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -535,7 +580,7 @@
   {
    "data": "2026-12-24",
    "ticker": "SHEL.L",
-   "nome": "",
+   "nome": "Shell plc",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -544,7 +589,7 @@
   {
    "data": "2026-12-24",
    "ticker": "SBMO.AS",
-   "nome": "",
+   "nome": "SBM Offshore N.V.",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -553,7 +598,7 @@
   {
    "data": "2026-12-24",
    "ticker": "SAB.MC",
-   "nome": "",
+   "nome": "Banco de Sabadell, S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -571,7 +616,7 @@
   {
    "data": "2026-12-24",
    "ticker": "RR.L",
-   "nome": "",
+   "nome": "Rolls-Royce Holdings plc",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -589,7 +634,7 @@
   {
    "data": "2026-12-24",
    "ticker": "RNO.PA",
-   "nome": "",
+   "nome": "Renault SA",
    "area": "Europa",
    "segnale": "incrocio_oro",
    "descrizione": "Media 50 sopra media 200",
@@ -598,7 +643,7 @@
   {
    "data": "2026-12-24",
    "ticker": "RNO.PA",
-   "nome": "",
+   "nome": "Renault SA",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -634,7 +679,7 @@
   {
    "data": "2026-12-24",
    "ticker": "RAND.AS",
-   "nome": "",
+   "nome": "Randstad N.V.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -643,7 +688,7 @@
   {
    "data": "2026-12-24",
    "ticker": "PRU.L",
-   "nome": "",
+   "nome": "Prudential plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -805,7 +850,7 @@
   {
    "data": "2026-12-24",
    "ticker": "NN.AS",
-   "nome": "",
+   "nome": "NN Group N.V.",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -850,7 +895,7 @@
   {
    "data": "2026-12-24",
    "ticker": "MNG.L",
-   "nome": "",
+   "nome": "M&G plc",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -913,7 +958,7 @@
   {
    "data": "2026-12-24",
    "ticker": "MAP.MC",
-   "nome": "",
+   "nome": "Mapfre, S.A.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -958,7 +1003,7 @@
   {
    "data": "2026-12-24",
    "ticker": "LSEG.L",
-   "nome": "",
+   "nome": "London Stock Exchange Group plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -976,7 +1021,7 @@
   {
    "data": "2026-12-24",
    "ticker": "LIGHT.AS",
-   "nome": "",
+   "nome": "Signify N.V.",
    "area": "Europa",
    "segnale": "engulfing_rialzo",
    "descrizione": "Engulfing rialzista",
@@ -1039,7 +1084,7 @@
   {
    "data": "2026-12-24",
    "ticker": "JMAT.L",
-   "nome": "",
+   "nome": "Johnson Matthey Plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -1048,7 +1093,7 @@
   {
    "data": "2026-12-24",
    "ticker": "JD.L",
-   "nome": "",
+   "nome": "JD Sports Fashion Plc",
    "area": "Europa",
    "segnale": "rsi_esce_ipervenduto",
    "descrizione": "RSI risale sopra 30",
@@ -1057,7 +1102,7 @@
   {
    "data": "2026-12-24",
    "ticker": "JD.L",
-   "nome": "",
+   "nome": "JD Sports Fashion Plc",
    "area": "Europa",
    "segnale": "engulfing_rialzo",
    "descrizione": "Engulfing rialzista",
@@ -1084,7 +1129,7 @@
   {
    "data": "2026-12-24",
    "ticker": "ITX.MC",
-   "nome": "",
+   "nome": "Industria de Diseño Textil, S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -1120,7 +1165,7 @@
   {
    "data": "2026-12-24",
    "ticker": "INF.L",
-   "nome": "",
+   "nome": "Informa plc",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -1129,7 +1174,7 @@
   {
    "data": "2026-12-24",
    "ticker": "IMB.L",
-   "nome": "",
+   "nome": "Imperial Brands PLC",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -1138,7 +1183,7 @@
   {
    "data": "2026-12-24",
    "ticker": "IMB.L",
-   "nome": "",
+   "nome": "Imperial Brands PLC",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -1147,7 +1192,7 @@
   {
    "data": "2026-12-24",
    "ticker": "III.L",
-   "nome": "",
+   "nome": "3i Group Ord",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -1165,7 +1210,7 @@
   {
    "data": "2026-12-24",
    "ticker": "IAG.MC",
-   "nome": "",
+   "nome": "International Consolidated Airlines Group S.A.",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -1174,7 +1219,7 @@
   {
    "data": "2026-12-24",
    "ticker": "HWDN.L",
-   "nome": "",
+   "nome": "Howden Joinery Group Plc",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -1201,7 +1246,7 @@
   {
    "data": "2026-12-24",
    "ticker": "HLN.L",
-   "nome": "",
+   "nome": "Haleon plc",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -1237,7 +1282,7 @@
   {
    "data": "2026-12-24",
    "ticker": "GSK.L",
-   "nome": "",
+   "nome": "GSK plc",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -1264,7 +1309,7 @@
   {
    "data": "2026-12-24",
    "ticker": "GLE.PA",
-   "nome": "",
+   "nome": "Société Générale Société anonyme",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -1291,7 +1336,7 @@
   {
    "data": "2026-12-24",
    "ticker": "FR.PA",
-   "nome": "",
+   "nome": "Valeo SE",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -1327,7 +1372,7 @@
   {
    "data": "2026-12-24",
    "ticker": "EXO.AS",
-   "nome": "",
+   "nome": "Exor N.V.",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -1372,7 +1417,7 @@
   {
    "data": "2026-12-24",
    "ticker": "ENT.L",
-   "nome": "",
+   "nome": "Entain Plc",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -1381,7 +1426,7 @@
   {
    "data": "2026-12-24",
    "ticker": "ENG.MC",
-   "nome": "",
+   "nome": "Enagás, S.A.",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -1435,7 +1480,7 @@
   {
    "data": "2026-12-24",
    "ticker": "DSY.PA",
-   "nome": "",
+   "nome": "Dassault Systèmes SE",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -1498,7 +1543,7 @@
   {
    "data": "2026-12-24",
    "ticker": "DCC.L",
-   "nome": "",
+   "nome": "DCC Energy plc",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -1615,7 +1660,7 @@
   {
    "data": "2026-12-24",
    "ticker": "CABK.MC",
-   "nome": "",
+   "nome": "CaixaBank, S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -1642,7 +1687,7 @@
   {
    "data": "2026-12-24",
    "ticker": "BWY.L",
-   "nome": "",
+   "nome": "Bellway p.l.c.",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -1651,7 +1696,7 @@
   {
    "data": "2026-12-24",
    "ticker": "BTRW.L",
-   "nome": "",
+   "nome": "Barratt Redrow plc",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -1669,7 +1714,7 @@
   {
    "data": "2026-12-24",
    "ticker": "AV.L",
-   "nome": "",
+   "nome": "Aviva plc",
    "area": "Europa",
    "segnale": "massimo_52s",
    "descrizione": "Nuovo massimo a 52 settimane",
@@ -1678,7 +1723,7 @@
   {
    "data": "2026-12-24",
    "ticker": "ASRNL.AS",
-   "nome": "",
+   "nome": "ASR Nederland N.V.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -1687,7 +1732,7 @@
   {
    "data": "2026-12-24",
    "ticker": "ASM.AS",
-   "nome": "",
+   "nome": "ASM International NV",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -1786,7 +1831,7 @@
   {
    "data": "2026-12-24",
    "ticker": "AC.PA",
-   "nome": "",
+   "nome": "Accor SA",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -1912,7 +1957,7 @@
   {
    "data": "2026-12-23",
    "ticker": "URW.PA",
-   "nome": "",
+   "nome": "Unibail-Rodamco-Westfield SE",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -1939,7 +1984,7 @@
   {
    "data": "2026-12-23",
    "ticker": "UCG.MI",
-   "nome": "",
+   "nome": "UniCredit S.p.A.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -1975,7 +2020,7 @@
   {
    "data": "2026-12-23",
    "ticker": "TTE.PA",
-   "nome": "",
+   "nome": "TotalEnergies SE",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -1984,7 +2029,7 @@
   {
    "data": "2026-12-23",
    "ticker": "TTE.PA",
-   "nome": "",
+   "nome": "TotalEnergies SE",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -2002,7 +2047,7 @@
   {
    "data": "2026-12-23",
    "ticker": "TRE.MC",
-   "nome": "",
+   "nome": "Técnicas Reunidas, S.A.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2029,7 +2074,7 @@
   {
    "data": "2026-12-23",
    "ticker": "STLAM.MI",
-   "nome": "",
+   "nome": "Stellantis N.V.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2038,7 +2083,7 @@
   {
    "data": "2026-12-23",
    "ticker": "SREN.SW",
-   "nome": "",
+   "nome": "Swiss Re AG",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2074,7 +2119,7 @@
   {
    "data": "2026-12-23",
    "ticker": "SMIN.L",
-   "nome": "",
+   "nome": "Smiths Group plc",
    "area": "Europa",
    "segnale": "massimo_52s",
    "descrizione": "Nuovo massimo a 52 settimane",
@@ -2083,7 +2128,7 @@
   {
    "data": "2026-12-23",
    "ticker": "SLHN.SW",
-   "nome": "",
+   "nome": "Swiss Life Holding AG",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2101,7 +2146,7 @@
   {
    "data": "2026-12-23",
    "ticker": "SIKA.SW",
-   "nome": "",
+   "nome": "Sika AG",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2110,7 +2155,7 @@
   {
    "data": "2026-12-23",
    "ticker": "SIE.DE",
-   "nome": "",
+   "nome": "Siemens Aktiengesellschaft",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -2119,7 +2164,7 @@
   {
    "data": "2026-12-23",
    "ticker": "SIE.DE",
-   "nome": "",
+   "nome": "Siemens Aktiengesellschaft",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2128,7 +2173,7 @@
   {
    "data": "2026-12-23",
    "ticker": "SHL.DE",
-   "nome": "",
+   "nome": "Siemens Healthineers AG",
    "area": "Europa",
    "segnale": "massimo_52s",
    "descrizione": "Nuovo massimo a 52 settimane",
@@ -2146,7 +2191,7 @@
   {
    "data": "2026-12-23",
    "ticker": "SAF.PA",
-   "nome": "",
+   "nome": "Safran SA",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2155,7 +2200,7 @@
   {
    "data": "2026-12-23",
    "ticker": "RWE.DE",
-   "nome": "",
+   "nome": "RWE Aktiengesellschaft",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2173,7 +2218,7 @@
   {
    "data": "2026-12-23",
    "ticker": "RTO.L",
-   "nome": "",
+   "nome": "Rentokil Initial plc",
    "area": "Europa",
    "segnale": "engulfing_rialzo",
    "descrizione": "Engulfing rialzista",
@@ -2182,7 +2227,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ROVI.MC",
-   "nome": "",
+   "nome": "Laboratorios Farmaceuticos Rovi, S.A.",
    "area": "Europa",
    "segnale": "rsi_esce_ipercomprato",
    "descrizione": "RSI scende sotto 70",
@@ -2191,7 +2236,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ROP.SW",
-   "nome": "",
+   "nome": "Roche Holding AG",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2218,7 +2263,7 @@
   {
    "data": "2026-12-23",
    "ticker": "REP.MC",
-   "nome": "",
+   "nome": "Repsol, S.A.",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -2227,7 +2272,7 @@
   {
    "data": "2026-12-23",
    "ticker": "REL.L",
-   "nome": "",
+   "nome": "RELX PLC",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2254,7 +2299,7 @@
   {
    "data": "2026-12-23",
    "ticker": "PSN.L",
-   "nome": "",
+   "nome": "Persimmon Plc",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -2263,7 +2308,7 @@
   {
    "data": "2026-12-23",
    "ticker": "PRY.MI",
-   "nome": "",
+   "nome": "Prysmian S.p.A.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2317,7 +2362,7 @@
   {
    "data": "2026-12-23",
    "ticker": "PIRC.MI",
-   "nome": "",
+   "nome": "Pirelli & C. S.p.A.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2389,7 +2434,7 @@
   {
    "data": "2026-12-23",
    "ticker": "NWG.L",
-   "nome": "",
+   "nome": "NatWest Group plc",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2425,7 +2470,7 @@
   {
    "data": "2026-12-23",
    "ticker": "MUV2.DE",
-   "nome": "",
+   "nome": "Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2434,7 +2479,7 @@
   {
    "data": "2026-12-23",
    "ticker": "MUV2.DE",
-   "nome": "",
+   "nome": "Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München",
    "area": "Europa",
    "segnale": "massimo_52s",
    "descrizione": "Nuovo massimo a 52 settimane",
@@ -2479,7 +2524,7 @@
   {
    "data": "2026-12-23",
    "ticker": "MRK.DE",
-   "nome": "",
+   "nome": "Merck KGaA",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2488,7 +2533,7 @@
   {
    "data": "2026-12-23",
    "ticker": "MONC.MI",
-   "nome": "",
+   "nome": "Moncler S.p.A.",
    "area": "Europa",
    "segnale": "rsi_esce_ipervenduto",
    "descrizione": "RSI risale sopra 30",
@@ -2497,7 +2542,7 @@
   {
    "data": "2026-12-23",
    "ticker": "MNG.L",
-   "nome": "",
+   "nome": "M&G plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2524,7 +2569,7 @@
   {
    "data": "2026-12-23",
    "ticker": "MB.MI",
-   "nome": "",
+   "nome": "Mediobanca Banca di Credito Finanziario S.p.A.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2542,7 +2587,7 @@
   {
    "data": "2026-12-23",
    "ticker": "LR.PA",
-   "nome": "",
+   "nome": "Legrand SA",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2560,7 +2605,7 @@
   {
    "data": "2026-12-23",
    "ticker": "LOGN.SW",
-   "nome": "",
+   "nome": "Logitech International S.A.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2569,7 +2614,7 @@
   {
    "data": "2026-12-23",
    "ticker": "LOG.MC",
-   "nome": "",
+   "nome": "Logista Integral, S.A.",
    "area": "Europa",
    "segnale": "stella_mattino",
    "descrizione": "Stella del mattino",
@@ -2668,7 +2713,7 @@
   {
    "data": "2026-12-23",
    "ticker": "IMI.L",
-   "nome": "",
+   "nome": "IMI plc",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2677,7 +2722,7 @@
   {
    "data": "2026-12-23",
    "ticker": "IMB.L",
-   "nome": "",
+   "nome": "Imperial Brands PLC",
    "area": "Europa",
    "segnale": "stella_mattino",
    "descrizione": "Stella del mattino",
@@ -2686,7 +2731,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ICG.L",
-   "nome": "",
+   "nome": "ICG plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2695,7 +2740,7 @@
   {
    "data": "2026-12-23",
    "ticker": "IBE.MC",
-   "nome": "",
+   "nome": "Iberdrola, S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2704,7 +2749,7 @@
   {
    "data": "2026-12-23",
    "ticker": "IAG.MC",
-   "nome": "",
+   "nome": "International Consolidated Airlines Group S.A.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2722,7 +2767,7 @@
   {
    "data": "2026-12-23",
    "ticker": "HWDN.L",
-   "nome": "",
+   "nome": "Howden Joinery Group Plc",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -2740,7 +2785,7 @@
   {
    "data": "2026-12-23",
    "ticker": "HSBA.L",
-   "nome": "",
+   "nome": "HSBC Holdings plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2749,7 +2794,7 @@
   {
    "data": "2026-12-23",
    "ticker": "HOLN.SW",
-   "nome": "",
+   "nome": "Holcim AG",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2758,7 +2803,7 @@
   {
    "data": "2026-12-23",
    "ticker": "HLMA.L",
-   "nome": "",
+   "nome": "Halma plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2767,7 +2812,7 @@
   {
    "data": "2026-12-23",
    "ticker": "HEI.DE",
-   "nome": "",
+   "nome": "Heidelberg Materials AG",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -2803,7 +2848,7 @@
   {
    "data": "2026-12-23",
    "ticker": "GLE.PA",
-   "nome": "",
+   "nome": "Société Générale Société anonyme",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -2812,7 +2857,7 @@
   {
    "data": "2026-12-23",
    "ticker": "GLE.PA",
-   "nome": "",
+   "nome": "Société Générale Société anonyme",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -2848,7 +2893,7 @@
   {
    "data": "2026-12-23",
    "ticker": "FR.PA",
-   "nome": "",
+   "nome": "Valeo SE",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2929,7 +2974,7 @@
   {
    "data": "2026-12-23",
    "ticker": "EXO.AS",
-   "nome": "",
+   "nome": "Exor N.V.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -2974,7 +3019,7 @@
   {
    "data": "2026-12-23",
    "ticker": "EOAN.DE",
-   "nome": "",
+   "nome": "E.ON SE",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2983,7 +3028,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ENG.MC",
-   "nome": "",
+   "nome": "Enagás, S.A.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -2992,7 +3037,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ENG.MC",
-   "nome": "",
+   "nome": "Enagás, S.A.",
    "area": "Europa",
    "segnale": "engulfing_rialzo",
    "descrizione": "Engulfing rialzista",
@@ -3001,7 +3046,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ELE.MC",
-   "nome": "",
+   "nome": "Endesa, S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -3055,7 +3100,7 @@
   {
    "data": "2026-12-23",
    "ticker": "DHL.DE",
-   "nome": "",
+   "nome": "DHL AG",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -3073,7 +3118,7 @@
   {
    "data": "2026-12-23",
    "ticker": "DB1.DE",
-   "nome": "",
+   "nome": "Deutsche Börse AG",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -3091,7 +3136,7 @@
   {
    "data": "2026-12-23",
    "ticker": "CON.DE",
-   "nome": "",
+   "nome": "Continental Aktiengesellschaft",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -3109,7 +3154,7 @@
   {
    "data": "2026-12-23",
    "ticker": "CLNX.MC",
-   "nome": "",
+   "nome": "Cellnex Telecom, S.A.",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -3136,7 +3181,7 @@
   {
    "data": "2026-12-23",
    "ticker": "CFR.SW",
-   "nome": "",
+   "nome": "Compagnie Financière Richemont SA",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -3217,7 +3262,7 @@
   {
    "data": "2026-12-23",
    "ticker": "BWY.L",
-   "nome": "",
+   "nome": "Bellway p.l.c.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -3226,7 +3271,7 @@
   {
    "data": "2026-12-23",
    "ticker": "BPE.MI",
-   "nome": "",
+   "nome": "BPER Banca SpA",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -3271,7 +3316,7 @@
   {
    "data": "2026-12-23",
    "ticker": "BGN.MI",
-   "nome": "",
+   "nome": "Banca Generali S.p.A.",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -3280,7 +3325,7 @@
   {
    "data": "2026-12-23",
    "ticker": "BESI.AS",
-   "nome": "",
+   "nome": "BE Semiconductor Industries N.V.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -3289,7 +3334,7 @@
   {
    "data": "2026-12-23",
    "ticker": "BBVA.MC",
-   "nome": "",
+   "nome": "Banco Bilbao Vizcaya Argentaria, S.A.",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -3298,7 +3343,7 @@
   {
    "data": "2026-12-23",
    "ticker": "BBVA.MC",
-   "nome": "",
+   "nome": "Banco Bilbao Vizcaya Argentaria, S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -3316,7 +3361,7 @@
   {
    "data": "2026-12-23",
    "ticker": "BAS.DE",
-   "nome": "",
+   "nome": "BASF SE",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -3334,7 +3379,7 @@
   {
    "data": "2026-12-23",
    "ticker": "AZM.MI",
-   "nome": "",
+   "nome": "Azimut Holding S.p.A.",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -3352,7 +3397,7 @@
   {
    "data": "2026-12-23",
    "ticker": "AV.L",
-   "nome": "",
+   "nome": "Aviva plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -3361,7 +3406,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ASRNL.AS",
-   "nome": "",
+   "nome": "ASR Nederland N.V.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -3388,7 +3433,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ANTO.L",
-   "nome": "",
+   "nome": "Antofagasta plc",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -3397,7 +3442,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ANA.MC",
-   "nome": "",
+   "nome": "Acciona, S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -3415,7 +3460,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ALV.DE",
-   "nome": "",
+   "nome": "Allianz SE",
    "area": "Europa",
    "segnale": "massimo_52s",
    "descrizione": "Nuovo massimo a 52 settimane",
@@ -3433,7 +3478,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ALC.SW",
-   "nome": "",
+   "nome": "Alcon Inc.",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -3442,7 +3487,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ALC.SW",
-   "nome": "",
+   "nome": "Alcon Inc.",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -3460,7 +3505,7 @@
   {
    "data": "2026-12-23",
    "ticker": "AIR.PA",
-   "nome": "",
+   "nome": "Airbus SE",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -3487,7 +3532,7 @@
   {
    "data": "2026-12-23",
    "ticker": "AGN.AS",
-   "nome": "",
+   "nome": "Aegon Ltd.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -3496,7 +3541,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ACX.MC",
-   "nome": "",
+   "nome": "Acerinox, S.A.",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -3505,7 +3550,7 @@
   {
    "data": "2026-12-23",
    "ticker": "ABN.AS",
-   "nome": "",
+   "nome": "ABN AMRO Bank N.V.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -3523,7 +3568,7 @@
   {
    "data": "2026-12-23",
    "ticker": "AAL.L",
-   "nome": "",
+   "nome": "Anglo American plc",
    "area": "Europa",
    "segnale": "volume_acquisto",
    "descrizione": "Volume doppio in giornata positiva",
@@ -3613,7 +3658,7 @@
   {
    "data": "2026-12-22",
    "ticker": "VOW3.DE",
-   "nome": "",
+   "nome": "Volkswagen AG",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -3649,7 +3694,7 @@
   {
    "data": "2026-12-22",
    "ticker": "UMG.AS",
-   "nome": "",
+   "nome": "Universal Music Group N.V.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -3658,7 +3703,7 @@
   {
    "data": "2026-12-22",
    "ticker": "UCG.MI",
-   "nome": "",
+   "nome": "UniCredit S.p.A.",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -3703,7 +3748,7 @@
   {
    "data": "2026-12-22",
    "ticker": "TRN.MI",
-   "nome": "",
+   "nome": "Terna S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -3748,7 +3793,7 @@
   {
    "data": "2026-12-22",
    "ticker": "TIT.MI",
-   "nome": "",
+   "nome": "Telecom Italia S.p.A.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -3757,7 +3802,7 @@
   {
    "data": "2026-12-22",
    "ticker": "TBCG.L",
-   "nome": "",
+   "nome": "TBC Bank Group PLC",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -3784,7 +3829,7 @@
   {
    "data": "2026-12-22",
    "ticker": "SVT.L",
-   "nome": "",
+   "nome": "Severn Trent PLC",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -3820,7 +3865,7 @@
   {
    "data": "2026-12-22",
    "ticker": "STAN.L",
-   "nome": "",
+   "nome": "Standard Chartered PLC",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -3829,7 +3874,7 @@
   {
    "data": "2026-12-22",
    "ticker": "SRG.MI",
-   "nome": "",
+   "nome": "Snam S.p.A.",
    "area": "Europa",
    "segnale": "incrocio_oro",
    "descrizione": "Media 50 sopra media 200",
@@ -3856,7 +3901,7 @@
   {
    "data": "2026-12-22",
    "ticker": "SMIN.L",
-   "nome": "",
+   "nome": "Smiths Group plc",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -3892,7 +3937,7 @@
   {
    "data": "2026-12-22",
    "ticker": "SHL.DE",
-   "nome": "",
+   "nome": "Siemens Healthineers AG",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -3901,7 +3946,7 @@
   {
    "data": "2026-12-22",
    "ticker": "SHEL.L",
-   "nome": "",
+   "nome": "Shell plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -3910,7 +3955,7 @@
   {
    "data": "2026-12-22",
    "ticker": "SHEL.L",
-   "nome": "",
+   "nome": "Shell plc",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -3919,7 +3964,7 @@
   {
    "data": "2026-12-22",
    "ticker": "SAN.PA",
-   "nome": "",
+   "nome": "Sanofi",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -3928,7 +3973,7 @@
   {
    "data": "2026-12-22",
    "ticker": "SAN.MC",
-   "nome": "",
+   "nome": "Banco Santander, S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -3937,7 +3982,7 @@
   {
    "data": "2026-12-22",
    "ticker": "RWE.DE",
-   "nome": "",
+   "nome": "RWE Aktiengesellschaft",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -3946,7 +3991,7 @@
   {
    "data": "2026-12-22",
    "ticker": "ROVI.MC",
-   "nome": "",
+   "nome": "Laboratorios Farmaceuticos Rovi, S.A.",
    "area": "Europa",
    "segnale": "volume_acquisto",
    "descrizione": "Volume doppio in giornata positiva",
@@ -3955,7 +4000,7 @@
   {
    "data": "2026-12-22",
    "ticker": "ROVI.MC",
-   "nome": "",
+   "nome": "Laboratorios Farmaceuticos Rovi, S.A.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -3982,7 +4027,7 @@
   {
    "data": "2026-12-22",
    "ticker": "RKT.L",
-   "nome": "",
+   "nome": "Reckitt Benckiser Group plc",
    "area": "Europa",
    "segnale": "sotto_media200",
    "descrizione": "Prezzo scende sotto media 200",
@@ -3991,7 +4036,7 @@
   {
    "data": "2026-12-22",
    "ticker": "REP.MC",
-   "nome": "",
+   "nome": "Repsol, S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -4000,7 +4045,7 @@
   {
    "data": "2026-12-22",
    "ticker": "RED.MC",
-   "nome": "",
+   "nome": "Redeia Corporación, S.A.",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -4009,7 +4054,7 @@
   {
    "data": "2026-12-22",
    "ticker": "RAND.AS",
-   "nome": "",
+   "nome": "Randstad N.V.",
    "area": "Europa",
    "segnale": "engulfing_ribasso",
    "descrizione": "Engulfing ribassista",
@@ -4018,7 +4063,7 @@
   {
    "data": "2026-12-22",
    "ticker": "RACE.MI",
-   "nome": "",
+   "nome": "Ferrari N.V.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -4027,7 +4072,7 @@
   {
    "data": "2026-12-22",
    "ticker": "RACE.MI",
-   "nome": "",
+   "nome": "Ferrari N.V.",
    "area": "Europa",
    "segnale": "massimo_52s",
    "descrizione": "Nuovo massimo a 52 settimane",
@@ -4036,7 +4081,7 @@
   {
    "data": "2026-12-22",
    "ticker": "QIA.DE",
-   "nome": "",
+   "nome": "Qiagen N.V.",
    "area": "Europa",
    "segnale": "rsi_esce_ipercomprato",
    "descrizione": "RSI scende sotto 70",
@@ -4045,7 +4090,7 @@
   {
    "data": "2026-12-22",
    "ticker": "PST.MI",
-   "nome": "",
+   "nome": "Poste Italiane S.p.A.",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -4153,7 +4198,7 @@
   {
    "data": "2026-12-22",
    "ticker": "OCDO.L",
-   "nome": "",
+   "nome": "Ocado Group plc",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -4216,7 +4261,7 @@
   {
    "data": "2026-12-22",
    "ticker": "MT.AS",
-   "nome": "",
+   "nome": "ArcelorMittal S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -4252,7 +4297,7 @@
   {
    "data": "2026-12-22",
    "ticker": "ML.PA",
-   "nome": "",
+   "nome": "Compagnie Générale des Établissements Michelin Société en commandite par actions",
    "area": "Europa",
    "segnale": "incrocio_morte",
    "descrizione": "Media 50 sotto media 200",
@@ -4261,7 +4306,7 @@
   {
    "data": "2026-12-22",
    "ticker": "ML.PA",
-   "nome": "",
+   "nome": "Compagnie Générale des Établissements Michelin Société en commandite par actions",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -4288,7 +4333,7 @@
   {
    "data": "2026-12-22",
    "ticker": "MAP.MC",
-   "nome": "",
+   "nome": "Mapfre, S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -4297,7 +4342,7 @@
   {
    "data": "2026-12-22",
    "ticker": "LSEG.L",
-   "nome": "",
+   "nome": "London Stock Exchange Group plc",
    "area": "Europa",
    "segnale": "volume_acquisto",
    "descrizione": "Volume doppio in giornata positiva",
@@ -4315,7 +4360,7 @@
   {
    "data": "2026-12-22",
    "ticker": "LONN.SW",
-   "nome": "",
+   "nome": "Lonza Group AG",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -4324,7 +4369,7 @@
   {
    "data": "2026-12-22",
    "ticker": "LOGN.SW",
-   "nome": "",
+   "nome": "Logitech International S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -4342,7 +4387,7 @@
   {
    "data": "2026-12-22",
    "ticker": "LLOY.L",
-   "nome": "",
+   "nome": "Lloyds Banking Group plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -4351,7 +4396,7 @@
   {
    "data": "2026-12-22",
    "ticker": "LGEN.L",
-   "nome": "",
+   "nome": "Legal & General Group Plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -4450,7 +4495,7 @@
   {
    "data": "2026-12-22",
    "ticker": "ITRK.L",
-   "nome": "",
+   "nome": "Intertek Group plc",
    "area": "Europa",
    "segnale": "engulfing_ribasso",
    "descrizione": "Engulfing ribassista",
@@ -4468,7 +4513,7 @@
   {
    "data": "2026-12-22",
    "ticker": "INGA.AS",
-   "nome": "",
+   "nome": "ING Groep N.V.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -4486,7 +4531,7 @@
   {
    "data": "2026-12-22",
    "ticker": "IFX.DE",
-   "nome": "",
+   "nome": "Infineon Technologies AG",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -4495,7 +4540,7 @@
   {
    "data": "2026-12-22",
    "ticker": "IFX.DE",
-   "nome": "",
+   "nome": "Infineon Technologies AG",
    "area": "Europa",
    "segnale": "stella_sera",
    "descrizione": "Stella della sera",
@@ -4522,7 +4567,7 @@
   {
    "data": "2026-12-22",
    "ticker": "IDR.MC",
-   "nome": "",
+   "nome": "Indra Sistemas, S.A.",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -4531,7 +4576,7 @@
   {
    "data": "2026-12-22",
    "ticker": "ICG.L",
-   "nome": "",
+   "nome": "ICG plc",
    "area": "Europa",
    "segnale": "incrocio_morte",
    "descrizione": "Media 50 sotto media 200",
@@ -4549,7 +4594,7 @@
   {
    "data": "2026-12-22",
    "ticker": "HWDN.L",
-   "nome": "",
+   "nome": "Howden Joinery Group Plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -4576,7 +4621,7 @@
   {
    "data": "2026-12-22",
    "ticker": "HLMA.L",
-   "nome": "",
+   "nome": "Halma plc",
    "area": "Europa",
    "segnale": "macd_giu",
    "descrizione": "MACD incrocia al ribasso",
@@ -4585,7 +4630,7 @@
   {
    "data": "2026-12-22",
    "ticker": "HLMA.L",
-   "nome": "",
+   "nome": "Halma plc",
    "area": "Europa",
    "segnale": "engulfing_ribasso",
    "descrizione": "Engulfing ribassista",
@@ -4603,7 +4648,7 @@
   {
    "data": "2026-12-22",
    "ticker": "HER.MI",
-   "nome": "",
+   "nome": "Hera S.p.A.",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -4612,7 +4657,7 @@
   {
    "data": "2026-12-22",
    "ticker": "HER.MI",
-   "nome": "",
+   "nome": "Hera S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -4621,7 +4666,7 @@
   {
    "data": "2026-12-22",
    "ticker": "HEI.DE",
-   "nome": "",
+   "nome": "Heidelberg Materials AG",
    "area": "Europa",
    "segnale": "incrocio_oro",
    "descrizione": "Media 50 sopra media 200",
@@ -4648,7 +4693,7 @@
   {
    "data": "2026-12-22",
    "ticker": "GRF.MC",
-   "nome": "",
+   "nome": "Grifols, S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -4657,7 +4702,7 @@
   {
    "data": "2026-12-22",
    "ticker": "G.MI",
-   "nome": "",
+   "nome": "Assicurazioni Generali S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -4666,7 +4711,7 @@
   {
    "data": "2026-12-22",
    "ticker": "FR.PA",
-   "nome": "",
+   "nome": "Valeo SE",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -4729,7 +4774,7 @@
   {
    "data": "2026-12-22",
    "ticker": "FBK.MI",
-   "nome": "",
+   "nome": "FinecoBank Banca Fineco S.p.A.",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -4783,7 +4828,7 @@
   {
    "data": "2026-12-22",
    "ticker": "ENI.MI",
-   "nome": "",
+   "nome": "Eni S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -4810,7 +4855,7 @@
   {
    "data": "2026-12-22",
    "ticker": "EL.PA",
-   "nome": "",
+   "nome": "EssilorLuxottica Société anonyme",
    "area": "Europa",
    "segnale": "rsi_esce_ipervenduto",
    "descrizione": "RSI risale sopra 30",
@@ -4864,7 +4909,7 @@
   {
    "data": "2026-12-22",
    "ticker": "DSFIR.AS",
-   "nome": "",
+   "nome": "DSM-Firmenich AG",
    "area": "Europa",
    "segnale": "macd_giu",
    "descrizione": "MACD incrocia al ribasso",
@@ -4936,7 +4981,7 @@
   {
    "data": "2026-12-22",
    "ticker": "DBK.DE",
-   "nome": "",
+   "nome": "Deutsche Bank Aktiengesellschaft",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -4945,7 +4990,7 @@
   {
    "data": "2026-12-22",
    "ticker": "DBK.DE",
-   "nome": "",
+   "nome": "Deutsche Bank Aktiengesellschaft",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5008,7 +5053,7 @@
   {
    "data": "2026-12-22",
    "ticker": "CS.PA",
-   "nome": "",
+   "nome": "AXA SA",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5017,7 +5062,7 @@
   {
    "data": "2026-12-22",
    "ticker": "CS.PA",
-   "nome": "",
+   "nome": "AXA SA",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -5071,7 +5116,7 @@
   {
    "data": "2026-12-22",
    "ticker": "CLNX.MC",
-   "nome": "",
+   "nome": "Cellnex Telecom, S.A.",
    "area": "Europa",
    "segnale": "sotto_media200",
    "descrizione": "Prezzo scende sotto media 200",
@@ -5152,7 +5197,7 @@
   {
    "data": "2026-12-22",
    "ticker": "CAP.PA",
-   "nome": "",
+   "nome": "Capgemini SE",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -5179,7 +5224,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BWY.L",
-   "nome": "",
+   "nome": "Bellway p.l.c.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5188,7 +5233,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BWY.L",
-   "nome": "",
+   "nome": "Bellway p.l.c.",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -5197,7 +5242,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BTRW.L",
-   "nome": "",
+   "nome": "Barratt Redrow plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5206,7 +5251,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BT-A.L",
-   "nome": "",
+   "nome": "BT Group plc",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -5224,7 +5269,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BP.L",
-   "nome": "",
+   "nome": "BP p.l.c.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5242,7 +5287,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BNR.DE",
-   "nome": "",
+   "nome": "Brenntag SE",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5251,7 +5296,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BNP.PA",
-   "nome": "",
+   "nome": "BNP Paribas SA",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5260,7 +5305,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BMED.MI",
-   "nome": "",
+   "nome": "Banca Mediolanum S.p.A.",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -5269,7 +5314,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BMED.MI",
-   "nome": "",
+   "nome": "Banca Mediolanum S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5287,7 +5332,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BKT.MC",
-   "nome": "",
+   "nome": "Bankinter, S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5314,7 +5359,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BEI.DE",
-   "nome": "",
+   "nome": "Beiersdorf Aktiengesellschaft",
    "area": "Europa",
    "segnale": "sotto_media200",
    "descrizione": "Prezzo scende sotto media 200",
@@ -5323,7 +5368,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BEI.DE",
-   "nome": "",
+   "nome": "Beiersdorf Aktiengesellschaft",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -5332,7 +5377,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BAS.DE",
-   "nome": "",
+   "nome": "BASF SE",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -5341,7 +5386,7 @@
   {
    "data": "2026-12-22",
    "ticker": "BARC.L",
-   "nome": "",
+   "nome": "Barclays PLC",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5368,7 +5413,7 @@
   {
    "data": "2026-12-22",
    "ticker": "AZN.L",
-   "nome": "",
+   "nome": "AstraZeneca PLC",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -5377,7 +5422,7 @@
   {
    "data": "2026-12-22",
    "ticker": "AZM.MI",
-   "nome": "",
+   "nome": "Azimut Holding S.p.A.",
    "area": "Europa",
    "segnale": "incrocio_morte",
    "descrizione": "Media 50 sotto media 200",
@@ -5386,7 +5431,7 @@
   {
    "data": "2026-12-22",
    "ticker": "AZM.MI",
-   "nome": "",
+   "nome": "Azimut Holding S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5422,7 +5467,7 @@
   {
    "data": "2026-12-22",
    "ticker": "ANTO.L",
-   "nome": "",
+   "nome": "Antofagasta plc",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -5440,7 +5485,7 @@
   {
    "data": "2026-12-22",
    "ticker": "ALV.DE",
-   "nome": "",
+   "nome": "Allianz SE",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5449,7 +5494,7 @@
   {
    "data": "2026-12-22",
    "ticker": "ALC.SW",
-   "nome": "",
+   "nome": "Alcon Inc.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5458,7 +5503,7 @@
   {
    "data": "2026-12-22",
    "ticker": "ALC.SW",
-   "nome": "",
+   "nome": "Alcon Inc.",
    "area": "Europa",
    "segnale": "massimo_52s",
    "descrizione": "Nuovo massimo a 52 settimane",
@@ -5485,7 +5530,7 @@
   {
    "data": "2026-12-22",
    "ticker": "AGN.AS",
-   "nome": "",
+   "nome": "Aegon Ltd.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -5512,7 +5557,7 @@
   {
    "data": "2026-12-22",
    "ticker": "ADM.L",
-   "nome": "",
+   "nome": "Admiral Group plc",
    "area": "Europa",
    "segnale": "massimo_52s",
    "descrizione": "Nuovo massimo a 52 settimane",
@@ -5548,7 +5593,7 @@
   {
    "data": "2026-12-22",
    "ticker": "AC.PA",
-   "nome": "",
+   "nome": "Accor SA",
    "area": "Europa",
    "segnale": "engulfing_ribasso",
    "descrizione": "Engulfing ribassista",
@@ -5557,7 +5602,7 @@
   {
    "data": "2026-12-22",
    "ticker": "ABBN.SW",
-   "nome": "",
+   "nome": "ABB Ltd",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -5566,7 +5611,7 @@
   {
    "data": "2026-12-22",
    "ticker": "AAL.L",
-   "nome": "",
+   "nome": "Anglo American plc",
    "area": "Europa",
    "segnale": "volume_vendita",
    "descrizione": "Volume doppio in giornata negativa",
@@ -5575,7 +5620,7 @@
   {
    "data": "2026-12-22",
    "ticker": "A2A.MI",
-   "nome": "",
+   "nome": "A2A S.p.A.",
    "area": "Europa",
    "segnale": "incrocio_morte",
    "descrizione": "Media 50 sotto media 200",
@@ -5584,7 +5629,7 @@
   {
    "data": "2026-12-21",
    "ticker": "ZURN.SW",
-   "nome": "",
+   "nome": "Zurich Insurance Group AG",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5701,7 +5746,7 @@
   {
    "data": "2026-12-21",
    "ticker": "VIE.PA",
-   "nome": "",
+   "nome": "Veolia Environnement SA",
    "area": "Europa",
    "segnale": "engulfing_ribasso",
    "descrizione": "Engulfing ribassista",
@@ -5710,7 +5755,7 @@
   {
    "data": "2026-12-21",
    "ticker": "URW.PA",
-   "nome": "",
+   "nome": "Unibail-Rodamco-Westfield SE",
    "area": "Europa",
    "segnale": "macd_giu",
    "descrizione": "MACD incrocia al ribasso",
@@ -5719,7 +5764,7 @@
   {
    "data": "2026-12-21",
    "ticker": "URW.PA",
-   "nome": "",
+   "nome": "Unibail-Rodamco-Westfield SE",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -5755,7 +5800,7 @@
   {
    "data": "2026-12-21",
    "ticker": "UMG.AS",
-   "nome": "",
+   "nome": "Universal Music Group N.V.",
    "area": "Europa",
    "segnale": "incrocio_oro",
    "descrizione": "Media 50 sopra media 200",
@@ -5764,7 +5809,7 @@
   {
    "data": "2026-12-21",
    "ticker": "UCG.MI",
-   "nome": "",
+   "nome": "UniCredit S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5773,7 +5818,7 @@
   {
    "data": "2026-12-21",
    "ticker": "UBSG.SW",
-   "nome": "",
+   "nome": "UBS Group AG",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5809,7 +5854,7 @@
   {
    "data": "2026-12-21",
    "ticker": "TRN.MI",
-   "nome": "",
+   "nome": "Terna S.p.A.",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -5827,7 +5872,7 @@
   {
    "data": "2026-12-21",
    "ticker": "TRE.MC",
-   "nome": "",
+   "nome": "Técnicas Reunidas, S.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5881,7 +5926,7 @@
   {
    "data": "2026-12-21",
    "ticker": "TE.PA",
-   "nome": "",
+   "nome": "Technip Energies N.V.",
    "area": "Europa",
    "segnale": "incrocio_oro",
    "descrizione": "Media 50 sopra media 200",
@@ -5890,7 +5935,7 @@
   {
    "data": "2026-12-21",
    "ticker": "TE.PA",
-   "nome": "",
+   "nome": "Technip Energies N.V.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5917,7 +5962,7 @@
   {
    "data": "2026-12-21",
    "ticker": "SPX.L",
-   "nome": "",
+   "nome": "Spirax Group plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5926,7 +5971,7 @@
   {
    "data": "2026-12-21",
    "ticker": "SPX.L",
-   "nome": "",
+   "nome": "Spirax Group plc",
    "area": "Europa",
    "segnale": "volume_acquisto",
    "descrizione": "Volume doppio in giornata positiva",
@@ -5935,7 +5980,7 @@
   {
    "data": "2026-12-21",
    "ticker": "SPX.L",
-   "nome": "",
+   "nome": "Spirax Group plc",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -5971,7 +6016,7 @@
   {
    "data": "2026-12-21",
    "ticker": "SMT.L",
-   "nome": "",
+   "nome": "Scottish Mortgage Ord",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -5989,7 +6034,7 @@
   {
    "data": "2026-12-21",
    "ticker": "SHL.DE",
-   "nome": "",
+   "nome": "Siemens Healthineers AG",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -5998,7 +6043,7 @@
   {
    "data": "2026-12-21",
    "ticker": "SHL.DE",
-   "nome": "",
+   "nome": "Siemens Healthineers AG",
    "area": "Europa",
    "segnale": "engulfing_rialzo",
    "descrizione": "Engulfing rialzista",
@@ -6007,7 +6052,7 @@
   {
    "data": "2026-12-21",
    "ticker": "SGSN.SW",
-   "nome": "",
+   "nome": "SGS SA",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6016,7 +6061,7 @@
   {
    "data": "2026-12-21",
    "ticker": "SGRO.L",
-   "nome": "",
+   "nome": "SEGRO Plc",
    "area": "Europa",
    "segnale": "engulfing_ribasso",
    "descrizione": "Engulfing ribassista",
@@ -6025,7 +6070,7 @@
   {
    "data": "2026-12-21",
    "ticker": "SAP.DE",
-   "nome": "",
+   "nome": "SAP SE",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6034,7 +6079,7 @@
   {
    "data": "2026-12-21",
    "ticker": "RWE.DE",
-   "nome": "",
+   "nome": "RWE Aktiengesellschaft",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -6043,7 +6088,7 @@
   {
    "data": "2026-12-21",
    "ticker": "RS1.L",
-   "nome": "",
+   "nome": "RS Group plc",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -6079,7 +6124,7 @@
   {
    "data": "2026-12-21",
    "ticker": "RNO.PA",
-   "nome": "",
+   "nome": "Renault SA",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -6088,7 +6133,7 @@
   {
    "data": "2026-12-21",
    "ticker": "RNO.PA",
-   "nome": "",
+   "nome": "Renault SA",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6097,7 +6142,7 @@
   {
    "data": "2026-12-21",
    "ticker": "RMS.PA",
-   "nome": "",
+   "nome": "Hermès International Société en commandite par actions",
    "area": "Europa",
    "segnale": "rsi_esce_ipervenduto",
    "descrizione": "RSI risale sopra 30",
@@ -6106,7 +6151,7 @@
   {
    "data": "2026-12-21",
    "ticker": "RKT.L",
-   "nome": "",
+   "nome": "Reckitt Benckiser Group plc",
    "area": "Europa",
    "segnale": "engulfing_rialzo",
    "descrizione": "Engulfing rialzista",
@@ -6124,7 +6169,7 @@
   {
    "data": "2026-12-21",
    "ticker": "PST.MI",
-   "nome": "",
+   "nome": "Poste Italiane S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6133,7 +6178,7 @@
   {
    "data": "2026-12-21",
    "ticker": "PSN.L",
-   "nome": "",
+   "nome": "Persimmon Plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6142,7 +6187,7 @@
   {
    "data": "2026-12-21",
    "ticker": "PSN.L",
-   "nome": "",
+   "nome": "Persimmon Plc",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -6214,7 +6259,7 @@
   {
    "data": "2026-12-21",
    "ticker": "P911.DE",
-   "nome": "",
+   "nome": "Dr. Ing. h.c. F. Porsche AG",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6250,7 +6295,7 @@
   {
    "data": "2026-12-21",
    "ticker": "OCDO.L",
-   "nome": "",
+   "nome": "Ocado Group plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6277,7 +6322,7 @@
   {
    "data": "2026-12-21",
    "ticker": "NWG.L",
-   "nome": "",
+   "nome": "NatWest Group plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6322,7 +6367,7 @@
   {
    "data": "2026-12-21",
    "ticker": "NN.AS",
-   "nome": "",
+   "nome": "NN Group N.V.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6331,7 +6376,7 @@
   {
    "data": "2026-12-21",
    "ticker": "NEXI.MI",
-   "nome": "",
+   "nome": "Nexi S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6376,7 +6421,7 @@
   {
    "data": "2026-12-21",
    "ticker": "MT.AS",
-   "nome": "",
+   "nome": "ArcelorMittal S.A.",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -6421,7 +6466,7 @@
   {
    "data": "2026-12-21",
    "ticker": "MRK.DE",
-   "nome": "",
+   "nome": "Merck KGaA",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -6448,7 +6493,7 @@
   {
    "data": "2026-12-21",
    "ticker": "MB.MI",
-   "nome": "",
+   "nome": "Mediobanca Banca di Credito Finanziario S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6475,7 +6520,7 @@
   {
    "data": "2026-12-21",
    "ticker": "LR.PA",
-   "nome": "",
+   "nome": "Legrand SA",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -6493,7 +6538,7 @@
   {
    "data": "2026-12-21",
    "ticker": "LOGN.SW",
-   "nome": "",
+   "nome": "Logitech International S.A.",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -6502,7 +6547,7 @@
   {
    "data": "2026-12-21",
    "ticker": "LOG.MC",
-   "nome": "",
+   "nome": "Logista Integral, S.A.",
    "area": "Europa",
    "segnale": "volume_vendita",
    "descrizione": "Volume doppio in giornata negativa",
@@ -6547,7 +6592,7 @@
   {
    "data": "2026-12-21",
    "ticker": "LAND.L",
-   "nome": "",
+   "nome": "Land Securities Group Plc",
    "area": "Europa",
    "segnale": "rsi_esce_ipercomprato",
    "descrizione": "RSI scende sotto 70",
@@ -6556,7 +6601,7 @@
   {
    "data": "2026-12-21",
    "ticker": "LAND.L",
-   "nome": "",
+   "nome": "Land Securities Group Plc",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -6565,7 +6610,7 @@
   {
    "data": "2026-12-21",
    "ticker": "LAND.L",
-   "nome": "",
+   "nome": "Land Securities Group Plc",
    "area": "Europa",
    "segnale": "stella_sera",
    "descrizione": "Stella della sera",
@@ -6655,7 +6700,7 @@
   {
    "data": "2026-12-21",
    "ticker": "ISP.MI",
-   "nome": "",
+   "nome": "Intesa Sanpaolo S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6691,7 +6736,7 @@
   {
    "data": "2026-12-21",
    "ticker": "INF.L",
-   "nome": "",
+   "nome": "Informa plc",
    "area": "Europa",
    "segnale": "volume_acquisto",
    "descrizione": "Volume doppio in giornata positiva",
@@ -6709,7 +6754,7 @@
   {
    "data": "2026-12-21",
    "ticker": "III.L",
-   "nome": "",
+   "nome": "3i Group Ord",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -6718,7 +6763,7 @@
   {
    "data": "2026-12-21",
    "ticker": "IFX.DE",
-   "nome": "",
+   "nome": "Infineon Technologies AG",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -6817,7 +6862,7 @@
   {
    "data": "2026-12-21",
    "ticker": "HOLN.SW",
-   "nome": "",
+   "nome": "Holcim AG",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -6826,7 +6871,7 @@
   {
    "data": "2026-12-21",
    "ticker": "HOLN.SW",
-   "nome": "",
+   "nome": "Holcim AG",
    "area": "Europa",
    "segnale": "stella_mattino",
    "descrizione": "Stella del mattino",
@@ -6835,7 +6880,7 @@
   {
    "data": "2026-12-21",
    "ticker": "HLN.L",
-   "nome": "",
+   "nome": "Haleon plc",
    "area": "Europa",
    "segnale": "engulfing_rialzo",
    "descrizione": "Engulfing rialzista",
@@ -6844,7 +6889,7 @@
   {
    "data": "2026-12-21",
    "ticker": "HLMA.L",
-   "nome": "",
+   "nome": "Halma plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6880,7 +6925,7 @@
   {
    "data": "2026-12-21",
    "ticker": "HER.MI",
-   "nome": "",
+   "nome": "Hera S.p.A.",
    "area": "Europa",
    "segnale": "engulfing_rialzo",
    "descrizione": "Engulfing rialzista",
@@ -6889,7 +6934,7 @@
   {
    "data": "2026-12-21",
    "ticker": "HEIA.AS",
-   "nome": "",
+   "nome": "Heineken N.V.",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -6907,7 +6952,7 @@
   {
    "data": "2026-12-21",
    "ticker": "GSK.L",
-   "nome": "",
+   "nome": "GSK plc",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -6943,7 +6988,7 @@
   {
    "data": "2026-12-21",
    "ticker": "GLE.PA",
-   "nome": "",
+   "nome": "Société Générale Société anonyme",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -6961,7 +7006,7 @@
   {
    "data": "2026-12-21",
    "ticker": "GEBN.SW",
-   "nome": "",
+   "nome": "Geberit AG",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -7033,7 +7078,7 @@
   {
    "data": "2026-12-21",
    "ticker": "FBK.MI",
-   "nome": "",
+   "nome": "FinecoBank Banca Fineco S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -7078,7 +7123,7 @@
   {
    "data": "2026-12-21",
    "ticker": "ENT.L",
-   "nome": "",
+   "nome": "Entain Plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -7087,7 +7132,7 @@
   {
    "data": "2026-12-21",
    "ticker": "ENGI.PA",
-   "nome": "",
+   "nome": "Engie SA",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -7096,7 +7141,7 @@
   {
    "data": "2026-12-21",
    "ticker": "ENG.MC",
-   "nome": "",
+   "nome": "Enagás, S.A.",
    "area": "Europa",
    "segnale": "macd_giu",
    "descrizione": "MACD incrocia al ribasso",
@@ -7105,7 +7150,7 @@
   {
    "data": "2026-12-21",
    "ticker": "ENG.MC",
-   "nome": "",
+   "nome": "Enagás, S.A.",
    "area": "Europa",
    "segnale": "rsi_esce_ipercomprato",
    "descrizione": "RSI scende sotto 70",
@@ -7114,7 +7159,7 @@
   {
    "data": "2026-12-21",
    "ticker": "ENG.MC",
-   "nome": "",
+   "nome": "Enagás, S.A.",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -7123,7 +7168,7 @@
   {
    "data": "2026-12-21",
    "ticker": "ENEL.MI",
-   "nome": "",
+   "nome": "Enel SpA",
    "area": "Europa",
    "segnale": "engulfing_rialzo",
    "descrizione": "Engulfing rialzista",
@@ -7150,7 +7195,7 @@
   {
    "data": "2026-12-21",
    "ticker": "ELE.MC",
-   "nome": "",
+   "nome": "Endesa, S.A.",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -7321,7 +7366,7 @@
   {
    "data": "2026-12-21",
    "ticker": "CNA.L",
-   "nome": "",
+   "nome": "Centrica plc",
    "area": "Europa",
    "segnale": "volume_acquisto",
    "descrizione": "Volume doppio in giornata positiva",
@@ -7330,7 +7375,7 @@
   {
    "data": "2026-12-21",
    "ticker": "CNA.L",
-   "nome": "",
+   "nome": "Centrica plc",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -7348,7 +7393,7 @@
   {
    "data": "2026-12-21",
    "ticker": "CFR.SW",
-   "nome": "",
+   "nome": "Compagnie Financière Richemont SA",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -7384,7 +7429,7 @@
   {
    "data": "2026-12-21",
    "ticker": "CAP.PA",
-   "nome": "",
+   "nome": "Capgemini SE",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -7402,7 +7447,7 @@
   {
    "data": "2026-12-21",
    "ticker": "BWY.L",
-   "nome": "",
+   "nome": "Bellway p.l.c.",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -7411,7 +7456,7 @@
   {
    "data": "2026-12-21",
    "ticker": "BWY.L",
-   "nome": "",
+   "nome": "Bellway p.l.c.",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -7420,7 +7465,7 @@
   {
    "data": "2026-12-21",
    "ticker": "BT-A.L",
-   "nome": "",
+   "nome": "BT Group plc",
    "area": "Europa",
    "segnale": "stella_sera",
    "descrizione": "Stella della sera",
@@ -7429,7 +7474,7 @@
   {
    "data": "2026-12-21",
    "ticker": "BP.L",
-   "nome": "",
+   "nome": "BP p.l.c.",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -7438,7 +7483,7 @@
   {
    "data": "2026-12-21",
    "ticker": "BNP.PA",
-   "nome": "",
+   "nome": "BNP Paribas SA",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -7447,7 +7492,7 @@
   {
    "data": "2026-12-21",
    "ticker": "BN.PA",
-   "nome": "",
+   "nome": "Danone S.A.",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -7456,7 +7501,7 @@
   {
    "data": "2026-12-21",
    "ticker": "BMPS.MI",
-   "nome": "",
+   "nome": "Banca Monte dei Paschi di Siena S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -7474,7 +7519,7 @@
   {
    "data": "2026-12-21",
    "ticker": "BGN.MI",
-   "nome": "",
+   "nome": "Banca Generali S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -7492,7 +7537,7 @@
   {
    "data": "2026-12-21",
    "ticker": "BESI.AS",
-   "nome": "",
+   "nome": "BE Semiconductor Industries N.V.",
    "area": "Europa",
    "segnale": "engulfing_ribasso",
    "descrizione": "Engulfing ribassista",
@@ -7510,7 +7555,7 @@
   {
    "data": "2026-12-21",
    "ticker": "BAS.DE",
-   "nome": "",
+   "nome": "BASF SE",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -7519,7 +7564,7 @@
   {
    "data": "2026-12-21",
    "ticker": "BAMI.MI",
-   "nome": "",
+   "nome": "Banco BPM S.p.A.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -7528,7 +7573,7 @@
   {
    "data": "2026-12-21",
    "ticker": "BA.L",
-   "nome": "",
+   "nome": "BAE Systems plc",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -7537,7 +7582,7 @@
   {
    "data": "2026-12-21",
    "ticker": "AZN.L",
-   "nome": "",
+   "nome": "AstraZeneca PLC",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
@@ -7546,7 +7591,7 @@
   {
    "data": "2026-12-21",
    "ticker": "AZM.MI",
-   "nome": "",
+   "nome": "Azimut Holding S.p.A.",
    "area": "Europa",
    "segnale": "sopra_media200",
    "descrizione": "Prezzo torna sopra media 200",
@@ -7582,7 +7627,7 @@
   {
    "data": "2026-12-21",
    "ticker": "ANTO.L",
-   "nome": "",
+   "nome": "Antofagasta plc",
    "area": "Europa",
    "segnale": "flusso_su",
    "descrizione": "Flusso di denaro (CMF) diventa positivo",
@@ -7591,7 +7636,7 @@
   {
    "data": "2026-12-21",
    "ticker": "AIR.PA",
-   "nome": "",
+   "nome": "Airbus SE",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -7609,7 +7654,7 @@
   {
    "data": "2026-12-21",
    "ticker": "ADYEN.AS",
-   "nome": "",
+   "nome": "Adyen N.V.",
    "area": "Europa",
    "segnale": "macd_su",
    "descrizione": "MACD incrocia al rialzo",
@@ -7645,7 +7690,7 @@
   {
    "data": "2026-12-21",
    "ticker": "ABF.L",
-   "nome": "",
+   "nome": "Associated British Foods plc",
    "area": "Europa",
    "segnale": "volume_vendita",
    "descrizione": "Volume doppio in giornata negativa",
@@ -7672,7 +7717,7 @@
   {
    "data": "2026-12-21",
    "ticker": "ABBN.SW",
-   "nome": "",
+   "nome": "ABB Ltd",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
@@ -7681,7 +7726,7 @@
   {
    "data": "2026-12-21",
    "ticker": "AAL.L",
-   "nome": "",
+   "nome": "Anglo American plc",
    "area": "Europa",
    "segnale": "macd_giu",
    "descrizione": "MACD incrocia al ribasso",

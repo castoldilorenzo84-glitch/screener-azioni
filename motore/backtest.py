@@ -34,35 +34,45 @@ def cambio(ticker: str) -> float:
     return CAMBIO.get(ticker.rsplit(".", 1)[1], 1.1)
 
 
-def tabella_eventi(prezzi: Dict[str, pd.DataFrame], universo: pd.DataFrame) -> pd.DataFrame:
-    """Una riga per titolo e seduta: segnali, rendimenti futuri e se il titolo era negoziabile."""
-    info = universo.set_index("ticker")
-    pezzi: List[pd.DataFrame] = []
-    for ticker, df in prezzi.items():
-        if len(df) <= STORIA_MINIMA:
-            continue
-        t = calcola(df)
-        ingresso = df["open"].shift(-1)
-        for nome, h in ORIZZONTI.items():
-            t[f"r_{nome}"] = df["close"].shift(-h) / ingresso - 1
-        controvalore = (df["close"] * df["volume"]).rolling(60).median() * cambio(ticker) / 1e6
-        t["valido"] = (np.arange(len(df)) >= STORIA_MINIMA) & (controvalore >= MIN_CONTROVALORE).to_numpy()
-        # Prima dell'ingresso nell'indice il titolo non si sarebbe potuto scegliere da questa lista.
-        dal = pd.to_datetime(info.at[ticker, "dal"])
-        if pd.notna(dal):
-            t["valido"] &= t.index >= dal
-        t["ticker"], t["area"] = ticker, info.at[ticker, "area"]
-        pezzi.append(t.rename_axis("data").reset_index())
-    if not pezzi:
-        raise ValueError("Nessun titolo ha abbastanza storia")
-    tabella = aggiungi_momentum(pd.concat(pezzi, ignore_index=True))
-    for s in SEGNALI:
-        tabella[s] &= tabella["valido"]
+def base_titolo(ticker: str, df: pd.DataFrame, info: pd.DataFrame) -> pd.DataFrame:
+    """Rendimenti futuri di un titolo e giorni in cui era negoziabile; `info` ha per indice il ticker."""
+    t = pd.DataFrame(index=df.index)
+    ingresso = df["open"].shift(-1)
+    for nome, h in ORIZZONTI.items():
+        t[f"r_{nome}"] = df["close"].shift(-h) / ingresso - 1
+    controvalore = (df["close"] * df["volume"]).rolling(60).median() * cambio(ticker) / 1e6
+    t["valido"] = (np.arange(len(df)) >= STORIA_MINIMA) & (controvalore >= MIN_CONTROVALORE).to_numpy()
+    # Prima dell'ingresso nell'indice il titolo non si sarebbe potuto scegliere da questa lista.
+    dal = pd.to_datetime(info.at[ticker, "dal"])
+    if pd.notna(dal):
+        t["valido"] &= t.index >= dal
+    t["ticker"], t["area"] = ticker, info.at[ticker, "area"]
+    return t
+
+
+def aggiungi_extra(tabella: pd.DataFrame) -> pd.DataFrame:
+    """Aggiunge x_<orizzonte>: quanto il titolo fa più della media della sua area."""
     for nome in ORIZZONTI:
         validi = tabella[f"r_{nome}"].where(tabella["valido"])
         media = validi.groupby([tabella["area"], tabella["data"]]).transform("mean")
         tabella[f"x_{nome}"] = validi - media
     return tabella
+
+
+def tabella_eventi(prezzi: Dict[str, pd.DataFrame], universo: pd.DataFrame) -> pd.DataFrame:
+    """Una riga per titolo e seduta: segnali, rendimenti futuri e se il titolo era negoziabile."""
+    info = universo.set_index("ticker")
+    pezzi: List[pd.DataFrame] = []
+    for ticker, df in prezzi.items():
+        if len(df) > STORIA_MINIMA:
+            t = pd.concat([calcola(df), base_titolo(ticker, df, info)], axis=1)
+            pezzi.append(t.rename_axis("data").reset_index())
+    if not pezzi:
+        raise ValueError("Nessun titolo ha abbastanza storia")
+    tabella = aggiungi_momentum(pd.concat(pezzi, ignore_index=True))
+    for s in SEGNALI:
+        tabella[s] &= tabella["valido"]
+    return aggiungi_extra(tabella)
 
 
 def _t_newey_west(mensili: np.ndarray, ritardi: int) -> float:
@@ -98,6 +108,30 @@ def _p_una_coda(t: float) -> float:
     return 0.5 * math.erfc(t / math.sqrt(2))
 
 
+def giudica(righe: List[dict], min_eventi: int = MIN_EVENTI) -> None:
+    """Scrive in ogni riga il giudizio, confrontando i periodi di sviluppo e di controllo."""
+    def sufficiente(r):
+        return r["sviluppo"]["eventi"] >= min_eventi and r["sviluppo"]["mesi"] >= MIN_MESI
+
+    # Provando tante combinazioni qualcuna riesce per caso: soglia di Benjamini-Hochberg.
+    prove = sorted((r for r in righe if sufficiente(r)), key=lambda r: _p_una_coda(r["sviluppo"]["t"]))
+    promossi = 0
+    for i, r in enumerate(prove, 1):
+        if _p_una_coda(r["sviluppo"]["t"]) <= FALSI_AMMESSI * i / len(prove):
+            promossi = i
+    scelti = {id(r) for r in prove[:promossi]}
+    for r in righe:
+        c = r["controllo"]
+        if not sufficiente(r) or c["eventi"] < 30:
+            r["giudizio"] = "pochi dati"
+        elif id(r) in scelti and c["vantaggio"] > 0 and c["t"] > 1:
+            r["giudizio"] = "tiene"
+        elif r["sviluppo"]["vantaggio"] > 0 and c["vantaggio"] > 0:
+            r["giudizio"] = "debole"
+        else:
+            r["giudizio"] = "scartato"
+
+
 def valuta(tabella: pd.DataFrame) -> dict:
     """Misura ogni segnale per area e orizzonte e assegna un giudizio."""
     date = np.sort(tabella.loc[tabella["valido"], "data"].unique())
@@ -118,26 +152,7 @@ def valuta(tabella: pd.DataFrame) -> dict:
                     "controllo": misura(eventi[eventi["data"] >= taglio], o, dati.direzione),
                 })
 
-    def sufficiente(r):
-        return r["sviluppo"]["eventi"] >= MIN_EVENTI and r["sviluppo"]["mesi"] >= MIN_MESI
-
-    # Provando tante combinazioni qualcuna riesce per caso: soglia di Benjamini-Hochberg.
-    prove = sorted((r for r in righe if sufficiente(r)), key=lambda r: _p_una_coda(r["sviluppo"]["t"]))
-    promossi = 0
-    for i, r in enumerate(prove, 1):
-        if _p_una_coda(r["sviluppo"]["t"]) <= FALSI_AMMESSI * i / len(prove):
-            promossi = i
-    scelti = {id(r) for r in prove[:promossi]}
-    for r in righe:
-        c = r["controllo"]
-        if not sufficiente(r) or c["eventi"] < 30:
-            r["giudizio"] = "pochi dati"
-        elif id(r) in scelti and c["vantaggio"] > 0 and c["t"] > 1:
-            r["giudizio"] = "tiene"
-        elif r["sviluppo"]["vantaggio"] > 0 and c["vantaggio"] > 0:
-            r["giudizio"] = "debole"
-        else:
-            r["giudizio"] = "scartato"
+    giudica(righe)
     return {
         "dal": str(pd.Timestamp(date[0]).date()), "al": str(pd.Timestamp(date[-1]).date()),
         "controllo_dal": str(taglio.date()), "costo": COSTO,

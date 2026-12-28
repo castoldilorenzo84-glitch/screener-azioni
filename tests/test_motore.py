@@ -1,8 +1,10 @@
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
 
-from motore import backtest, prezzi
+from motore import backtest, prezzi, punteggi
 from motore.segnali import SEGNALI, calcola, rsi
 
 
@@ -108,3 +110,36 @@ def test_un_ticker_senza_dati_non_ferma_gli_altri():
             return serie(10)
     ok, errori = prezzi.scarica_tutti(Finta(), ["A", "NO", "B"], 1)
     assert list(ok) == ["A", "B"] and errori == {"NO": "HTTP 404"}
+
+
+def test_i_punteggi_non_guardano_il_futuro():
+    df = serie()
+    intero = punteggi.caratteristiche(df)
+    for taglio in (600, 777):
+        pd.testing.assert_frame_equal(punteggi.caratteristiche(df.iloc[:taglio]), intero.iloc[:taglio])
+
+
+def test_lo_stop_vende_all_apertura_dopo():
+    df = pd.DataFrame({"open": [100.0, 100, 110, 80, 70, 60, 60], "close": [100.0, 105, 120, 90, 65, 60, 60]})
+    # Compra a 100, massimo 120, chiusura a 90 (sotto 102): vende all'apertura seguente, 70.
+    assert punteggi.con_stop(df, 5)[0] == pytest.approx(-0.30)
+    calmo = pd.DataFrame({"open": [100.0] * 7, "close": [100.0, 101, 102, 103, 104, 105, 106]})
+    assert punteggi.con_stop(calmo, 5)[0] == pytest.approx(0.05)
+
+
+def test_classifica_ordina_e_scarta_i_titoli_fermi():
+    nomi = [f"T{i}" for i in range(30)]
+    dati = {n: serie(700, i, 0.0003 + (0.004 if n == "T7" else 0)) for i, n in enumerate(nomi)}
+    dati["T3"] = dati["T3"].iloc[:-30]
+    righe = {r["ticker"]: r for r in punteggi.classifica(dati, universo(nomi))}
+    assert "T3" not in righe and len(righe) == 29
+    assert righe["T7"]["posto_spinta"] <= 3
+    assert sorted(r["posto_spinta"] for r in righe.values()) == list(range(1, 30))
+
+
+def test_i_punteggi_su_dati_casuali_non_passano_la_prova():
+    nomi = [f"T{i}" for i in range(60)]
+    t = punteggi.tabella_mensile({n: serie(2500, i) for i, n in enumerate(nomi)}, universo(nomi))
+    esito = punteggi.valuta(t)
+    assert all(r["giudizio"] != "tiene" for r in esito["risultati"])
+    json.dumps(esito, allow_nan=False)

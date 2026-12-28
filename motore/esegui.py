@@ -1,8 +1,8 @@
 """
 esegui.py — Comandi del motore.
 
-    python -m motore.esegui sera        prezzi di 2 anni e segnali delle ultime sedute
-    python -m motore.esegui backtest    prezzi di 10 anni e prova storica dei segnali
+    python -m motore.esegui sera        prezzi di 3 anni, segnali delle ultime sedute e classifica
+    python -m motore.esegui backtest    prezzi di 10 anni e prova storica di segnali e punteggi
 """
 
 import argparse
@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from motore import backtest, prezzi
+from motore import backtest, prezzi, punteggi
 from motore.segnali import SEGNALI
 
 DATI = Path(__file__).resolve().parent.parent / "dati"
@@ -65,14 +65,16 @@ def main() -> None:
     a = p.parse_args()
 
     universo = pd.read_csv(DATI / "universo.csv")
-    tabella = prezzi.carica(a.prezzi) if a.prezzi else scarica(universo, 2 if a.comando == "sera" else 10)
+    tabella = prezzi.carica(a.prezzi) if a.prezzi else scarica(universo, 3 if a.comando == "sera" else 10)
     if a.salva_prezzi:
         prezzi.salva(tabella, a.salva_prezzi)
     eventi = backtest.tabella_eventi(tabella, universo)
     if a.comando == "sera":
         scrivi("segnali.json", {"segnali": segnali_recenti(eventi, universo)})
+        scrivi("classifica.json", {"titoli": punteggi.classifica(tabella, universo)})
     else:
         scrivi("backtest.json", backtest.valuta(eventi))
+        scrivi("punteggi.json", punteggi.valuta(punteggi.tabella_mensile(tabella, universo)))
 
 
 if __name__ == "__main__":

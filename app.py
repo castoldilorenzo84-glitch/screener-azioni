@@ -73,6 +73,7 @@ _init_state()
 pg = st.navigation([
     st.Page("pages/universe.py",       title="🌍 Universe",          icon="🌍", default=True),
     st.Page("pages/diamond_hunter.py", title="💎 Diamond Hunter",    icon="💎"),
+    st.Page("pages/classifica.py",     title="🥇 Classifica",        icon="🥇"),
     st.Page("pages/segnali.py",        title="📡 Segnali",           icon="📡"),
     st.Page("pages/watchlist.py",      title="📋 Watchlist",         icon="📋"),
     st.Page("pages/dashboard.py",      title="🏆 Dashboard",         icon="🏆"),
