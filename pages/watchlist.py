@@ -6,7 +6,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import time
-from utils.data import fetch_watchlist_all
+from utils.data import fetch_watchlist_all, get_fmp_key, senza_fondamentali
 from utils.scoring import compute_watchlist_scores
 from utils.storage import save_snapshot, gdrive_available
 
@@ -76,12 +76,12 @@ if not wl:
 
 col_upd, col_info = st.columns([2, 3])
 with col_upd:
-    btn_update = st.button("🔄 Aggiorna Tutti i Dati", type="primary", use_container_width=True)
+    btn_update = st.button("🔄 Aggiorna Tutti i Dati", type="primary", width="stretch")
 
 with col_info:
-    key_ok = bool(st.secrets.get("FMP_API_KEY", "")) if hasattr(st, "secrets") else False
+    key_ok = bool(get_fmp_key())
     if key_ok:
-        st.info("📡 Fonte: Financial Modeling Prep (dati dettagliati)")
+        st.info("📡 Fonte: Financial Modeling Prep per i titoli USA, Yahoo per gli altri")
     else:
         st.warning("⚠️ FMP API Key non configurata — uso yfinance come fallback (dati meno completi)")
 
@@ -103,6 +103,9 @@ if btn_update:
     st.session_state["watchlist_data"] = df_scored
     st.session_state["last_update"] = pd.Timestamp.now().strftime("%Y-%m-%d %H:%M")
     st.success(f"✅ Dati aggiornati per {len(df_scored)} ticker")
+    mancanti = senza_fondamentali(df_scored)
+    if mancanti:
+        st.warning(f"⚠️ Per {mancanti} ticker mancano i fondamentali: il loro score si basa quasi solo sui prezzi.")
 
 # ── Tabella scoring ───────────────────────────────────────────────────────────
 df: pd.DataFrame = st.session_state.get("watchlist_data")
@@ -115,7 +118,7 @@ if df is not None and not df.empty:
     display = df.reset_index().copy()
 
     # Formatta percentuali
-    for pct_col in ["ret_6m", "ret_12m", "vol_ann", "roe", "gross_margin", "div_yield"]:
+    for pct_col in ["ret_6m", "ret_12m", "vol_ann", "roe", "gross_margin", "div_yield", "fv_discount"]:
         if pct_col in display.columns:
             display[pct_col] = pd.to_numeric(display[pct_col], errors="coerce") * 100
 
@@ -135,9 +138,9 @@ if df is not None and not df.empty:
         "ticker":       st.column_config.TextColumn("Ticker", width="small"),
         "nome":         st.column_config.TextColumn("Nome", width="medium"),
         "settore":      st.column_config.TextColumn("Settore", width="medium"),
-        "mktcap_M":     st.column_config.NumberColumn("MktCap $M", format="$%,.0f", width="small"),
-        "prezzo":       st.column_config.NumberColumn("Prezzo", format="$%.2f", width="small"),
-        "fv_quick":     st.column_config.NumberColumn("Fair Value", format="$%.2f", width="small",
+        "mktcap_M":     st.column_config.NumberColumn("MktCap (M)", format="%,.0f", width="small"),
+        "prezzo":       st.column_config.NumberColumn("Prezzo", format="%.2f", width="small"),
+        "fv_quick":     st.column_config.NumberColumn("Fair Value", format="%.2f", width="small",
                             help="Fair Value rapido basato su P/E × media settore"),
         "fv_discount":  st.column_config.NumberColumn("FV Disc%", format="%.1f%%", width="small",
                             help="+% = sottostimato vs Fair Value. -% = sovrastimato"),
@@ -161,7 +164,7 @@ if df is not None and not df.empty:
     st.dataframe(
         display.sort_values("rank")[show_cols],
         column_config=col_config,
-        use_container_width=True,
+        width="stretch",
         height=420,
         hide_index=True,
     )
@@ -172,7 +175,7 @@ if df is not None and not df.empty:
                                "z_margin", "z_lowvol", "z_pe", "z_div", "score"] if c in display.columns]
         z_cfg = {c: st.column_config.NumberColumn(c, format="%.3f") for c in z_cols if c != "ticker"}
         st.dataframe(display.sort_values("rank")[z_cols], column_config=z_cfg,
-                     use_container_width=True, height=350, hide_index=True)
+                     width="stretch", height=350, hide_index=True)
 
     # ── Salva in Preferiti ─────────────────────────────────────────────────────
     st.divider()
@@ -192,7 +195,7 @@ if df is not None and not df.empty:
         with pref_col2:
             st.write("")
             st.write("")
-            if st.button("💾 Salva Snapshot in Preferiti", use_container_width=True):
+            if st.button("💾 Salva Snapshot in Preferiti", width="stretch"):
                 if not save_selection:
                     st.warning("Seleziona almeno un ticker.")
                 else:
@@ -209,6 +212,7 @@ if df is not None and not df.empty:
                         ok = save_snapshot(row, note=note_pref, fonte="watchlist")
                         if ok:
                             saved += 1
+                    st.session_state["preferiti_df"] = None   # da rileggere
                     st.success(f"✅ {saved} snapshot salvati nei Preferiti.")
 
     # ── Pesi modello ────────────────────────────────────────────────────────────

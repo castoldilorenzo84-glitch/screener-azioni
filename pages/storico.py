@@ -6,6 +6,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
+from utils.config import valuta
 from utils.data import fetch_price_history
 
 
@@ -25,11 +26,13 @@ with col2:
 with col3:
     st.write("")
     st.write("")
-    btn_load = st.button("📊 Carica", type="primary", use_container_width=True)
+    btn_load = st.button("📊 Carica", type="primary", width="stretch")
 
 if not ticker_sel:
     st.info("Inserisci o seleziona un ticker per visualizzare lo storico.")
     st.stop()
+
+simbolo = valuta(ticker_sel)
 
 # ── Caricamento ──────────────────────────────────────────────────────────────
 if btn_load or ticker_sel:
@@ -50,10 +53,10 @@ if btn_load or ticker_sel:
     dd      = (latest / max_p - 1) * 100
 
     m1, m2, m3, m4, m5 = st.columns(5)
-    m1.metric("Prezzo attuale", f"${latest:,.2f}")
+    m1.metric("Prezzo attuale", f"{simbolo}{latest:,.2f}")
     m2.metric(f"Performance ({period})", f"{perf:+.1f}%", delta=f"{perf:+.1f}%")
     m3.metric("Volatilità annua", f"{vol_ann:.1f}%")
-    m4.metric("Massimo periodo", f"${max_p:,.2f}")
+    m4.metric("Massimo periodo", f"{simbolo}{max_p:,.2f}")
     m5.metric("Dal massimo", f"{dd:.1f}%", delta=f"{dd:.1f}%")
 
     # ── Opzioni overlay ───────────────────────────────────────────────────────
@@ -155,7 +158,7 @@ if btn_load or ticker_sel:
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
         margin=dict(l=10, r=10, t=60, b=10),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # ── Volume ────────────────────────────────────────────────────────────────
     if "volume" in df.columns and df["volume"].notna().any():
@@ -175,7 +178,7 @@ if btn_load or ticker_sel:
             yaxis=dict(title="Volume", showgrid=True, gridcolor="#e0e0e0"),
             showlegend=False,
         )
-        st.plotly_chart(fig_vol, use_container_width=True)
+        st.plotly_chart(fig_vol, width="stretch")
 
     # ── Rendimenti mensili ────────────────────────────────────────────────────
     with st.expander("📅 Rendimenti mensili", expanded=False):
@@ -193,4 +196,4 @@ if btn_load or ticker_sel:
         ))
         fig_m.update_layout(height=280, margin=dict(l=10, r=10, t=20, b=10),
                             paper_bgcolor="rgba(0,0,0,0)", showlegend=False)
-        st.plotly_chart(fig_m, use_container_width=True)
+        st.plotly_chart(fig_m, width="stretch")

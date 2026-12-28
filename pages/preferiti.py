@@ -12,7 +12,8 @@ from utils.storage import (
     load_preferiti, save_snapshot, delete_ticker_history,
     get_ticker_evolution, get_tracked_tickers, gdrive_available
 )
-from utils.data import fetch_watchlist_ticker
+from utils.config import valuta
+from utils.data import fetch_watchlist_all, fetch_watchlist_ticker
 from utils.scoring import compute_watchlist_scores
 
 
@@ -41,21 +42,17 @@ if not gdrive_available():
     st.stop()
 
 # ── Carica dati ───────────────────────────────────────────────────────────────
-@st.cache_data(ttl=300, show_spinner=False)
-def _load():
-    return load_preferiti()
-
 # Pulsante refresh cache
 col_h1, col_h2 = st.columns([4, 1])
 with col_h2:
-    if st.button("🔄 Ricarica", use_container_width=True):
+    if st.button("🔄 Ricarica", width="stretch"):
         st.cache_data.clear()
         st.session_state["preferiti_df"] = None
         st.rerun()
 
 if st.session_state.get("preferiti_df") is None:
     with st.spinner("Caricamento Preferiti da Google Sheets..."):
-        st.session_state["preferiti_df"] = _load()
+        st.session_state["preferiti_df"] = load_preferiti()
 
 pref_df: pd.DataFrame = st.session_state["preferiti_df"]
 tracked = get_tracked_tickers(pref_df)
@@ -70,16 +67,13 @@ with st.expander("➕ Aggiungi nuovo ticker ai Preferiti", expanded=(len(tracked
     with a3:
         st.write("")
         st.write("")
-        if st.button("💾 Salva snapshot", key="btn_add_pref", use_container_width=True):
+        if st.button("💾 Salva snapshot", key="btn_add_pref", width="stretch"):
             if not new_pref:
                 st.warning("Inserisci un ticker.")
             else:
                 with st.spinner(f"Caricamento dati {new_pref}..."):
                     data = fetch_watchlist_ticker(new_pref)
-                    # Score singolo (non z-scorabile con 1 ticker, usiamo 0)
-                    data["score"] = 0.0
-                    data["tier"] = "—"
-                    data["percentile"] = 0
+                    # Lo score confronta più titoli: con uno solo resta vuoto
                 ok = save_snapshot(data, note=note_new, fonte="manuale")
                 if ok:
                     st.success(f"✅ Snapshot di {new_pref} salvato!")
@@ -96,17 +90,15 @@ if tracked:
         if st.button("⬇️ Aggiorna tutti", key="btn_bulk_update"):
             prog = st.progress(0, text="Aggiornamento in corso...")
             saved = 0
-            for i, ticker in enumerate(tracked):
-                prog.progress((i + 1) / len(tracked), text=f"Aggiornamento {ticker}...")
-                try:
-                    data = fetch_watchlist_ticker(ticker)
-                    data["score"] = 0.0
-                    data["tier"] = "—"
-                    data["percentile"] = 0
-                    if save_snapshot(data, note=note_bulk, fonte="aggiornamento"):
-                        saved += 1
-                except Exception:
-                    pass
+            dati = fetch_watchlist_all(tracked, progress_cb=lambda pct, msg: prog.progress(pct * 0.7, text=msg))
+            if len(dati) >= 3:   # con meno titoli lo score non ha senso
+                dati = compute_watchlist_scores(dati)
+            for i, (ticker, riga) in enumerate(dati.iterrows()):
+                prog.progress(0.7 + 0.3 * (i + 1) / len(dati), text=f"Salvataggio {ticker}...")
+                if pd.notna(riga["prezzo"]) and save_snapshot(
+                    {"ticker": ticker, **riga.to_dict()}, note=note_bulk, fonte="aggiornamento"
+                ):
+                    saved += 1
             prog.empty()
             st.success(f"✅ {saved}/{len(tracked)} snapshot aggiornati.")
             st.session_state["preferiti_df"] = None
@@ -126,6 +118,8 @@ sel_ticker = st.selectbox(
 
 if not sel_ticker:
     st.stop()
+
+simbolo = valuta(sel_ticker)
 
 # ── Evoluzione del ticker selezionato ────────────────────────────────────────
 evo = get_ticker_evolution(sel_ticker, pref_df)
@@ -150,14 +144,14 @@ def delta_metric(label, val_now, val_first, fmt=".2f", pct_mult=1):
     return label, val_str, dlt_str
 
 m1, m2, m3, m4, m5 = st.columns(5)
-_, v, d = delta_metric("Prezzo ($)", latest.get("prezzo"), first.get("prezzo"), ".2f")
+_, v, d = delta_metric("Prezzo", latest.get("prezzo"), first.get("prezzo"), ".2f")
 m1.metric("Prezzo", v, d)
-_, v, d = delta_metric("Ret 12M", latest.get("ret_12m"), first.get("ret_12m"), ".1%", 100)
+_, v, d = delta_metric("Ret 12M", latest.get("ret_12m"), first.get("ret_12m"), ".1f", 100)
 m2.metric("Ret 12M (%)", v, d)
 _, v, d = delta_metric("P/E", latest.get("pe"), first.get("pe"), ".1f")
 m3.metric("P/E", v, d)
-_, v, d = delta_metric("ROE (%)", latest.get("roe"), first.get("roe"), ".1%", 100)
-m4.metric("ROE", v, d)
+_, v, d = delta_metric("ROE (%)", latest.get("roe"), first.get("roe"), ".1f", 100)
+m4.metric("ROE (%)", v, d)
 _, v, d = delta_metric("D/E", latest.get("de_ratio"), first.get("de_ratio"), ".2f")
 m5.metric("D/E", v, d)
 
@@ -179,7 +173,7 @@ with tab1:
             y=float(first["prezzo"]),
             line_dash="dash",
             line_color="#999",
-            annotation_text=f"Inizio: ${float(first['prezzo']):.2f}",
+            annotation_text=f"Inizio: {simbolo}{float(first['prezzo']):.2f}",
         )
         fig.update_layout(
             height=320,
@@ -187,9 +181,9 @@ with tab1:
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="#f9f9f9",
             xaxis=dict(showgrid=True, gridcolor="#e0e0e0"),
-            yaxis=dict(title="Prezzo ($)", showgrid=True, gridcolor="#e0e0e0"),
+            yaxis=dict(title="Prezzo", showgrid=True, gridcolor="#e0e0e0"),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     else:
         st.info("Servono almeno 2 snapshot con dati di prezzo per il grafico.")
 
@@ -224,7 +218,7 @@ with tab2:
             xaxis=dict(showgrid=True, gridcolor="#e0e0e0"),
             legend=dict(orientation="h"),
         )
-        st.plotly_chart(fig2, use_container_width=True)
+        st.plotly_chart(fig2, width="stretch")
 
         # P/E e D/E su asse separato
         fig3 = go.Figure()
@@ -241,7 +235,7 @@ with tab2:
             fig3.update_layout(height=260, margin=dict(l=10, r=10, t=20, b=10),
                                paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="#f9f9f9",
                                legend=dict(orientation="h"))
-            st.plotly_chart(fig3, use_container_width=True)
+            st.plotly_chart(fig3, width="stretch")
     else:
         st.info("Dati insufficienti per il grafico metriche.")
 
@@ -258,11 +252,11 @@ with tab3:
 
     st.dataframe(
         display_evo[show_cols].sort_values("data_snapshot", ascending=False),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
         column_config={
             "data_snapshot": st.column_config.DatetimeColumn("Data", format="YYYY-MM-DD HH:mm"),
-            "prezzo": st.column_config.NumberColumn("Prezzo", format="$%.2f"),
+            "prezzo": st.column_config.NumberColumn("Prezzo", format="%.2f"),
             "ret_6m": st.column_config.NumberColumn("Ret 6M%", format="%.1f%%"),
             "ret_12m": st.column_config.NumberColumn("Ret 12M%", format="%.1f%%"),
             "vol_ann": st.column_config.NumberColumn("Vol%", format="%.1f%%"),
@@ -316,10 +310,10 @@ if not latest_all.empty:
                 if c in latest_all.columns]
     st.dataframe(
         latest_all[show_all],
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
         column_config={
-            "prezzo":       st.column_config.NumberColumn("Prezzo", format="$%.2f"),
+            "prezzo":       st.column_config.NumberColumn("Prezzo", format="%.2f"),
             "ret_12m":      st.column_config.NumberColumn("Ret 12M%", format="%.1f%%"),
             "pe":           st.column_config.NumberColumn("P/E", format="%.1f"),
             "roe":          st.column_config.NumberColumn("ROE%", format="%.1f%%"),

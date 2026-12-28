@@ -6,6 +6,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
+from utils.config import valuta
 from utils.price_targets import (
     calc_livelli_prezzo, calc_scale_out,
     LivelliPrezzo, ScaleOutPlan,
@@ -37,11 +38,13 @@ with col2:
 with col3:
     st.write("")
     st.write("")
-    btn_calc = st.button("🔍 Calcola", type="primary", use_container_width=True)
+    btn_calc = st.button("🔍 Calcola", type="primary", width="stretch")
 
 if not ticker_sel:
     st.info("Inserisci o seleziona un ticker per calcolare i livelli di prezzo.")
     st.stop()
+
+simbolo = valuta(ticker_sel)
 
 # ── Calcolo livelli ───────────────────────────────────────────
 if btn_calc or ticker_sel:
@@ -89,11 +92,11 @@ if btn_calc or ticker_sel:
 
     # ── Metriche principali ───────────────────────────────────
     m1, m2, m3, m4, m5 = st.columns(5)
-    m1.metric("Prezzo attuale",   f"${livelli.prezzo_corrente:.2f}")
-    m2.metric("Fair Value",       f"${livelli.fair_value:.2f}",
+    m1.metric("Prezzo attuale",   f"{simbolo}{livelli.prezzo_corrente:.2f}")
+    m2.metric("Fair Value",       f"{simbolo}{livelli.fair_value:.2f}",
               delta=f"{livelli.scostamento_pct*100:+.1f}%")
-    m3.metric("Minimo stimato",   f"${livelli.minimo_stimato:.2f}")
-    m4.metric("Massimo stimato",  f"${livelli.massimo_stimato:.2f}")
+    m3.metric("Minimo stimato",   f"{simbolo}{livelli.minimo_stimato:.2f}")
+    m4.metric("Massimo stimato",  f"{simbolo}{livelli.massimo_stimato:.2f}")
     m5.metric("Upside potenziale",
               f"{(livelli.massimo_stimato/livelli.prezzo_corrente - 1)*100:+.1f}%")
 
@@ -127,7 +130,7 @@ if btn_calc or ticker_sel:
             line_dash=dash,
             line_color=colore,
             line_width=2 if nome == "Prezzo attuale" else 1.5,
-            annotation_text=f"{nome}: ${val:.2f}",
+            annotation_text=f"{nome}: {simbolo}{val:.2f}",
             annotation_position="right",
             annotation_font_color=colore,
         )
@@ -147,10 +150,10 @@ if btn_calc or ticker_sel:
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="#f9f9f9",
         xaxis=dict(visible=False),
-        yaxis=dict(title="Prezzo ($)", showgrid=True, gridcolor="#e0e0e0"),
+        yaxis=dict(title="Prezzo", showgrid=True, gridcolor="#e0e0e0"),
         showlegend=False,
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # ── Dettaglio metodi di calcolo ───────────────────────────
     with st.expander("🔬 Dettaglio Fair Value — Come è calcolato", expanded=False):
@@ -160,12 +163,12 @@ if btn_calc or ticker_sel:
         for nome, val in livelli.metodi.items():
             metodi_data.append({
                 "Metodo": nome,
-                "Fair Value stimato": f"${val:.2f}",
+                "Fair Value stimato": f"{simbolo}{val:.2f}",
                 "Peso": pesi_display.get(nome, "—"),
                 "vs Prezzo": f"{(livelli.prezzo_corrente/val - 1)*100:+.1f}%" if val > 0 else "—",
             })
         if metodi_data:
-            st.dataframe(pd.DataFrame(metodi_data), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(metodi_data), width="stretch", hide_index=True)
         if livelli.note:
             st.info(f"💡 {livelli.note}")
 
@@ -179,7 +182,7 @@ if btn_calc or ticker_sel:
     sc1, sc2, sc3, sc4 = st.columns([2, 1, 1, 1])
     with sc1:
         prezzo_entrata = st.number_input(
-            "Prezzo di entrata ($)",
+            "Prezzo di entrata",
             value=float(round(livelli.prezzo_corrente, 2)),
             min_value=0.01, step=0.01,
             key="so_prezzo",
@@ -192,21 +195,21 @@ if btn_calc or ticker_sel:
 
     with sc2:
         pct1_inp = st.number_input(
-            f"% a Target 1\n(${livelli.target1:.2f})",
+            f"% a Target 1\n({simbolo}{livelli.target1:.2f})",
             value=50, min_value=1, max_value=100, step=5,
             key="so_pct1",
         ) / 100.0
 
     with sc3:
         pct2_inp = st.number_input(
-            f"% del rim. a T2\n(${livelli.target2:.2f})",
+            f"% del rim. a T2\n({simbolo}{livelli.target2:.2f})",
             value=50, min_value=1, max_value=100, step=5,
             key="so_pct2",
         ) / 100.0
 
     with sc4:
         pct3_inp = st.number_input(
-            f"% del rim. a T3\n(${livelli.target3:.2f})",
+            f"% del rim. a T3\n({simbolo}{livelli.target3:.2f})",
             value=100, min_value=1, max_value=100, step=5,
             key="so_pct3",
         ) / 100.0
@@ -231,53 +234,53 @@ if btn_calc or ticker_sel:
     piano_data = [
         {
             "Step":              "🔵 Entrata",
-            "Prezzo":            f"${prezzo_entrata:.2f}",
+            "Prezzo":            f"{simbolo}{prezzo_entrata:.2f}",
             "Azioni":            quantita,
             "% Posizione":       "100%",
             "P&L atteso":        "—",
-            "Controvalore":      f"${costo_totale:,.2f}",
+            "Controvalore":      f"{simbolo}{costo_totale:,.2f}",
             "Azioni rimaste":    quantita,
         },
         {
             "Step":              f"🟢 Target 1",
-            "Prezzo":            f"${livelli.target1:.2f}",
+            "Prezzo":            f"{simbolo}{livelli.target1:.2f}",
             "Azioni":            piano.qty1,
             "% Posizione":       f"{pct1_inp*100:.0f}% della pos.",
-            "P&L atteso":        f"${piano.profitto_atteso_t1:+,.2f}",
-            "Controvalore":      f"${piano.qty1 * livelli.target1:,.2f}",
+            "P&L atteso":        f"{simbolo}{piano.profitto_atteso_t1:+,.2f}",
+            "Controvalore":      f"{simbolo}{piano.qty1 * livelli.target1:,.2f}",
             "Azioni rimaste":    residuo_dopo_t1,
         },
         {
             "Step":              f"🟡 Target 2",
-            "Prezzo":            f"${livelli.target2:.2f}",
+            "Prezzo":            f"{simbolo}{livelli.target2:.2f}",
             "Azioni":            piano.qty2,
             "% Posizione":       f"{pct2_inp*100:.0f}% del rimasto",
-            "P&L atteso":        f"${piano.profitto_atteso_t2:+,.2f}",
-            "Controvalore":      f"${piano.qty2 * livelli.target2:,.2f}",
+            "P&L atteso":        f"{simbolo}{piano.profitto_atteso_t2:+,.2f}",
+            "Controvalore":      f"{simbolo}{piano.qty2 * livelli.target2:,.2f}",
             "Azioni rimaste":    residuo_dopo_t2,
         },
         {
             "Step":              f"🔴 Target 3 / Uscita completa",
-            "Prezzo":            f"${livelli.target3:.2f}",
+            "Prezzo":            f"{simbolo}{livelli.target3:.2f}",
             "Azioni":            piano.qty3,
             "% Posizione":       "Tutto il rimasto",
-            "P&L atteso":        f"${piano.profitto_atteso_t3:+,.2f}",
-            "Controvalore":      f"${piano.qty3 * livelli.target3:,.2f}",
+            "P&L atteso":        f"{simbolo}{piano.profitto_atteso_t3:+,.2f}",
+            "Controvalore":      f"{simbolo}{piano.qty3 * livelli.target3:,.2f}",
             "Azioni rimaste":    0,
         },
     ]
 
     df_piano = pd.DataFrame(piano_data)
-    st.dataframe(df_piano, use_container_width=True, hide_index=True)
+    st.dataframe(df_piano, width="stretch", hide_index=True)
 
     # ── Riepilogo finale ──────────────────────────────────────
     r1, r2, r3, r4 = st.columns(4)
-    r1.metric("Costo totale entrata", f"${costo_totale:,.2f}")
-    r2.metric("Profitto totale atteso", f"${piano.profitto_totale_atteso:+,.2f}",
+    r1.metric("Costo totale entrata", f"{simbolo}{costo_totale:,.2f}")
+    r2.metric("Profitto totale atteso", f"{simbolo}{piano.profitto_totale_atteso:+,.2f}",
               delta=f"{piano.rendimento_atteso_pct*100:+.1f}%")
     r3.metric("Risk/Reward ratio", f"{piano.risk_reward:.1f}x",
               help="Guadagno potenziale vs perdita massima ipotetica (stop loss 10%)")
-    r4.metric("Upside massimo stimato", f"${(livelli.massimo_stimato - prezzo_entrata) * quantita:+,.2f}")
+    r4.metric("Upside massimo stimato", f"{simbolo}{(livelli.massimo_stimato - prezzo_entrata) * quantita:+,.2f}")
 
     # ── Grafico profitto per scenario ─────────────────────────
     with st.expander("📈 Grafico P&L per scenario di uscita", expanded=False):
@@ -318,11 +321,11 @@ if btn_calc or ticker_sel:
             margin=dict(l=10, r=10, t=30, b=10),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="#f9f9f9",
-            xaxis=dict(title="Prezzo di uscita ($)"),
-            yaxis=dict(title="P&L ($)"),
+            xaxis=dict(title="Prezzo di uscita"),
+            yaxis=dict(title="P&L"),
             showlegend=False,
         )
-        st.plotly_chart(fig2, use_container_width=True)
+        st.plotly_chart(fig2, width="stretch")
 
     # ── Avvertenza ────────────────────────────────────────────
     st.warning("""

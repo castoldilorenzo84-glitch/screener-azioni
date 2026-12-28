@@ -210,18 +210,18 @@ with col2:
 with col3:
     st.write("")
     st.write("")
-    btn = st.button("🔍 Cerca Diamanti", type="primary", use_container_width=True)
+    btn = st.button("🔍 Cerca Diamanti", type="primary", width="stretch")
 
 # Avviso per indici grandi
 if "Russell" in indice:
-    st.warning("⚠️ Russell 2000 contiene 200 ticker — l'analisi richiede 3-5 minuti. Considera di usare S&P 500 o Dow Jones per una ricerca più rapida.")
+    st.warning("⚠️ Russell 2000 contiene oltre 100 ticker — l'analisi richiede 3-5 minuti. Considera di usare S&P 500 o Dow Jones per una ricerca più rapida.")
 
 # ── Filtri avanzati ───────────────────────────────────────────
 with st.expander("⚙️ Filtri avanzati", expanded=False):
     fc1, fc2, fc3, fc4 = st.columns(4)
     with fc1:
         filt_mcap_max = st.number_input(
-            "MktCap max ($M)", value=30000, min_value=500, step=1000, key="dh_mcap"
+            "MktCap max (M)", value=30000, min_value=500, step=1000, key="dh_mcap"
         )
     with fc2:
         filt_mom_max = st.slider(
@@ -384,7 +384,7 @@ if df_res is not None and not df_res.empty:
         yaxis=dict(title="Sottostima FV (%)", showgrid=True, gridcolor="#e0e0e0",
                    zeroline=True, zerolinecolor="#aaa"),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # ── Tabella risultati ─────────────────────────────────────
     st.subheader(f"💎 Top {len(df_res)} Diamanti Grezzi")
@@ -406,7 +406,7 @@ if df_res is not None and not df_res.empty:
 
     st.dataframe(
         disp[cols_show],
-        use_container_width=True,
+        width="stretch",
         hide_index=False,
         column_config={
             "diamond_score": st.column_config.ProgressColumn(
@@ -417,9 +417,9 @@ if df_res is not None and not df_res.empty:
             "settore":       st.column_config.TextColumn("Settore", width="medium"),
             "pattern":       st.column_config.TextColumn("Pattern", width="small"),
             "valutazione_fv":st.column_config.TextColumn("Val. FV", width="small"),
-            "mktcap_M":      st.column_config.NumberColumn("MktCap $M", format="$%,.0f", width="small"),
-            "prezzo":        st.column_config.NumberColumn("Prezzo", format="$%.2f", width="small"),
-            "fv_quick":      st.column_config.NumberColumn("Fair Value", format="$%.2f", width="small"),
+            "mktcap_M":      st.column_config.NumberColumn("MktCap (M)", format="%,.0f", width="small"),
+            "prezzo":        st.column_config.NumberColumn("Prezzo", format="%.2f", width="small"),
+            "fv_quick":      st.column_config.NumberColumn("Fair Value", format="%.2f", width="small"),
             "fv_discount":   st.column_config.NumberColumn("FV Disc%", format="%+.1f%%", width="small"),
             "ret_6m":        st.column_config.NumberColumn("Ret 6M%", format="%+.1f%%", width="small"),
             "ret_12m":       st.column_config.NumberColumn("Ret 12M%", format="%+.1f%%", width="small"),
@@ -449,7 +449,7 @@ if df_res is not None and not df_res.empty:
         )
     with col_b:
         st.write("")
-        if st.button("📋 Aggiungi alla Watchlist", use_container_width=True, key="dh_add_wl"):
+        if st.button("📋 Aggiungi alla Watchlist", width="stretch", key="dh_add_wl"):
             if sel:
                 wl_esistente = list(st.session_state.get("watchlist_tickers", []))
                 nuovi = [t for t in sel if t not in wl_esistente]

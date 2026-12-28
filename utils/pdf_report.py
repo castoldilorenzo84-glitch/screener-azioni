@@ -10,6 +10,8 @@ import numpy as np
 import pandas as pd
 from datetime import datetime
 from typing import Optional, Dict
+from xml.sax.saxutils import escape
+from utils.config import valuta
 
 try:
     from reportlab.lib.pagesizes import A4
@@ -104,8 +106,8 @@ def genera_pdf(
     settore = dati.get("settore", "N/A")
     data_str = datetime.now().strftime("%d/%m/%Y %H:%M")
 
-    story.append(Paragraph(f"  {ticker} — {nome}", s_title))
-    story.append(Paragraph(f"{settore}  |  Generato il {data_str}  |  Regime: {regime_nome or 'N/A'}", s_sub))
+    story.append(Paragraph(f"  {ticker} — {escape(str(nome))}", s_title))
+    story.append(Paragraph(f"{escape(str(settore))}  |  Generato il {data_str}  |  Regime: {regime_nome or 'N/A'}", s_sub))
     story.append(HRFlowable(width="100%", thickness=1, color=BLU_M, spaceAfter=8))
 
     # ── METRICHE PRINCIPALI ──────────────────────────────────────
@@ -137,12 +139,12 @@ def genera_pdf(
     metriche = [
         ["Score Composito", f"{score:.3f}" if score else "—",
          "Tier Affidabilità", str(tier)],
-        ["Prezzo", _fmt(prezzo, prefix="$"),
+        ["Prezzo", _fmt(prezzo, prefix=valuta(ticker)),
          "Percentile", f"{pct_rank}°" if pct_rank else "—"],
         ["Ret 6M", _fmt(ret_6m, pct=True),
          "Ret 12M", _fmt(ret_12m, pct=True)],
         ["Volatilità Ann.", _fmt(vol_ann, pct=True),
-         "Market Cap", f"${mktcap:,.0f}M" if mktcap else "—"],
+         "Market Cap", f"{mktcap:,.0f}M" if mktcap else "—"],
         ["P/E", _fmt(pe),
          "ROE", _fmt(roe, pct=True)],
         ["D/E", _fmt(de, dec=2),
@@ -196,13 +198,13 @@ def genera_pdf(
             except Exception:
                 continue
             if zv > 0.5:
-                seg = "🟢 Positivo"
+                seg = "Positivo"
                 fill = GRN_L
             elif zv < -0.5:
-                seg = "🔴 Negativo"
+                seg = "Negativo"
                 fill = RED_L
             else:
-                seg = "🟡 Neutro"
+                seg = "Neutro"
                 fill = GIL_L
             z_rows.append([label, f"{zv:+.3f}", seg])
 
@@ -224,7 +226,7 @@ def genera_pdf(
     # ── NOTE ANALISTA ────────────────────────────────────────────
     story.append(Paragraph("Note dell'Analista", s_h2))
     if note and note.strip():
-        story.append(Paragraph(note, s_body))
+        story.append(Paragraph(escape(note).replace("\n", "<br/>"), s_body))
     else:
         story.append(Paragraph("(nessuna nota inserita)", s_note))
 
@@ -237,7 +239,7 @@ def genera_pdf(
     # ── FOOTER DISCLAIMER ────────────────────────────────────────
     story.append(HRFlowable(width="100%", thickness=1, color=BLU_M, spaceBefore=6))
     story.append(Paragraph(
-        "⚠️ DISCLAIMER: Documento a uso personale per supporto all'analisi. "
+        "DISCLAIMER: Documento a uso personale per supporto all'analisi. "
         "Non costituisce consulenza finanziaria. I mercati comportano rischi "
         "di perdita del capitale. I dati sono basati su fonti pubbliche e potrebbero "
         "non essere aggiornati. Verifica sempre le informazioni prima di agire.",

@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 import streamlit as st
+from utils.config import settore_standard
 from typing import Optional, Dict, List, Tuple
 from dataclasses import dataclass, field
 
@@ -162,6 +163,11 @@ def calc_livelli_prezzo(
         fcf   = _safe_float(info.get("freeCashflow"))
         shares= _safe_float(info.get("sharesOutstanding"))
 
+    # Per alcuni titoli (Londra, società che fanno bilancio in altra valuta) i dati per azione
+    # non sono nella valuta del prezzo: si tiene solo l'utile ricavato da prezzo e P/E.
+    if info.get("currency") != info.get("financialCurrency"):
+        eps, bvps, fcf = (prezzo / pe if pe and pe > 0 else None), None, None
+
     fcf_per_share = (fcf / shares) if fcf and shares and shares > 0 else None
 
     # ── 3. Calcolo supporti/resistenze tecniche ───────────────
@@ -186,7 +192,7 @@ def calc_livelli_prezzo(
     metodi = {}
 
     # Metodo A: P/E relativo al settore
-    pe_settore = PE_MEDI_SETTORE.get(settore, PE_MEDI_SETTORE["N/A"])
+    pe_settore = PE_MEDI_SETTORE.get(settore_standard(settore), PE_MEDI_SETTORE["N/A"])
     if eps and eps > 0:
         fv_pe = eps * pe_settore
         metodi["P/E settore"] = round(fv_pe, 4)

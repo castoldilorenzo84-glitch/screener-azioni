@@ -5,7 +5,7 @@ Supporta: digest settimanale Top 5, alert su variazione score Preferiti,
 """
 
 import requests
-import streamlit as st
+from utils.segreti import leggi_segreto
 import pandas as pd
 import numpy as np
 from datetime import datetime
@@ -18,12 +18,7 @@ from typing import Optional, List
 
 def get_telegram_config() -> tuple[str, str]:
     """Legge token e chat_id dai secrets. Ritorna (token, chat_id)."""
-    try:
-        token   = st.secrets.get("TELEGRAM_BOT_TOKEN", "")
-        chat_id = st.secrets.get("TELEGRAM_CHAT_ID", "")
-        return str(token), str(chat_id)
-    except Exception:
-        return "", ""
+    return leggi_segreto("TELEGRAM_BOT_TOKEN"), leggi_segreto("TELEGRAM_CHAT_ID")
 
 
 def telegram_configured() -> bool:
@@ -144,7 +139,7 @@ def invia_alert_score(
     Invia un alert quando lo score di un Preferito cambia significativamente.
     """
     delta = score_new - score_old
-    if abs(delta) < 0.05:
+    if abs(delta) < 0.05 and tier_old == tier_new:
         return False   # variazione troppo piccola, non invia
 
     direzione = "⬆️ Miglioramento" if delta > 0 else "⬇️ Peggioramento"
@@ -217,12 +212,18 @@ def controlla_alert_preferiti(
     if df_preferiti is None or df_preferiti.empty:
         return []
 
+    # Gli snapshot senza score (compresi i vecchi "0" con tier "—") non sono confrontabili.
+    df_preferiti = df_preferiti[df_preferiti["tier"].isin(["Alta", "Media", "Bassa"])]
+
     alert_list = []
     for ticker in df_preferiti["ticker"].dropna().unique():
         storico = df_preferiti[
             df_preferiti["ticker"] == ticker
         ].sort_values("data_snapshot")
 
+        # Lo score dipende dal gruppo di titoli confrontati: Watchlist e aggiornamenti non si mischiano.
+        if not storico.empty:
+            storico = storico[storico["fonte"] == storico["fonte"].iloc[-1]]
         if len(storico) < 2:
             continue
 

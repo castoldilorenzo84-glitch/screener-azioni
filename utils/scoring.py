@@ -11,7 +11,7 @@ import pandas as pd
 import numpy as np
 import streamlit as st
 from typing import Optional, List, Dict
-from utils.config import SCORING_WEIGHTS, ZSCORE_CAP, MCAP_MIN_M, VOL_MAX_PCT, RET12M_MIN, PREFILTER
+from utils.config import SCORING_WEIGHTS, ZSCORE_CAP, MCAP_MIN_M, VOL_MAX_PCT, RET12M_MIN, PREFILTER, settore_standard
 
 
 # ══════════════════════════════════════════════
@@ -332,17 +332,14 @@ def _calc_fv_quick(row: pd.Series) -> Optional[float]:
 
     pe     = _n(row.get("pe"))
     prezzo = _n(row.get("prezzo"))
-    settore = str(row.get("settore", "") or "")
+    settore = settore_standard(row.get("settore"))
 
     if pe is None or pe <= 0 or prezzo is None or prezzo <= 0:
         return None
 
     # EPS implicito = prezzo / P/E corrente
     eps = prezzo / pe
-    pe_settore = next(
-        (v for k, v in _PE_SETTORE.items() if k.lower() in settore.lower()),
-        20.0
-    )
+    pe_settore = _PE_SETTORE.get(settore, 20.0)
     fv = eps * pe_settore
     return round(fv, 4) if fv > 0 else None
 

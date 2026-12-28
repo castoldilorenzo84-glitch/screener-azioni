@@ -9,6 +9,8 @@ import numpy as np
 from datetime import datetime
 from typing import Optional, List, Dict
 
+from utils.segreti import leggi_segreto
+
 SHEET_NAME_DEFAULT = "Screener_Preferiti"
 COLUMNS = [
     "ticker", "nome", "settore", "data_snapshot",
@@ -18,42 +20,45 @@ COLUMNS = [
 ]
 
 
-def _get_client():
-    """Crea e ritorna un client gspread autenticato via Service Account."""
+def apri_foglio(nome_file: str, nome_foglio: str, colonne: List[str]):
+    """
+    Apre un foglio di Google Sheets, creandolo solo se davvero non esiste.
+    Ritorna None se Google non è configurato o non risponde.
+    """
     try:
         import gspread
         from google.oauth2.service_account import Credentials
-        scopes = [
-            "https://www.googleapis.com/auth/spreadsheets",
-            "https://www.googleapis.com/auth/drive",
-        ]
-        creds_info = dict(st.secrets["gcp_service_account"])
-        creds = Credentials.from_service_account_info(creds_info, scopes=scopes)
-        return gspread.authorize(creds)
-    except Exception as e:
+        creds = Credentials.from_service_account_info(
+            dict(st.secrets["gcp_service_account"]),
+            scopes=["https://www.googleapis.com/auth/spreadsheets",
+                    "https://www.googleapis.com/auth/drive"],
+        )
+        client = gspread.authorize(creds)
+        try:
+            sh = client.open(nome_file)
+        except gspread.SpreadsheetNotFound:
+            sh = client.create(nome_file)
+        try:
+            return sh.worksheet(nome_foglio)
+        except gspread.WorksheetNotFound:
+            ws = sh.add_worksheet(title=nome_foglio, rows=5000, cols=len(colonne))
+            ws.append_row(colonne)
+            return ws
+    except Exception:
         return None
+
+
+def leggi_righe(ws) -> List[dict]:
+    """
+    Righe del foglio con i numeri come sono salvati: il testo mostrato da un foglio
+    in italiano ("0,123") verrebbe letto come 123.
+    """
+    return ws.get_all_records(value_render_option="UNFORMATTED_VALUE")
 
 
 def _get_sheet():
     """Apre (o crea) il Google Sheet dei Preferiti."""
-    client = _get_client()
-    if client is None:
-        return None
-    sheet_name = st.secrets.get("GSHEET_NAME", SHEET_NAME_DEFAULT)
-    try:
-        sh = client.open(sheet_name)
-    except Exception:
-        try:
-            sh = client.create(sheet_name)
-        except Exception:
-            return None
-    # Assicura che esista il foglio "Preferiti"
-    try:
-        ws = sh.worksheet("Preferiti")
-    except Exception:
-        ws = sh.add_worksheet(title="Preferiti", rows=5000, cols=len(COLUMNS))
-        ws.append_row(COLUMNS)
-    return ws
+    return apri_foglio(leggi_segreto("GSHEET_NAME", SHEET_NAME_DEFAULT), "Preferiti", COLUMNS)
 
 
 def gdrive_available() -> bool:
@@ -71,7 +76,7 @@ def load_preferiti() -> pd.DataFrame:
     if ws is None:
         return pd.DataFrame(columns=COLUMNS)
     try:
-        records = ws.get_all_records()
+        records = leggi_righe(ws)
         if not records:
             return pd.DataFrame(columns=COLUMNS)
         df = pd.DataFrame(records)
@@ -149,12 +154,12 @@ def delete_ticker_history(ticker: str) -> bool:
         ticker_col = header.index("ticker") if "ticker" in header else 0
         # Trova righe da eliminare (dal basso verso l'alto per non spostare gli indici)
         rows_to_delete = [
-            i + 1  # 1-indexed per gspread
-            for i, row in enumerate(all_data[1:], start=1)
+            i
+            for i, row in enumerate(all_data[1:], start=2)  # riga 1 = intestazione
             if len(row) > ticker_col and row[ticker_col].upper() == ticker.upper()
         ]
         for row_idx in sorted(rows_to_delete, reverse=True):
-            ws.delete_rows(row_idx + 1)  # +1 perché gspread è 1-indexed
+            ws.delete_rows(row_idx)
         return True
     except Exception:
         return False

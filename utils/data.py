@@ -12,36 +12,48 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
 from typing import Optional, Dict, List, Tuple
 import time
+from io import StringIO
 
-from utils.config import TICKER_MAP
+from utils.config import TICKER_MAP, settore_standard
+from utils.segreti import leggi_segreto
 
-FMP_BASE = "https://financialmodelingprep.com/api/v3"
+FMP_BASE = "https://financialmodelingprep.com/stable"
+MAX_DIVIDENDI = 40       # distribuzioni mostrate: dieci anni se trimestrali
+FMP_PAUSA = 3600          # secondi di pausa quando la chiave è rifiutata o il limite è finito
+_fmp_fermo_fino = 0.0
 
 # ══════════════════════════════════════════════
 # HELPERS
 # ══════════════════════════════════════════════
 
 def get_fmp_key() -> str:
-    try:
-        return st.secrets.get("FMP_API_KEY", "")
-    except Exception:
-        return ""
+    chiave = leggi_segreto("FMP_API_KEY")
+    return "" if chiave == "la_tua_api_key_fmp_qui" else chiave
 
 
 def fmp_get(endpoint: str, params: dict = None) -> Optional[dict]:
     """Chiamata GET a FMP con gestione errori."""
+    global _fmp_fermo_fino
     key = get_fmp_key()
-    if not key:
+    if not key or time.time() < _fmp_fermo_fino:
         return None
-    p = params or {}
-    p["apikey"] = key
+    p = {**(params or {}), "apikey": key}
     try:
         r = requests.get(f"{FMP_BASE}/{endpoint}", params=p, timeout=15)
         if r.status_code == 200:
             return r.json()
+        if r.status_code in (401, 403, 429):
+            _fmp_fermo_fino = time.time() + FMP_PAUSA
         return None
     except Exception:
         return None
+
+
+def _primo(risposta) -> dict:
+    """FMP risponde con una lista: ne prende il primo elemento, o un dizionario vuoto."""
+    if isinstance(risposta, list) and risposta and isinstance(risposta[0], dict):
+        return risposta[0]
+    return {}
 
 
 # ══════════════════════════════════════════════
@@ -57,7 +69,7 @@ def get_sp500_tickers() -> pd.DataFrame:
             "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
             headers=headers, timeout=20
         )
-        tables = pd.read_html(resp.text)
+        tables = pd.read_html(StringIO(resp.text))
         for table in tables:
             sym_col = None
             for c in table.columns:
@@ -142,10 +154,10 @@ def get_nasdaq100_tickers() -> pd.DataFrame:
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
     try:
         resp = requests.get(
-            "https://en.wikipedia.org/wiki/Nasdaq-100",
+            "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies",
             headers=headers, timeout=20
         )
-        tables = pd.read_html(resp.text)
+        tables = pd.read_html(StringIO(resp.text))
         for table in tables:
             sym_col = next((c for c in table.columns if str(c).lower() in ["ticker","symbol","ticker symbol"]), None)
             if sym_col is None:
@@ -314,51 +326,53 @@ def compute_price_metrics(prices: pd.DataFrame) -> pd.DataFrame:
 # ══════════════════════════════════════════════
 
 def _fetch_single_info(ticker: str) -> dict:
-    """Fetch fondamentali per un singolo ticker — prova FMP poi yfinance."""
-    empty = {"ticker": ticker, "nome": ticker, "settore": "N/A",
-             "mktcap_M": None, "pe": None, "roe": None,
-             "de_ratio": None, "gross_margin": None}
+    """
+    Fondamentali di un ticker: FMP se c'è la chiave (piano gratuito: solo titoli USA),
+    poi Yahoo per tutto ciò che manca. Un dato assente resta None.
+    """
+    dati = {"ticker": ticker, "nome": ticker, "settore": "N/A",
+            "mktcap_M": None, "pe": None, "roe": None,
+            "de_ratio": None, "gross_margin": None, "div_yield": None}
 
-    # ── Prova FMP prima (più affidabile) ──────────────────────
-    key = get_fmp_key()
-    if key:
+    def completa(**valori):
+        for campo, valore in valori.items():
+            if valore is not None and dati[campo] in (None, "N/A", ticker):
+                dati[campo] = valore
+
+    if get_fmp_key() and "." not in ticker:
+        profilo = _primo(fmp_get("profile", {"symbol": ticker}))
+        indici  = _primo(fmp_get("ratios-ttm", {"symbol": ticker}))
+        chiave  = _primo(fmp_get("key-metrics-ttm", {"symbol": ticker}))
+        mcap = profilo.get("marketCap")
+        completa(
+            nome=profilo.get("companyName"), settore=profilo.get("sector") or None,
+            mktcap_M=mcap / 1e6 if mcap else None,
+            pe=indici.get("priceToEarningsRatioTTM"),
+            roe=chiave.get("returnOnEquityTTM"),
+            de_ratio=indici.get("debtToEquityRatioTTM"),
+            gross_margin=indici.get("grossProfitMarginTTM"),
+            div_yield=indici.get("dividendYieldTTM"),
+        )
+
+    if any(dati[c] is None for c in ("mktcap_M", "pe", "roe", "de_ratio", "gross_margin")):
         try:
-            profile = fmp_get(f"profile/{ticker}")
-            ratios  = fmp_get(f"ratios-ttm/{ticker}")
-            if profile and isinstance(profile, list) and profile:
-                p = profile[0]
-                empty["nome"]      = p.get("companyName", ticker)
-                empty["settore"]   = p.get("sector", "N/A") or "N/A"
-                empty["mktcap_M"]  = (p.get("mktCap") or 0) / 1e6
-            if ratios and isinstance(ratios, list) and ratios:
-                r = ratios[0]
-                empty["pe"]           = r.get("peRatioTTM")
-                empty["roe"]          = r.get("returnOnEquityTTM")
-                empty["de_ratio"]     = r.get("debtEquityRatioTTM")
-                empty["gross_margin"] = r.get("grossProfitMarginTTM")
-            # Se FMP ha dato i fondamentali chiave, ritorna
-            if empty["pe"] is not None or empty["roe"] is not None:
-                return empty
+            info = yf.Ticker(ticker).info or {}
         except Exception:
-            pass
+            info = {}
+        mcap, de, rendimento = (info.get(c) for c in ("marketCap", "debtToEquity", "dividendYield"))
+        completa(
+            nome=info.get("longName") or info.get("shortName"), settore=info.get("sector") or None,
+            mktcap_M=mcap / 1e6 if mcap else None,
+            pe=info.get("trailingPE") or info.get("forwardPE"),
+            roe=info.get("returnOnEquity"),
+            # Yahoo dà questi due valori già in percentuale.
+            de_ratio=de / 100 if de is not None else None,
+            div_yield=rendimento / 100 if rendimento is not None else None,
+            gross_margin=info.get("grossMargins"),
+        )
 
-    # ── Fallback yfinance ─────────────────────────────────────
-    try:
-        info = yf.Ticker(ticker).info
-        if not info or len(info) < 5:
-            return empty
-        empty["nome"]         = info.get("longName") or info.get("shortName", ticker)
-        empty["settore"]      = info.get("sector", "N/A") or "N/A"
-        empty["mktcap_M"]     = (info.get("marketCap") or 0) / 1e6
-        empty["pe"]           = info.get("trailingPE") or info.get("forwardPE")
-        empty["roe"]          = info.get("returnOnEquity")
-        de = info.get("debtToEquity")
-        empty["de_ratio"]     = (de / 100) if de else None
-        empty["gross_margin"] = info.get("grossMargins")
-    except Exception:
-        pass
-
-    return empty
+    dati["settore"] = settore_standard(dati["settore"])
+    return dati
 
 
 @st.cache_data(ttl=14400, show_spinner=False)
@@ -384,6 +398,20 @@ def fetch_fundamentals_batch(tickers: tuple, max_workers: int = 25) -> pd.DataFr
     return df.set_index("ticker")
 
 
+def senza_fondamentali(df: pd.DataFrame) -> int:
+    """Quanti titoli sono rimasti senza P/E, ROE e margine: il loro punteggio usa solo i prezzi."""
+    campi = [c for c in ["pe", "roe", "gross_margin"] if c in df.columns]
+    return int(df[campi].isna().all(axis=1).sum())
+
+
+def _fondamentali_o_riprova(tickers: tuple, max_workers: int) -> pd.DataFrame:
+    """Come fetch_fundamentals_batch, ma non tiene in memoria per ore una risposta quasi vuota."""
+    df = fetch_fundamentals_batch(tickers, max_workers)
+    if df.empty or senza_fondamentali(df) > len(df) / 2:
+        fetch_fundamentals_batch.clear()
+    return df
+
+
 # ══════════════════════════════════════════════
 # UNIVERSE: DATI COMPLETI (prezzi + fondamentali)
 # ══════════════════════════════════════════════
@@ -407,7 +435,7 @@ def fetch_universe_data(tickers_df: pd.DataFrame, progress_cb=None) -> pd.DataFr
     # Step 2: fondamentali (parallelo, tutti i ticker)
     if progress_cb:
         progress_cb(0.4, "Caricamento dati fondamentali...")
-    fund = fetch_fundamentals_batch(tuple(tickers))
+    fund = _fondamentali_o_riprova(tuple(tickers), 25)
 
     # Step 3: merge
     if progress_cb:
@@ -426,7 +454,7 @@ def fetch_universe_data(tickers_df: pd.DataFrame, progress_cb=None) -> pd.DataFr
         # Deduplica l'indice per evitare ValueError in reindex
         fund = fund[~fund.index.duplicated(keep="first")]
         df   = df[~df.index.duplicated(keep="first")]
-        for col in ["mktcap_M", "pe", "roe", "de_ratio", "gross_margin"]:
+        for col in ["mktcap_M", "pe", "roe", "de_ratio", "gross_margin", "div_yield"]:
             if col in fund.columns:
                 df[col] = fund[col].reindex(df.index)
             else:
@@ -439,7 +467,7 @@ def fetch_universe_data(tickers_df: pd.DataFrame, progress_cb=None) -> pd.DataFr
             mask = fund["settore"].notna() & (fund["settore"] != "N/A")
             df.loc[mask[mask].index, "settore"] = fund.loc[mask[mask].index, "settore"]
     else:
-        for col in ["mktcap_M", "pe", "roe", "de_ratio", "gross_margin"]:
+        for col in ["mktcap_M", "pe", "roe", "de_ratio", "gross_margin", "div_yield"]:
             if col not in df.columns:
                 df[col] = np.nan
 
@@ -448,10 +476,6 @@ def fetch_universe_data(tickers_df: pd.DataFrame, progress_cb=None) -> pd.DataFr
 
     return df.reset_index()
 
-
-# ══════════════════════════════════════════════
-# WATCHLIST: DATI DETTAGLIATI (FMP + yfinance fallback)
-# ══════════════════════════════════════════════
 
 # ══════════════════════════════════════════════
 # WATCHLIST: DATI DETTAGLIATI
@@ -512,92 +536,12 @@ def fetch_watchlist_all(tickers: List[str], progress_cb=None) -> pd.DataFrame:
     except Exception:
         pass
 
-    # ── STEP 2: fondamentali ticker per ticker ──
-    total = len(tickers)
-    key   = get_fmp_key()
-
-    for i, ticker in enumerate(tickers):
-        if progress_cb:
-            pct = 0.1 + 0.88 * (i / total)
-            progress_cb(pct, f"Fondamentali {ticker} ({i+1}/{total})...")
-
-        if key:
-            # --- FMP prima scelta ---
-            try:
-                profile = fmp_get(f"profile/{ticker}")
-                if profile and isinstance(profile, list) and profile:
-                    p = profile[0]
-                    results[ticker]["nome"]     = p.get("companyName", ticker)
-                    results[ticker]["settore"]  = p.get("sector", "N/A")
-                    results[ticker]["mktcap_M"] = (p.get("mktCap") or 0) / 1e6
-                    if results[ticker]["prezzo"] is None:
-                        results[ticker]["prezzo"] = p.get("price")
-            except Exception:
-                pass
-            try:
-                ratios = fmp_get(f"ratios-ttm/{ticker}")
-                if ratios and isinstance(ratios, list) and ratios:
-                    r = ratios[0]
-                    results[ticker]["pe"]           = r.get("peRatioTTM")
-                    results[ticker]["roe"]          = r.get("returnOnEquityTTM")
-                    results[ticker]["de_ratio"]     = r.get("debtEquityRatioTTM")
-                    results[ticker]["gross_margin"] = r.get("grossProfitMarginTTM")
-                    results[ticker]["div_yield"]    = r.get("dividendYieldTTM") or r.get("dividendYielTTM")
-            except Exception:
-                pass
-
-            # --- Fallback yfinance se FMP non ha restituito i fondamentali chiave ---
-            missing = (
-                results[ticker]["pe"] is None and
-                results[ticker]["roe"] is None and
-                results[ticker]["gross_margin"] is None
-            )
-            if missing:
-                try:
-                    info_full = yf.Ticker(ticker).info
-                    if results[ticker]["nome"] == ticker:
-                        results[ticker]["nome"]     = info_full.get("longName") or info_full.get("shortName", ticker)
-                    if results[ticker]["settore"] == "N/A":
-                        results[ticker]["settore"]  = info_full.get("sector", "N/A")
-                    if not results[ticker]["mktcap_M"]:
-                        results[ticker]["mktcap_M"] = (info_full.get("marketCap") or 0) / 1e6
-                    if results[ticker]["prezzo"] is None:
-                        results[ticker]["prezzo"]   = info_full.get("currentPrice") or info_full.get("regularMarketPrice")
-                    results[ticker]["pe"]           = info_full.get("trailingPE") or info_full.get("forwardPE")
-                    results[ticker]["roe"]          = info_full.get("returnOnEquity")
-                    results[ticker]["de_ratio"]     = (info_full.get("debtToEquity") or 0) / 100
-                    results[ticker]["gross_margin"] = info_full.get("grossMargins")
-                    if results[ticker]["div_yield"] is None:
-                        results[ticker]["div_yield"] = info_full.get("dividendYield")
-                except Exception:
-                    pass
-        else:
-            # --- yfinance info ---
-            try:
-                info = yf.Ticker(ticker).fast_info
-                # fast_info è più affidabile di .info su versioni recenti di yfinance
-                results[ticker]["mktcap_M"] = (getattr(info, "market_cap", None) or 0) / 1e6
-                if results[ticker]["prezzo"] is None:
-                    results[ticker]["prezzo"] = getattr(info, "last_price", None)
-            except Exception:
-                pass
-            try:
-                info_full = yf.Ticker(ticker).info
-                results[ticker]["nome"]         = info_full.get("longName") or info_full.get("shortName", ticker)
-                results[ticker]["settore"]      = info_full.get("sector", "N/A")
-                if not results[ticker]["mktcap_M"]:
-                    results[ticker]["mktcap_M"] = (info_full.get("marketCap") or 0) / 1e6
-                if results[ticker]["prezzo"] is None:
-                    results[ticker]["prezzo"]   = info_full.get("currentPrice") or info_full.get("regularMarketPrice")
-                results[ticker]["pe"]           = info_full.get("trailingPE") or info_full.get("forwardPE")
-                results[ticker]["roe"]          = info_full.get("returnOnEquity")
-                results[ticker]["de_ratio"]     = (info_full.get("debtToEquity") or 0) / 100
-                results[ticker]["gross_margin"] = info_full.get("grossMargins")
-                results[ticker]["div_yield"]    = info_full.get("dividendYield")
-            except Exception:
-                pass
-
-        time.sleep(0.15)
+    # ── STEP 2: fondamentali ──
+    if progress_cb:
+        progress_cb(0.3, "Caricamento dati fondamentali...")
+    fondamentali = _fondamentali_o_riprova(tuple(tickers), 8)
+    for ticker, riga in fondamentali.iterrows():
+        results[ticker].update(riga.where(riga.notna(), None).to_dict())
 
     if progress_cb:
         progress_cb(1.0, "Completato!")
@@ -616,6 +560,21 @@ def fetch_watchlist_ticker(ticker: str) -> dict:
     return _empty_row(ticker)
 
 
+@st.cache_data(ttl=3600, show_spinner=False)
+def cambi_in_euro() -> Dict[str, float]:
+    """Quanti euro vale un'unità di ogni valuta, con i simboli usati da `valuta`."""
+    coppie = {"$": "EURUSD=X", "p ": "EURGBP=X", "CHF ": "EURCHF=X"}
+    cambi = {"€": 1.0}
+    prezzi = fetch_prices_batch(tuple(coppie.values()), period="5d")
+    for simbolo, coppia in coppie.items():
+        serie = prezzi[coppia].dropna() if coppia in prezzi.columns else []
+        if len(serie):
+            cambi[simbolo] = 1 / float(serie.iloc[-1])
+    if "p " in cambi:
+        cambi["p "] /= 100   # da sterline a pence
+    return cambi
+
+
 # ══════════════════════════════════════════════
 # STORICO PREZZI (per grafici)
 # ══════════════════════════════════════════════
@@ -623,17 +582,6 @@ def fetch_watchlist_ticker(ticker: str) -> dict:
 @st.cache_data(ttl=3600, show_spinner=False)
 def fetch_price_history(ticker: str, period: str = "1y") -> pd.DataFrame:
     """Scarica storico prezzi per un singolo ticker (grafico Storico)."""
-    key = get_fmp_key()
-    if key:
-        days = 252 if period == "1y" else 504 if period == "2y" else 1260
-        hist = fmp_get(f"historical-price-full/{ticker}", {"timeseries": days})
-        if hist and "historical" in hist:
-            records = hist["historical"]
-            df = pd.DataFrame(records)
-            df["date"] = pd.to_datetime(df["date"])
-            df = df.sort_values("date").reset_index(drop=True)
-            return df[["date", "open", "high", "low", "close", "volume"]]
-    # yfinance fallback
     try:
         tkr = yf.Ticker(ticker)
         df = tkr.history(period=period, interval="1d", auto_adjust=True)
@@ -653,16 +601,6 @@ def fetch_price_history(ticker: str, period: str = "1y") -> pd.DataFrame:
 @st.cache_data(ttl=14400, show_spinner=False)
 def fetch_dividends(ticker: str) -> pd.DataFrame:
     """Scarica storico dividendi per un ticker."""
-    key = get_fmp_key()
-    if key:
-        data = fmp_get(f"historical-price-full/stock_dividend/{ticker}")
-        if data and "historical" in data:
-            df = pd.DataFrame(data["historical"])
-            df["date"] = pd.to_datetime(df.get("date", df.get("paymentDate", pd.NaT)))
-            df = df.sort_values("date", ascending=False).reset_index(drop=True)
-            amt_col = "adjDividend" if "adjDividend" in df.columns else "dividend"
-            return df[["date", amt_col]].rename(columns={amt_col: "dividendo"}).head(20)
-    # yfinance fallback
     try:
         tkr = yf.Ticker(ticker)
         divs = tkr.dividends
@@ -670,7 +608,7 @@ def fetch_dividends(ticker: str) -> pd.DataFrame:
             df = divs.reset_index()
             df.columns = ["date", "dividendo"]
             df["date"] = pd.to_datetime(df["date"])
-            return df.sort_values("date", ascending=False).head(20)
+            return df.sort_values("date", ascending=False).head(MAX_DIVIDENDI)
         return pd.DataFrame()
     except Exception:
         return pd.DataFrame()

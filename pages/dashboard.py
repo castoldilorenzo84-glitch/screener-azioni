@@ -7,6 +7,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 import plotly.express as px
+from utils.config import valuta
 
 
 TIER_COLOR = {"Alta": "#2d7a2d", "Media": "#b38600", "Bassa": "#c0392b"}
@@ -57,7 +58,7 @@ fig_bar.update_layout(
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(0,0,0,0)",
 )
-st.plotly_chart(fig_bar, use_container_width=True)
+st.plotly_chart(fig_bar, width="stretch")
 
 # ── Card per ogni posizione ───────────────────────────────────────────────────
 st.subheader("🃏 Dettaglio posizioni")
@@ -94,7 +95,7 @@ for i, (_, row) in enumerate(display.iterrows()):
             st.metric("Percentile", f"{pct}°")
         with mc3:
             prezzo = row.get("prezzo")
-            st.metric("Prezzo", fmt_num(prezzo, 2, "$"))
+            st.metric("Prezzo", fmt_num(prezzo, 2, valuta(row.get("ticker", ""))))
         with mc4:
             ret6 = row.get("ret_6m")
             st.metric("Ret 6M", fmt_pct(ret6), delta=fmt_pct(ret6))
@@ -138,7 +139,7 @@ with st.expander("📡 Radar fattori Top 3", expanded=False):
         paper_bgcolor="rgba(0,0,0,0)",
         margin=dict(l=20, r=20, t=30, b=20),
     )
-    st.plotly_chart(fig_radar, use_container_width=True)
+    st.plotly_chart(fig_radar, width="stretch")
     st.caption("Z-score per fattore (range -3 / +3). Area più grande = segnale più forte.")
 
 # ── Matrice di Correlazione Top 5 ─────────────────────────────────────────────
@@ -175,7 +176,7 @@ with st.expander("🔗 Matrice di Correlazione Top 5", expanded=False):
                     margin=dict(l=10, r=10, t=20, b=10),
                     paper_bgcolor="rgba(0,0,0,0)",
                 )
-                st.plotly_chart(fig_corr, use_container_width=True)
+                st.plotly_chart(fig_corr, width="stretch")
                 # Avviso se c'è concentrazione
                 upper = corr_matrix.where(np.triu(np.ones(corr_matrix.shape), k=1).astype(bool))
                 avg_corr = upper.stack().mean()
@@ -207,7 +208,7 @@ with st.expander("📐 Sharpe & Sortino Ratio Top 5", expanded=False):
             df_sh[c] = pd.to_numeric(df_sh[c], errors="coerce") * 100
         st.dataframe(
             df_sh,
-            use_container_width=True, hide_index=True,
+            width="stretch", hide_index=True,
             column_config={
                 "Ret 12M": st.column_config.NumberColumn("Ret 12M%", format="%.1f%%"),
                 "Vol Ann":  st.column_config.NumberColumn("Vol Ann%", format="%.1f%%"),
@@ -239,7 +240,7 @@ else:
         regime_nome = ""
         if "regime_attuale" in st.session_state:
             regime_nome = st.session_state["regime_attuale"].nome
-        if st.button("⬇️ Genera e Scarica PDF", type="primary", use_container_width=True):
+        if st.button("⬇️ Genera e Scarica PDF", type="primary", width="stretch"):
             riga_pdf = display[display["ticker"] == ticker_pdf]
             if not riga_pdf.empty:
                 dati_pdf = riga_pdf.iloc[0].to_dict()
@@ -259,7 +260,7 @@ else:
                         data=pdf_bytes,
                         file_name=f"{ticker_pdf}_screener_report.pdf",
                         mime="application/pdf",
-                        use_container_width=True,
+                        width="stretch",
                     )
                 else:
                     st.error("Errore nella generazione PDF.")

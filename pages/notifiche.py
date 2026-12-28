@@ -61,7 +61,7 @@ st.subheader("🧪 Test Connessione")
 
 col1, col2 = st.columns([2, 3])
 with col1:
-    if st.button("📨 Invia messaggio di test", use_container_width=True):
+    if st.button("📨 Invia messaggio di test", width="stretch"):
         with st.spinner("Invio in corso..."):
             ok, msg = test_connection()
         if ok:
@@ -87,7 +87,7 @@ else:
             placeholder="es. S&P 500, FTSE MIB...",
             key="digest_indice",
         )
-        if st.button("📤 Invia Digest Top 5 ora", type="primary", use_container_width=True):
+        if st.button("📤 Invia Digest Top 5 ora", type="primary", width="stretch"):
             with st.spinner("Invio digest..."):
                 ok = invia_digest_top5(df_watch, indice=indice_label)
             if ok:
@@ -100,7 +100,7 @@ else:
         if "ticker" in top5.columns and "score" in top5.columns:
             st.dataframe(
                 top5[["ticker", "nome", "score", "tier"]].reset_index(drop=True),
-                hide_index=True, use_container_width=True,
+                hide_index=True, width="stretch",
                 column_config={
                     "score": st.column_config.NumberColumn("Score", format="%.3f"),
                 }
@@ -122,7 +122,7 @@ else:
             key="soglia_alert",
             help="Variazione minima dello score tra due snapshot per generare un alert",
         )
-        if st.button("🔍 Controlla e invia alert", use_container_width=True):
+        if st.button("🔍 Controlla e invia alert", width="stretch"):
             with st.spinner("Caricamento Preferiti e analisi..."):
                 df_pref = load_preferiti()
                 alert_list = controlla_alert_preferiti(df_pref, soglia_score=soglia)

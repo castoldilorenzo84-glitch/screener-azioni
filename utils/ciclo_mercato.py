@@ -42,7 +42,7 @@ CONFIG_MERCATI = {
         "rate_label":  "Treasury 10Y",
     },
     "🇪🇺 Europa (Stoxx 600)": {
-        "benchmark":   "IEURP",        # iShares Core MSCI Europe ETF (EUR)
+        "benchmark":   "IEUR",        # iShares Core MSCI Europe ETF 
         "vol_index":   "^STOXX50E",    # Euro Stoxx 50 come proxy (VSTOXX non su yfinance)
         "rate_10y":    "^TNX",         # Bund 10Y non disponibile gratis, usiamo come proxy
         "breadth":     [("EZU", "Eurozona"), ("EWG", "Germania DAX")],
@@ -53,13 +53,13 @@ CONFIG_MERCATI = {
         "benchmark":   "EWG",          # iShares MSCI Germany ETF
         "vol_index":   "^GDAXI",       # DAX index
         "rate_10y":    "^TNX",
-        "breadth":     [("EZU", "Eurozona"), ("IEURP", "Europa")],
+        "breadth":     [("EZU", "Eurozona"), ("IEUR", "Europa")],
         "vix_label":   "DAX",
         "rate_label":  "Tasso 10Y (proxy)",
     },
     "🇮🇹 Italia (FTSE MIB)": {
         "benchmark":   "EWI",          # iShares MSCI Italy ETF
-        "vol_index":   "^FTSEMIB",     # FTSE MIB come proxy volatilità
+        "vol_index":   "FTSEMIB.MI",     # FTSE MIB come proxy volatilità
         "rate_10y":    "^TNX",
         "breadth":     [("EZU", "Eurozona"), ("EWG", "Germania")],
         "vix_label":   "FTSE MIB",
@@ -69,7 +69,7 @@ CONFIG_MERCATI = {
         "benchmark":   "EWU",          # iShares MSCI United Kingdom ETF
         "vol_index":   "^FTSE",        # FTSE 100
         "rate_10y":    "^TNX",
-        "breadth":     [("IEURP", "Europa"), ("EZU", "Eurozona")],
+        "breadth":     [("IEUR", "Europa"), ("EZU", "Eurozona")],
         "vix_label":   "FTSE 100",
         "rate_label":  "Tasso 10Y (proxy)",
     },
@@ -215,168 +215,10 @@ def _regime_default() -> RegimeMercato:
     return r
 
 
-def rileva_regime(mercato: str = "🇺🇸 USA (S&P 500)") -> RegimeMercato:
-    """Wrapper non cached — usa rileva_regime_mercato internamente."""
-    return rileva_regime_mercato(mercato)
-
-
 def get_mercati_disponibili():
     return list(CONFIG_MERCATI.keys())
 
 
-
-@st.cache_data(ttl=7200, show_spinner=False)   # cache 2 ore
-def rileva_regime() -> RegimeMercato:
-    """
-    Analizza i segnali di mercato e ritorna il regime attuale.
-    Usa SPY per trend, ^VIX per volatilità, ^TNX per tasso 10Y.
-    """
-    segnali = {}
-
-    # ── 1. Scarica dati ──────────────────────────────────────────
-    try:
-        raw = yf.download(
-            ["SPY", "^VIX", "^TNX", "QQQ", "IWM"],
-            period="1y", interval="1d",
-            auto_adjust=True, progress=False, threads=True,
-        )
-        if raw.empty:
-            return _regime_default()
-
-        if isinstance(raw.columns, pd.MultiIndex):
-            close = raw["Close"]
-        else:
-            close = raw
-
-    except Exception:
-        return _regime_default()
-
-    # ── 2. Analisi SPY ───────────────────────────────────────────
-    spy_score = 0
-    spy = close.get("SPY", pd.Series(dtype=float)).dropna()
-
-    if len(spy) >= 50:
-        ma50  = spy.rolling(50).mean().iloc[-1]
-        ma200 = spy.rolling(200).mean().iloc[-1] if len(spy) >= 200 else spy.rolling(len(spy)//2).mean().iloc[-1]
-        spy_now = spy.iloc[-1]
-        spy_1m  = spy.iloc[max(0, len(spy)-21)]
-        spy_3m  = spy.iloc[max(0, len(spy)-63)]
-
-        ret_1m = (spy_now / spy_1m - 1) if spy_1m > 0 else 0
-        ret_3m = (spy_now / spy_3m - 1) if spy_3m > 0 else 0
-
-        # SPY sopra MA200 → +2 punti
-        if spy_now > ma200:
-            spy_score += 2
-            segnali["SPY vs MA200"] = f"🟢 SPY sopra MA200 ({spy_now:.0f} > {ma200:.0f})"
-        else:
-            dd = (spy_now / ma200 - 1)
-            segnali["SPY vs MA200"] = f"🔴 SPY sotto MA200 ({dd:+.1%})"
-
-        # SPY sopra MA50 → +1 punto
-        if spy_now > ma50:
-            spy_score += 1
-            segnali["SPY vs MA50"] = f"🟢 SPY sopra MA50"
-        else:
-            segnali["SPY vs MA50"] = f"🔴 SPY sotto MA50"
-
-        # Rendimento 3M positivo → +1 punto
-        if ret_3m > 0.03:
-            spy_score += 1
-            segnali["Trend 3M"] = f"🟢 SPY +{ret_3m:.1%} in 3 mesi"
-        elif ret_3m < -0.08:
-            spy_score -= 1
-            segnali["Trend 3M"] = f"🔴 SPY {ret_3m:.1%} in 3 mesi"
-        else:
-            segnali["Trend 3M"] = f"🟡 SPY {ret_3m:+.1%} in 3 mesi (laterale)"
-
-        # Breadth: QQQ e IWM concordi con SPY
-        for etf, nome in [("QQQ", "Nasdaq"), ("IWM", "Russell")]:
-            s = close.get(etf, pd.Series(dtype=float)).dropna()
-            if len(s) >= 50:
-                ma = s.rolling(50).mean().iloc[-1]
-                if s.iloc[-1] > ma:
-                    spy_score += 0.5
-                    segnali[f"{nome} vs MA50"] = f"🟢 {nome} sopra MA50"
-                else:
-                    segnali[f"{nome} vs MA50"] = f"🔴 {nome} sotto MA50"
-
-    # ── 3. Analisi VIX ──────────────────────────────────────────
-    vix_score = 0
-    vix = close.get("^VIX", pd.Series(dtype=float)).dropna()
-
-    if len(vix) >= 20:
-        vix_now = float(vix.iloc[-1])
-        vix_ma  = float(vix.rolling(20).mean().iloc[-1])
-
-        if vix_now < 15:
-            vix_score = 2
-            segnali["VIX"] = f"🟢 VIX basso ({vix_now:.1f}) — mercato sereno"
-        elif vix_now < 20:
-            vix_score = 1
-            segnali["VIX"] = f"🟢 VIX normale ({vix_now:.1f})"
-        elif vix_now < 25:
-            vix_score = 0
-            segnali["VIX"] = f"🟡 VIX elevato ({vix_now:.1f}) — attenzione"
-        elif vix_now < 35:
-            vix_score = -1
-            segnali["VIX"] = f"🔴 VIX alto ({vix_now:.1f}) — stress"
-        else:
-            vix_score = -2
-            segnali["VIX"] = f"💥 VIX in panico ({vix_now:.1f}) — crash"
-    else:
-        vix_score = 0
-        segnali["VIX"] = "⚪ VIX non disponibile"
-
-    # ── 4. Analisi Treasury 10Y ──────────────────────────────────
-    rate_score = 0
-    tnx = close.get("^TNX", pd.Series(dtype=float)).dropna()
-
-    if len(tnx) >= 20:
-        tnx_now  = float(tnx.iloc[-1])
-        tnx_3m   = float(tnx.iloc[max(0, len(tnx)-63)])
-        delta_tnx = tnx_now - tnx_3m
-
-        if delta_tnx > 0.5:
-            rate_score = -1
-            segnali["Treasury 10Y"] = f"🔴 Tassi in salita (+{delta_tnx:.2f}%) — pressione su equity"
-        elif delta_tnx < -0.3:
-            rate_score = 1
-            segnali["Treasury 10Y"] = f"🟢 Tassi in calo ({delta_tnx:.2f}%) — favorevole"
-        else:
-            rate_score = 0
-            segnali["Treasury 10Y"] = f"🟡 Tassi stabili ({tnx_now:.2f}%)"
-
-    # ── 5. Score totale → Regime ─────────────────────────────────
-    totale = spy_score + vix_score + rate_score
-
-    if totale >= 5.5:
-        regime_key = "Bull"
-    elif totale >= 2.5:
-        regime_key = "Laterale"
-    elif totale >= 0:
-        regime_key = "Bear"
-    else:
-        regime_key = "Stress"
-
-    # VIX in panico sovrascrive tutto
-    if vix_score <= -2:
-        regime_key = "Stress"
-
-    regime = REGIMI[regime_key]
-    regime.segnali = segnali
-    return regime
-
-
-def _regime_default() -> RegimeMercato:
-    r = REGIMI["Laterale"]
-    r.segnali = {"Info": "⚪ Dati non disponibili — regime neutro applicato"}
-    return r
-
-
 def get_regime_summary(regime: RegimeMercato) -> str:
     """Stringa riassuntiva per UI."""
-    return f"{regime.emoji} **{regime.nome}** — {regime.descrizione}"
-
-def get_regime_summary(regime: RegimeMercato) -> str:
     return f"{regime.emoji} **{regime.nome}** — {regime.descrizione}"

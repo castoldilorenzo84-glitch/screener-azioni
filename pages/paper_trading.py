@@ -11,8 +11,9 @@ import plotly.graph_objects as go
 import plotly.express as px
 from datetime import datetime
 import yfinance as yf
-from utils.storage import gdrive_available
-from utils.data import fetch_price_history
+from utils.config import valuta
+from utils.storage import apri_foglio, gdrive_available, leggi_righe
+from utils.data import cambi_in_euro
 
 # ══════════════════════════════════════════════
 # STORAGE SU GOOGLE SHEETS
@@ -25,29 +26,7 @@ PT_COLS   = ["id", "data_apertura", "ticker", "nome", "direzione",
 
 
 def _get_pt_sheet():
-    try:
-        import gspread
-        from google.oauth2.service_account import Credentials
-        scopes = [
-            "https://www.googleapis.com/auth/spreadsheets",
-            "https://www.googleapis.com/auth/drive",
-        ]
-        creds = Credentials.from_service_account_info(
-            dict(st.secrets["gcp_service_account"]), scopes=scopes
-        )
-        client = gspread.authorize(creds)
-        try:
-            sh = client.open(PT_SHEET)
-        except Exception:
-            sh = client.create(PT_SHEET)
-        try:
-            ws = sh.worksheet("Operazioni")
-        except Exception:
-            ws = sh.add_worksheet(title="Operazioni", rows=2000, cols=len(PT_COLS))
-            ws.append_row(PT_COLS)
-        return ws
-    except Exception:
-        return None
+    return apri_foglio(PT_SHEET, "Operazioni", PT_COLS)
 
 
 @st.cache_data(ttl=300, show_spinner=False)
@@ -56,7 +35,7 @@ def _load_operazioni() -> pd.DataFrame:
     if ws is None:
         return pd.DataFrame(columns=PT_COLS)
     try:
-        records = ws.get_all_records()
+        records = leggi_righe(ws)
         if not records:
             return pd.DataFrame(columns=PT_COLS)
         df = pd.DataFrame(records)
@@ -74,7 +53,7 @@ def _salva_operazione(op: dict) -> bool:
     if ws is None:
         return False
     try:
-        row = [str(op.get(c, "")) for c in PT_COLS]
+        row = [op.get(c, "") for c in PT_COLS]
         ws.append_row(row)
         _load_operazioni.clear()
         return True
@@ -165,41 +144,34 @@ if not aperte.empty:
         raw = yf.download(tickers_aperti, period="5d", interval="1d",
                           auto_adjust=True, progress=False)
         if not raw.empty:
-            if isinstance(raw.columns, pd.MultiIndex):
-                close_now = raw["Close"].iloc[-1]
-            else:
-                close_now = raw["Close"]
+            # Le borse hanno festivi diversi: per ogni titolo vale l'ultima chiusura disponibile.
+            chiusure = raw["Close"].ffill().iloc[-1]
             for t in tickers_aperti:
-                if t in close_now.index:
-                    prezzi_attuali[t] = float(close_now[t])
+                if t in chiusure.index and pd.notna(chiusure[t]):
+                    prezzi_attuali[t] = float(chiusure[t])
     except Exception:
         pass
 
-# Calcola P&L totale
-pnl_aperte = 0
-pnl_chiuse = 0
-investito  = 0
+# Calcola P&L totale in euro: i titoli possono essere quotati in valute diverse
+cambi = cambi_in_euro() if not df_op.empty else {}
+pnl_aperte = pnl_chiuse = 0.0
+n_vinci = n_perdi = senza_valore = 0
 
-for _, row in aperte.iterrows():
-    p = prezzi_attuali.get(row["ticker"])
-    r = calc_pnl(row, p)
-    if r["pnl"] is not None:
-        pnl_aperte += r["pnl"]
-        investito  += r.get("costo", 0)
-
-for _, row in chiuse.iterrows():
-    r = calc_pnl(row)
-    if r["pnl"] is not None:
-        pnl_chiuse += r["pnl"]
+for _, row in df_op.iterrows():
+    chiusa = row["stato"] == "Chiusa"
+    r = calc_pnl(row, None if chiusa else prezzi_attuali.get(row["ticker"]))
+    cambio = cambi.get(valuta(row["ticker"]))
+    if chiusa and r["pnl"] is not None:
+        n_vinci += r["pnl"] >= 0
+        n_perdi += r["pnl"] < 0
+    if r["pnl"] is None or cambio is None:
+        senza_valore += 1
+    elif chiusa:
+        pnl_chiuse += r["pnl"] * cambio
+    else:
+        pnl_aperte += r["pnl"] * cambio
 
 pnl_totale = pnl_aperte + pnl_chiuse
-n_vinci = 0
-n_perdi = 0
-for _, row in chiuse.iterrows():
-    r = calc_pnl(row)
-    if r["pnl"] is not None:
-        if r["pnl"] >= 0: n_vinci += 1
-        else: n_perdi += 1
 
 win_rate = n_vinci / (n_vinci + n_perdi) * 100 if (n_vinci + n_perdi) > 0 else 0
 
@@ -207,10 +179,15 @@ m1, m2, m3, m4, m5 = st.columns(5)
 m1.metric("Posizioni Aperte",  len(aperte))
 m2.metric("Posizioni Chiuse",  len(chiuse))
 m3.metric("P&L Totale",
-          f"${pnl_totale:+,.2f}" if df_op is not None and not df_op.empty else "—",
-          delta=f"${pnl_totale:+,.2f}")
-m4.metric("P&L Posizioni Aperte", f"${pnl_aperte:+,.2f}" if not aperte.empty else "—")
+          f"€{pnl_totale:+,.2f}" if df_op is not None and not df_op.empty else "—",
+          delta=f"{pnl_totale:+,.2f}" if not df_op.empty else None)
+m4.metric("P&L Posizioni Aperte", f"€{pnl_aperte:+,.2f}" if not aperte.empty else "—")
 m5.metric("Win Rate", f"{win_rate:.0f}%" if (n_vinci + n_perdi) > 0 else "—")
+
+if senza_valore:
+    st.warning(f"⚠️ {senza_valore} operazioni non sono nel totale: manca il prezzo o il cambio.")
+if not df_op.empty:
+    st.caption("Totali in euro al cambio di oggi. Nelle tabelle ogni titolo è nella sua valuta; Londra quota in pence.")
 
 # ── POSIZIONI APERTE ─────────────────────────────────────────
 st.divider()
@@ -230,18 +207,18 @@ else:
             "Qtà":           row["quantita"],
             "P. Entrata":    row["prezzo_entrata"],
             "P. Attuale":    round(p_att, 2) if p_att else None,
-            "P&L $":         round(r["pnl"], 2) if r["pnl"] else None,
-            "P&L %":         r["pnl_pct"],
+            "P&L":         round(r["pnl"], 2) if r["pnl"] is not None else None,
+            "P&L %":         r["pnl_pct"] * 100 if r["pnl_pct"] is not None else None,
             "ID":            row["id"],
         })
     df_aperte_show = pd.DataFrame(righe)
     st.dataframe(
         df_aperte_show.drop(columns=["ID"]),
-        use_container_width=True, hide_index=True,
+        width="stretch", hide_index=True,
         column_config={
-            "P. Entrata": st.column_config.NumberColumn("P. Entrata", format="$%.2f"),
-            "P. Attuale": st.column_config.NumberColumn("P. Attuale", format="$%.2f"),
-            "P&L $":      st.column_config.NumberColumn("P&L $", format="$%+.2f"),
+            "P. Entrata": st.column_config.NumberColumn("P. Entrata", format="%.2f"),
+            "P. Attuale": st.column_config.NumberColumn("P. Attuale", format="%.2f"),
+            "P&L":      st.column_config.NumberColumn("P&L", format="%+.2f"),
             "P&L %":      st.column_config.NumberColumn("P&L %", format="%+.1f%%"),
         }
     )
@@ -280,7 +257,7 @@ with col_a:
 
     nome_new    = st.text_input("Nome azienda (opzionale)", key="pt_nome")
     quantita    = st.number_input("Quantità azioni", min_value=1, value=10, step=1, key="pt_qty")
-    prezzo_in   = st.number_input("Prezzo di entrata ($)", min_value=0.01,
+    prezzo_in   = st.number_input("Prezzo di entrata", min_value=0.01,
                                    value=100.0, step=0.01, key="pt_price")
     note_new    = st.text_input("Note (motivo dell'operazione)", key="pt_note")
 
@@ -295,9 +272,9 @@ with col_b:
     st.write("")
     st.write("")
     controvalore = prezzo_in * quantita if prezzo_in and quantita else 0
-    st.metric("Controvalore", f"${controvalore:,.2f}")
+    st.metric("Controvalore", f"{valuta(ticker_new)}{controvalore:,.2f}")
 
-    if st.button("🚀 Apri Posizione", type="primary", use_container_width=True, key="btn_open"):
+    if st.button("🚀 Apri Posizione", type="primary", width="stretch", key="btn_open"):
         if not ticker_new:
             st.warning("Inserisci un ticker.")
         else:
@@ -318,7 +295,7 @@ with col_b:
             }
             ok = _salva_operazione(op)
             if ok:
-                st.success(f"✅ Posizione aperta: {ticker_new} × {quantita} a ${prezzo_in:.2f}")
+                st.success(f"✅ Posizione aperta: {ticker_new} × {quantita} a {valuta(ticker_new)}{prezzo_in:.2f}")
                 st.session_state["pt_refresh"] = True
                 st.rerun()
             else:
@@ -332,7 +309,7 @@ if chiuse.empty:
     st.info("Nessuna posizione chiusa ancora.")
 else:
     righe_ch = []
-    for _, row in chiuse.iterrows():
+    for _, row in chiuse.sort_values("data_uscita").iterrows():
         r = calc_pnl(row)
         giorni = None
         if pd.notna(row["data_apertura"]) and pd.notna(row["data_uscita"]):
@@ -345,8 +322,8 @@ else:
             "P. Entrata":   row["prezzo_entrata"],
             "P. Uscita":    row["prezzo_uscita"],
             "Qtà":          row["quantita"],
-            "P&L $":        round(r["pnl"], 2) if r["pnl"] is not None else None,
-            "P&L %":        r["pnl_pct"],
+            "P&L":        round(r["pnl"], 2) if r["pnl"] is not None else None,
+            "P&L %":        r["pnl_pct"] * 100 if r["pnl_pct"] is not None else None,
             "Score Entrata":row.get("score_entrata"),
             "Note":         row.get("note", ""),
         })
@@ -354,11 +331,11 @@ else:
     df_ch = pd.DataFrame(righe_ch)
     st.dataframe(
         df_ch,
-        use_container_width=True, hide_index=True,
+        width="stretch", hide_index=True,
         column_config={
-            "P. Entrata":    st.column_config.NumberColumn("P. Entrata",  format="$%.2f"),
-            "P. Uscita":     st.column_config.NumberColumn("P. Uscita",   format="$%.2f"),
-            "P&L $":         st.column_config.NumberColumn("P&L $",       format="$%+.2f"),
+            "P. Entrata":    st.column_config.NumberColumn("P. Entrata",  format="%.2f"),
+            "P. Uscita":     st.column_config.NumberColumn("P. Uscita",   format="%.2f"),
+            "P&L":         st.column_config.NumberColumn("P&L",       format="%+.2f"),
             "P&L %":         st.column_config.NumberColumn("P&L %",       format="%+.1f%%"),
             "Score Entrata": st.column_config.NumberColumn("Score",       format="%.3f"),
         }
@@ -366,15 +343,16 @@ else:
 
     # Grafico P&L cumulativo
     if len(df_ch) >= 2:
-        with st.expander("📈 P&L Cumulativo", expanded=True):
-            df_ch_sorted = df_ch.dropna(subset=["P&L $"]).sort_values("Data Ch.")
-            df_ch_sorted["P&L Cumul."] = df_ch_sorted["P&L $"].cumsum()
-            colors_bar = ["#2d7a2d" if v >= 0 else "#c0392b" for v in df_ch_sorted["P&L $"]]
+        with st.expander("📈 P&L cumulativo in euro", expanded=True):
+            in_euro = df_ch["P&L"] * df_ch["Ticker"].map(lambda t: cambi.get(valuta(t)))
+            df_ch_sorted = df_ch.assign(**{"P&L": in_euro}).dropna(subset=["P&L"])
+            df_ch_sorted["P&L Cumul."] = df_ch_sorted["P&L"].cumsum()
+            colors_bar = ["#2d7a2d" if v >= 0 else "#c0392b" for v in df_ch_sorted["P&L"]]
 
             fig = go.Figure()
             fig.add_trace(go.Bar(
                 x=df_ch_sorted["Ticker"] + " " + df_ch_sorted["Data Ch."],
-                y=df_ch_sorted["P&L $"],
+                y=df_ch_sorted["P&L"],
                 marker_color=colors_bar,
                 name="P&L singolo",
             ))
@@ -396,4 +374,4 @@ else:
                 xaxis=dict(tickangle=-30),
             )
             fig.add_hline(y=0, line_dash="dash", line_color="#999")
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")

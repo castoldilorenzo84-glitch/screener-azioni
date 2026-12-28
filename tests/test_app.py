@@ -1,0 +1,107 @@
+"""Prove dell'app Streamlit senza rete: Google Sheets e Yahoo sono sostituiti."""
+import numpy as np
+import pandas as pd
+import pytest
+
+pytest.importorskip("streamlit")
+
+from streamlit.testing.v1 import AppTest
+
+from utils import data, notifiche, scoring, storage
+from utils.config import TICKER_MAP, settore_standard, valuta
+
+class Foglio:
+    """Il minimo di un foglio gspread: righe numerate da 1, intestazione compresa."""
+
+    def __init__(self, righe):
+        self.righe = righe
+
+    def get_all_values(self):
+        return [[str(c) for c in r] for r in self.righe]
+
+    def get_all_records(self, value_render_option=None):
+        assert value_render_option == "UNFORMATTED_VALUE"
+        return [dict(zip(self.righe[0], r)) for r in self.righe[1:]]
+
+    def delete_rows(self, n):
+        del self.righe[n - 1]
+
+    def append_row(self, r):
+        self.righe.append(r)
+
+
+def test_elimina_solo_il_ticker_scelto(monkeypatch):
+    f = Foglio([["ticker", "nome"], ["AAPL", "a"], ["ENI.MI", "b"], ["AAPL", "c"], ["KO", "d"]])
+    monkeypatch.setattr(storage, "_get_sheet", lambda: f)
+    assert storage.delete_ticker_history("AAPL")
+    assert [r[0] for r in f.righe] == ["ticker", "ENI.MI", "KO"]
+
+
+def test_settori_e_valute():
+    assert settore_standard("Financial Services") == "Financials"
+    assert settore_standard("Consumer Cyclical") == "Consumer Discretionary"
+    assert settore_standard(None) == "N/A"
+    assert [valuta(t) for t in ("AAPL", "ENI.MI", "SHEL.L", "NESN.SW")] == ["$", "€", "p ", "CHF "]
+    # Le banche si confrontano con il P/E delle banche, non con quello generico.
+    assert scoring._calc_fv_quick(pd.Series({"pe": 10, "prezzo": 100, "settore": "Financial Services"})) == 120
+
+
+def test_liste_senza_doppioni():
+    for nome, lista in TICKER_MAP.items():
+        assert len(lista) == len(set(lista)), nome
+
+
+class Ticker:
+    info = {}
+
+    def __init__(self, t):
+        pass
+
+
+def test_fondamentali_yahoo(monkeypatch):
+    monkeypatch.setattr(data, "get_fmp_key", lambda: "")
+    monkeypatch.setattr(data.yf, "Ticker", Ticker)
+    monkeypatch.setattr(Ticker, "info", {"dividendYield": 2.5, "debtToEquity": 80, "trailingPE": 12})
+    r = data._fetch_single_info("X")
+    assert r["div_yield"] == 0.025 and r["de_ratio"] == 0.8
+    monkeypatch.setattr(Ticker, "info", {"trailingPE": 12})
+    # Un debito sconosciuto non è un debito zero.
+    assert data._fetch_single_info("X")["de_ratio"] is None
+
+
+def storico(*righe):
+    df = pd.DataFrame(righe, columns=["score", "tier", "fonte"])
+    df["ticker"], df["nome"] = "KO", "Coca-Cola"
+    df["data_snapshot"] = pd.date_range("2026-01-01", periods=len(df))
+    return df
+
+
+def test_avvisi_solo_fra_score_confrontabili():
+    vecchi_zeri = storico((0.6, "Alta", "watchlist"), (0.0, "—", "aggiornamento"))
+    assert notifiche.controlla_alert_preferiti(vecchi_zeri) == []
+    misti = storico((0.6, "Alta", "watchlist"), (0.1, "Alta", "aggiornamento"))
+    assert notifiche.controlla_alert_preferiti(misti) == []
+    veri = storico((0.6, "Alta", "aggiornamento"), (0.1, "Alta", "aggiornamento"))
+    assert notifiche.controlla_alert_preferiti(veri)[0]["delta"] == pytest.approx(-0.5)
+
+
+def test_paper_trading_in_euro(monkeypatch):
+    import pathlib
+    colonne = ["id", "data_apertura", "ticker", "nome", "direzione", "quantita", "prezzo_entrata",
+               "prezzo_uscita", "data_uscita", "stato", "note", "score_entrata"]
+    foglio = Foglio([colonne,
+                     [1, "2026-01-01 10:00:00", "KO", "", "Long", 10, 50, "", "", "Aperta", "", ""],
+                     [2, "2026-01-01 10:00:00", "SHEL.L", "", "Long", 10, 2000, 3000, "2026-02-01 10:00:00", "Chiusa", "", ""]])
+    monkeypatch.setattr(storage, "apri_foglio", lambda *a: foglio)
+    monkeypatch.setattr(storage, "gdrive_available", lambda: True)
+    monkeypatch.setattr(data, "cambi_in_euro", lambda: {"€": 1.0, "$": 0.5, "p ": 0.01})
+    # Ultima riga senza prezzo per KO: borsa chiusa quel giorno.
+    prezzi = pd.DataFrame({("Close", "KO"): [60.0, np.nan], ("Close", "ENI.MI"): [1.0, 2.0]})
+    monkeypatch.setattr(data.yf, "download", lambda *a, **k: prezzi)
+    pagina = pathlib.Path(__file__).resolve().parent.parent / "pages" / "paper_trading.py"
+    a = AppTest.from_file(str(pagina), default_timeout=30).run()
+    assert not a.exception
+    metriche = {m.label: m.value for m in a.metric}
+    # KO: 10 x 10 $ x 0,5 = 50 €; Shell: 10 x 1000 pence x 0,01 = 100 €
+    assert metriche["P&L Totale"] == "€+150.00"
+    assert a.dataframe[0].value["P&L %"].iloc[0] == pytest.approx(20)

@@ -44,12 +44,42 @@ PREFILTER = {
 }
 
 # ══════════════════════════════════════════════
+# SETTORI: ogni fonte li chiama in modo diverso
+# ══════════════════════════════════════════════
+
+SETTORI_ALIAS = {
+    "information technology": "Technology",
+    "health care":            "Healthcare",
+    "financial services":     "Financials",
+    "financial":              "Financials",
+    "consumer cyclical":      "Consumer Discretionary",
+    "consumer disc.":         "Consumer Discretionary",
+    "consumer defensive":     "Consumer Staples",
+    "basic materials":        "Materials",
+    "communication services": "Communication",
+}
+
+
+def settore_standard(nome) -> str:
+    """Riporta il settore ai nomi usati dall'app (es. "Financial Services" → "Financials")."""
+    testo = str(nome or "N/A").strip()
+    return SETTORI_ALIAS.get(testo.lower(), testo)
+
+
+def valuta(ticker: str) -> str:
+    """Simbolo della valuta in cui è quotato il titolo. Londra quota in pence."""
+    if "." not in str(ticker):
+        return "$"
+    return {"L": "p ", "SW": "CHF "}.get(str(ticker).rsplit(".", 1)[1], "€")
+
+
+# ══════════════════════════════════════════════
 # STRUTTURA MERCATI E INDICI
 # ══════════════════════════════════════════════
 
 MERCATI = {
     "🇺🇸 USA": {
-        "indici": ["S&P 500", "Nasdaq 100", "Dow Jones 30", "Russell 2000 (top 200)"],
+        "indici": ["S&P 500", "Nasdaq 100", "Dow Jones 30", "Russell 2000 (selezione)"],
         "valuta": "USD",
         "suffisso_yf": "",
     },
@@ -69,7 +99,7 @@ MERCATI = {
         "suffisso_yf": ".PA",
     },
     "🇮🇹 Italia (MIB)": {
-        "indici": ["FTSE MIB", "Euronext Milan (Top 80)"],
+        "indici": ["FTSE MIB", "Euronext Milan (selezione)"],
         "valuta": "EUR",
         "suffisso_yf": ".MI",
     },
@@ -91,127 +121,111 @@ MERCATI = {
 # ══════════════════════════════════════════════
 
 TICKERS_DOW30 = [
-    "AAPL","AMGN","AXP","BA","CAT","CRM","CSCO","CVX","DIS","DOW",
-    "GS","HD","HON","IBM","JNJ","JPM","KO","MCD","MMM","MRK",
-    "MSFT","NKE","PG","TRV","UNH","V","VZ","WBA","WMT","INTC",
+    "AAPL","AMGN","AXP","BA","CAT","CRM","CSCO","CVX",
+    "DIS","SHW","GS","HD","HON","IBM","JNJ","JPM",
+    "KO","MCD","MMM","MRK","MSFT","NKE","PG","TRV",
+    "UNH","V","VZ","WMT","NVDA","AMZN",
 ]
 
 TICKERS_RUSSELL200 = [
-    # Top 200 Russell 2000 per market cap (selezione rappresentativa)
-    "SMCI","RBLX","LYFT","WISH","AFRM","ASAN","BILL","CLOV","DKNG","FROG",
-    "GTLB","HCP","IONQ","JOBY","KRTX","LOVE","MNDY","NCNO","OUST","PLMR",
-    "QLYS","RELY","SMAR","TDUP","UPST","VLD","WDAY","XMTR","YEXT","ZETA",
-    "ACVA","BARK","CANO","DOCS","EVBG","FRSH","GDRX","HIMS","INVA","JAMF",
-    "KROS","LPSN","MAPS","NKLA","OPEN","PTLO","QUBT","RXRX","SANA","TMDI",
-    "EVER","TASK","TLRY","VERV","ACHL","BOWX","CCXI","DCPH","ENVX","FTIV",
-    "GRPH","HALO","IOVA","JMIA","KIDS","LIDR","MNTV","NRIX","OPRX","PHAT",
-    "RETA","SIBN","TELA","VNDA","XNCR","YMAB","ZPAY","ALTO","BLNK","CRIS",
-    "DNAZ","ESTA","FWBI","GTHX","HRMY","IMTX","JNCE","KERN","LQDA","MGNI",
-    "NSTG","ORGO","PRTK","QURE","RCUS","SNDL","TTCF","URGN","VLRS","WKHS",
-    "XBIT","YMTX","ZYME","ATRC","BLDE","CDMO","DCBO","EVFM","FROG","GEVO",
-    "HOWL","INPX","JANX","KALI","LMND","MMAT","NKTR","OFIX","PHAT","QDEL",
-    "RGEN","SEER","TPVG","UTHR","VNET","WOOF","XAIR","YCBD","ZGNX","ACST",
-    "BLCM","CHRS","DFIN","EPZM","FENC","GNFT","HGEN","IDCC","JBSS","KDMN",
-    "LKFN","MBNKP","NBTB","OCFC","PFIS","QCRH","RBCAA","SBCF","TRMK","UVSP",
-    "VLGEA","WABC","XBRL","YDKN","ZION","ABCB","BSVN","CASS","DCOM","EGBN",
-    "FFIN","GBNK","HAFC","ITIC","JOUT","KFRC","LCNB","MFIN","NFBK","OVBC",
-    "PFBX","QFIN","RBKB","SASR","TCBK","UNTY","VBFC","WASH","XBKS","ZION",
-    "AMSF","BHLB","CBTX","ESSA","FCNCA","GABC","HOPE","ISTR","JFBC","KRNY",
+    "SMCI","RBLX","LYFT","AFRM","ASAN","BILL","CLOV","DKNG",
+    "FROG","GTLB","IONQ","JOBY","LOVE","MNDY","NCNO","OUST",
+    "PLMR","QLYS","RELY","TDUP","UPST","WDAY","XMTR","YEXT",
+    "ZETA","BARK","DOCS","FRSH","GDRX","HIMS","INVA","KROS",
+    "MAPS","OPEN","PTLO","QUBT","RXRX","SANA","EVER","TASK",
+    "TLRY","ENVX","HALO","IOVA","JMIA","KIDS","LIDR","NRIX",
+    "OPRX","PHAT","SIBN","TELA","VNDA","XNCR","ALTO","BLNK",
+    "CRIS","ESTA","HRMY","IMTX","LQDA","MGNI","ORGO","QURE",
+    "RCUS","SNDL","URGN","VLRS","WKHS","XBIT","ZYME","ATRC",
+    "DCBO","EVFM","GEVO","HOWL","JANX","LMND","NKTR","OFIX",
+    "QDEL","RGEN","SEER","TPVG","UTHR","VNET","WOOF","XAIR",
+    "YCBD","CHRS","DFIN","FENC","IDCC","JBSS","LKFN","NBTB",
+    "OCFC","PFIS","QCRH","RBCAA","SBCF","TRMK","UVSP","VLGEA",
+    "WABC","ZION","ABCB","BSVN","CASS","DCOM","EGBN","FFIN",
+    "HAFC","ITIC","JOUT","KFRC","LCNB","MFIN","OVBC","PFBX",
+    "QFIN","RBKB","TCBK","UNTY","WASH","AMSF","FCNCA","GABC",
+    "HOPE","ISTR","JFBC","KRNY",
 ]
 
 TICKERS_DAX40 = [
     "ADS.DE","AIR.DE","ALV.DE","BAS.DE","BAYN.DE","BEI.DE","BMW.DE","BNR.DE",
-    "CON.DE","1COV.DE","DB1.DE","DBK.DE","DHL.DE","DTE.DE","EOAN.DE","FME.DE",
-    "FRE.DE","HEI.DE","HEN3.DE","HNR1.DE","IFX.DE","LIN.DE","MBG.DE","MRK.DE",
-    "MTX.DE","MUV2.DE","P911.DE","PAH3.DE","PUM.DE","QIA.DE","RHM.DE","RWE.DE",
-    "SAP.DE","SHL.DE","SIE.DE","SY1.DE","VNA.DE","VOW3.DE","ZAL.DE","ENR.DE",
+    "CON.DE","DB1.DE","DBK.DE","DHL.DE","DTE.DE","EOAN.DE","FME.DE","FRE.DE",
+    "HEI.DE","HEN3.DE","HNR1.DE","IFX.DE","LIN.DE","MBG.DE","MRK.DE","MTX.DE",
+    "MUV2.DE","P911.DE","PAH3.DE","PUM.DE","QIA.DE","RHM.DE","RWE.DE","SAP.DE",
+    "SHL.DE","SIE.DE","SY1.DE","VNA.DE","VOW3.DE","ZAL.DE","ENR.DE","CBK.DE",
+    "SRT3.DE","G1A.DE",
 ]
 
 TICKERS_FTSE100 = [
     "AZN.L","SHEL.L","HSBA.L","ULVR.L","BP.L","GSK.L","RIO.L","BATS.L",
     "LSEG.L","NG.L","VOD.L","DGE.L","GLEN.L","BARC.L","LLOY.L","REL.L",
-    "NWG.L","PRU.L","IMB.L","AAL.L","EXPN.L","RR.L","STAN.L","CRH.L",
-    "TSCO.L","PSON.L","SGE.L","BA.L","ABF.L","WPP.L","AHT.L","HIK.L",
-    "HLN.L","HLMA.L","IHG.L","JET.L","KGF.L","NXT.L","OCDO.L","RTO.L",
-    "SDR.L","SGRO.L","SMIN.L","SMT.L","SN.L","SSE.L","SVT.L","WEIR.L",
-    "III.L","CRDA.L","LAND.L","MNG.L","PSN.L","SMDS.L","JD.L","MKS.L",
-    "RKT.L","SKG.L","SSON.L","UTG.L","CCH.L","DCC.L","FRAS.L","WTB.L",
-    "ENT.L","IMI.L","RS1.L","BT.L","CPG.L","ITRK.L","PAG.L","MNDI.L",
-    "AUTO.L","BDEV.L","BNZL.L","BWY.L","CNA.L","DPLM.L","EZJ.L","FLTR.L",
-    "GFS.L","HWDN.L","IGG.L","JMAT.L","LMP.L","MSLH.L","POLY.L","SPX.L",
-    "TEMP.L","TBCG.L","TRIG.L","UU.L","VCT.L","WISE.L","GKN.L","HAT.L",
-    "INTU.L","JUST.L","MCRO.L","OXIG.L",
+    "NWG.L","PRU.L","IMB.L","AAL.L","EXPN.L","RR.L","STAN.L","TSCO.L",
+    "PSON.L","SGE.L","BA.L","ABF.L","WPP.L","HIK.L","HLN.L","HLMA.L",
+    "IHG.L","KGF.L","NXT.L","OCDO.L","RTO.L","SGRO.L","SMIN.L","SMT.L",
+    "SN.L","SSE.L","SVT.L","WEIR.L","III.L","CRDA.L","LAND.L","MNG.L",
+    "PSN.L","JD.L","MKS.L","RKT.L","UTG.L","CCH.L","DCC.L","FRAS.L",
+    "WTB.L","ENT.L","IMI.L","RS1.L","CPG.L","ITRK.L","PAG.L","MNDI.L",
+    "AUTO.L","BNZL.L","BWY.L","CNA.L","DPLM.L","EZJ.L","HWDN.L","IGG.L",
+    "JMAT.L","LMP.L","MSLH.L","SPX.L","TBCG.L","TRIG.L","UU.L","VCT.L",
+    "WISE.L","OXIG.L","BT-A.L","BTRW.L","ANTO.L","ADM.L","AV.L","LGEN.L",
+    "INF.L","ICG.L","HSX.L","AAF.L","EDV.L","FRES.L",
 ]
 
 TICKERS_CAC40 = [
-    "AI.PA","AIR.PA","ALO.PA","BN.PA","BNP.PA","CA.PA","CAP.PA","AXA.PA",
-    "DG.PA","DSY.PA","ENGI.PA","EL.PA","GLE.PA","HO.PA","KER.PA","LR.PA",
-    "MC.PA","ML.PA","MT.PA","ORA.PA","RI.PA","RMS.PA","RNO.PA","SAF.PA",
-    "SAN.PA","SGO.PA","STLA.PA","SU.PA","TTE.PA","VIE.PA","VIV.PA","FR.PA",
-    "PUB.PA","SW.PA","AC.PA","WLN.PA","TE.PA","RCO.PA","TFI.PA","URW.PA",
+    "AI.PA","AIR.PA","ALO.PA","BN.PA","BNP.PA","CA.PA","CAP.PA","DG.PA",
+    "DSY.PA","ENGI.PA","EL.PA","GLE.PA","HO.PA","KER.PA","LR.PA","MC.PA",
+    "ML.PA","ORA.PA","RI.PA","RMS.PA","RNO.PA","SAF.PA","SAN.PA","SGO.PA",
+    "SU.PA","TTE.PA","VIE.PA","VIV.PA","FR.PA","PUB.PA","SW.PA","AC.PA",
+    "WLN.PA","TE.PA","RCO.PA","TFI.PA","URW.PA","CS.PA","STLAP.PA","STMPA.PA",
 ]
 
 TICKERS_FTSEMIB = [
-    "A2A.MI","AMP.MI","ATL.MI","AZM.MI","BAMI.MI","CPR.MI","ENEL.MI","ENI.MI",
-    "ERG.MI","EXOR.MI","FBK.MI","G.MI","HER.MI","ISP.MI","IT.MI","LDO.MI",
-    "MB.MI","MONC.MI","NEXI.MI","PRY.MI","PST.MI","RACE.MI","SRG.MI","STM.MI",
-    "TEN.MI","TIT.MI","TRN.MI","UCG.MI","SFER.MI","SPM.MI","DIA.MI","INW.MI",
-    "PIRC.MI","BGN.MI","IVECO.MI","BMED.MI","CIG.MI","REC.MI","SFL.MI","UNI.MI",
+    "A2A.MI","AMP.MI","AZM.MI","BAMI.MI","CPR.MI","ENEL.MI","ENI.MI","ERG.MI",
+    "FBK.MI","G.MI","HER.MI","ISP.MI","LDO.MI","MB.MI","MONC.MI","NEXI.MI",
+    "PRY.MI","PST.MI","RACE.MI","SRG.MI","TEN.MI","TIT.MI","TRN.MI","UCG.MI",
+    "SFER.MI","SPM.MI","DIA.MI","INW.MI","PIRC.MI","BGN.MI","BMED.MI","SFL.MI",
+    "UNI.MI","STLAM.MI","STMMI.MI","BZU.MI","BPE.MI","BMPS.MI","LTMC.MI","IG.MI",
+    "IVG.MI","IRE.MI",
 ]
 
 TICKERS_AEX25 = [
-    "ASML.AS","ADYEN.AS","HEIA.AS","INGA.AS","PHIA.AS","REN.AS","AKZA.AS",
-    "ABN.AS","AGN.AS","ASM.AS","BESI.AS","EXOR.AS","GTO.AS","IMCD.AS",
-    "KPN.AS","NN.AS","RAND.AS","SBMO.AS","TKWY.AS","UMG.AS","UNA.AS",
-    "URW.AS","WKL.AS","DSFIR.AS","LIGHT.AS",
+    "ASML.AS","ADYEN.AS","HEIA.AS","INGA.AS","PHIA.AS","REN.AS","AKZA.AS","ABN.AS",
+    "AGN.AS","ASM.AS","BESI.AS","IMCD.AS","KPN.AS","NN.AS","RAND.AS","SBMO.AS",
+    "UMG.AS","UNA.AS","WKL.AS","DSFIR.AS","LIGHT.AS","EXO.AS","MT.AS","AD.AS",
+    "PRX.AS",
 ]
 
 TICKERS_IBEX35 = [
-    "ACS.MC","ACX.MC","AENA.MC","ANA.MC","BBVA.MC","BKT.MC","CABK.MC",
-    "CLNX.MC","COL.MC","ELE.MC","ENG.MC","GRF.MC","IAG.MC","IBE.MC",
-    "IDR.MC","ITX.MC","MAP.MC","MEL.MC","MTS.MC","NTGY.MC","RED.MC",
-    "REP.MC","ROVI.MC","SAB.MC","SAN.MC","TEF.MC","VIS.MC","FER.MC",
-    "LOG.MC","AMS.MC","CAF.MC","CIE.MC","PHM.MC","SOL.MC","TRE.MC",
+    "ACS.MC","ACX.MC","AENA.MC","ANA.MC","BBVA.MC","BKT.MC","CABK.MC","CLNX.MC",
+    "COL.MC","ELE.MC","ENG.MC","GRF.MC","IAG.MC","IBE.MC","IDR.MC","ITX.MC",
+    "MAP.MC","MEL.MC","MTS.MC","NTGY.MC","RED.MC","REP.MC","ROVI.MC","SAB.MC",
+    "SAN.MC","TEF.MC","VIS.MC","FER.MC","LOG.MC","AMS.MC","CAF.MC","CIE.MC",
+    "PHM.MC","TRE.MC","SLR.MC","PUIG.MC","UNI.MC",
 ]
 
 TICKERS_EURONEXT_MILAN = [
-    # FTSE MIB (40 principali)
-    "A2A.MI","AMP.MI","ATL.MI","AZM.MI","BAMI.MI","CPR.MI","ENEL.MI","ENI.MI",
-    "ERG.MI","EXOR.MI","FBK.MI","G.MI","HER.MI","ISP.MI","IT.MI","LDO.MI",
-    "MB.MI","MONC.MI","NEXI.MI","PRY.MI","PST.MI","RACE.MI","SRG.MI","STM.MI",
-    "TEN.MI","TIT.MI","TRN.MI","UCG.MI","SFER.MI","SPM.MI","DIA.MI","INW.MI",
-    "PIRC.MI","BGN.MI","IVECO.MI","BMED.MI","CIG.MI","REC.MI","SFL.MI","UNI.MI",
-    # Mid cap e altri Euronext Milan
-    "MAIRE.MI","MFEA.MI","MFEB.MI","CALT.MI","FNM.MI","IGD.MI","IMA.MI","MARR.MI",
-    "OVS.MI","SAVE.MI","SESA.MI","SOL.MI","TBS.MI","TINEXTA.MI",
-    "TOD.MI","WEBUILD.MI","WIIT.MI","ENAV.MI","AEFFE.MI",
-    "BASICNET.MI","BRUNELLO.MI","CREDEM.MI",
-    "DATALOGIC.MI","ELICA.MI","EMAK.MI",
-    "GEFRAN.MI","GEWISS.MI","GUALA.MI",
-    "ILLIMITY.MI","INTERPUMP.MI","ITALMOBILIARE.MI",
-    "JUVENTUS.MI","MUTUIONLINE.MI","NEWLAT.MI","PANARIAGROUP.MI",
-    "PIAGGIO.MI","PRYSMIAN.MI","RECORDATI.MI",
-    "REPLY.MI","SAES.MI","SAFILO.MI","SAIPEM.MI",
-    "SALCEF.MI","SANLORENZO.MI","SICIT.MI","SOGEFI.MI",
-    "TECHNOGYM.MI","TERNA.MI","TREVI.MI","FALCK.MI",
-    "ALERION.MI","ASKOLL.MI","AXTERIA.MI","BFC.MI","CEVA.MI",
-    "CLABO.MI","DMAVE.MI","EL.EN.MI","EPIQ.MI","ERAR.MI",
-    "GEDI.MI","GEL.MI","GVS.MI","IMMSI.MI","IREN.MI",
-    "ISAGRO.MI","KME.MI","LU-VE.MI","MAPS.MI","MKT.MI",
-    "MOLTIPLY.MI","MRL.MI","NICE.MI","OPENJOBMETIS.MI","PHARMANUTRA.MI",
-    "PLANETEL.MI","PLT.MI","PORTOBELLO.MI","PRIMA.MI","RCS.MI",
-    "RELATECH.MI","REVO.MI","RGS.MI","RINA.MI","RWAY.MI",
+    "A2A.MI","AMP.MI","AZM.MI","BAMI.MI","CPR.MI","ENEL.MI","ENI.MI","ERG.MI",
+    "FBK.MI","G.MI","HER.MI","ISP.MI","LDO.MI","MB.MI","MONC.MI","NEXI.MI",
+    "PRY.MI","PST.MI","RACE.MI","SRG.MI","TEN.MI","TIT.MI","TRN.MI","UCG.MI",
+    "SFER.MI","SPM.MI","DIA.MI","INW.MI","PIRC.MI","BGN.MI","BMED.MI","SFL.MI",
+    "UNI.MI","MAIRE.MI","MFEA.MI","MFEB.MI","CALT.MI","FNM.MI","IGD.MI","MARR.MI",
+    "OVS.MI","SOL.MI","WIIT.MI","ENAV.MI","CLABO.MI","GEDI.MI","GEL.MI","GVS.MI",
+    "KME.MI","MAPS.MI","RCS.MI","REVO.MI","RWAY.MI","STLAM.MI","STMMI.MI","BZU.MI",
+    "BPE.MI","BMPS.MI","LTMC.MI","IG.MI","IVG.MI","IRE.MI","WBD.MI","BC.MI",
+    "CE.MI","DAL.MI","ELC.MI","EM.MI","GE.MI","IP.MI","ITM.MI","JUVE.MI",
+    "MOL.MI","PIA.MI","REY.MI","SL.MI","TGYM.MI","SES.MI","TNXT.MI","BAN.MI",
+    "LUVE.MI","ELN.MI","IMS.MI","PHN.MI","ARN.MI","NWL.MI","AEF.MI",
 ]
 
 # Mappa indice → lista ticker hardcoded
 TICKER_MAP = {
     "Dow Jones 30":            TICKERS_DOW30,
-    "Russell 2000 (top 200)":  TICKERS_RUSSELL200,
+    "Russell 2000 (selezione)":  TICKERS_RUSSELL200,
     "DAX 40":                  TICKERS_DAX40,
     "FTSE 100":                TICKERS_FTSE100,
     "CAC 40":                  TICKERS_CAC40,
     "FTSE MIB":                TICKERS_FTSEMIB,
-    "Euronext Milan (Top 80)": TICKERS_EURONEXT_MILAN,
+    "Euronext Milan (selezione)": TICKERS_EURONEXT_MILAN,
     "AEX 25":                  TICKERS_AEX25,
     "IBEX 35":                 TICKERS_IBEX35,
     # S&P 500 e Nasdaq 100 → Wikipedia scraping

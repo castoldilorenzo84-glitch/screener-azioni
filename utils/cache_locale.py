@@ -12,6 +12,8 @@ import numpy as np
 from datetime import datetime, timedelta
 from typing import Optional, Dict
 
+from utils.storage import apri_foglio, leggi_righe
+
 MAX_AGE_ORE = 8   # dati validi per 8 ore
 
 CACHE_SHEET  = "Screener_Cache"
@@ -27,29 +29,7 @@ CACHE_COLS   = [
 
 def _get_cache_sheet():
     """Apre (o crea) il foglio Cache su Google Sheets."""
-    try:
-        import gspread
-        from google.oauth2.service_account import Credentials
-        scopes = [
-            "https://www.googleapis.com/auth/spreadsheets",
-            "https://www.googleapis.com/auth/drive",
-        ]
-        creds = Credentials.from_service_account_info(
-            dict(st.secrets["gcp_service_account"]), scopes=scopes
-        )
-        client = gspread.authorize(creds)
-        try:
-            sh = client.open(CACHE_SHEET)
-        except Exception:
-            sh = client.create(CACHE_SHEET)
-        try:
-            ws = sh.worksheet("Fondamentali")
-        except Exception:
-            ws = sh.add_worksheet(title="Fondamentali", rows=5000, cols=len(CACHE_COLS))
-            ws.append_row(CACHE_COLS)
-        return ws
-    except Exception:
-        return None
+    return apri_foglio(CACHE_SHEET, "Fondamentali", CACHE_COLS)
 
 
 def cache_disponibile() -> bool:
@@ -72,7 +52,7 @@ def _load_cache_df() -> pd.DataFrame:
     if ws is None:
         return pd.DataFrame(columns=CACHE_COLS)
     try:
-        records = ws.get_all_records()
+        records = leggi_righe(ws)
         if not records:
             return pd.DataFrame(columns=CACHE_COLS)
         df = pd.DataFrame(records)

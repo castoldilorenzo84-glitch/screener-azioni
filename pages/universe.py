@@ -7,8 +7,8 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import time
-from utils.config import MERCATI, LABEL_RATING
-from utils.data import get_tickers_for_index, fetch_universe_data
+from utils.config import MERCATI, LABEL_RATING, settore_standard
+from utils.data import get_tickers_for_index, fetch_universe_data, senza_fondamentali
 from utils.scoring import apply_universe_ratings, select_auto_top_n, compute_universe_score
 from utils.settori import get_sector_momentum, build_sector_table, sector_status_label, sector_bonus
 
@@ -63,7 +63,7 @@ with st.expander("📡 Momentum Settoriale (aggiornato ogni 4 ore)", expanded=Fa
 
         st.dataframe(
             df_sect,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
             column_config={
                 "Ret 3M":     st.column_config.NumberColumn("Ret 3M", format="%.1f%%"),
@@ -96,17 +96,17 @@ with col2:
 with col3:
     st.write("")
     st.write("")
-    carica_btn = st.button("⬇️ Scarica dati", type="primary", use_container_width=True)
+    carica_btn = st.button("⬇️ Scarica dati", type="primary", width="stretch")
 
 # ── Legenda ──────────────────────────────────────────────────────────────────
 with st.expander("ℹ️ Legenda pre-filtro", expanded=False):
     lcol1, lcol2, lcol3 = st.columns(3)
     with lcol1:
-        st.success("**🟢 Verde** — Opportunità\n\nP/E 5–25 · ROE > 8% · D/E < 1.5 · Momentum 6M positivo · MktCap > $2B")
+        st.success("**🟢 Verde** — Opportunità\n\nP/E 5–35 · ROE > 8% · D/E < 1.5 · Momentum 6M positivo · MktCap > $2B")
     with lcol2:
         st.warning("**🟡 Giallo** — Da valutare\n\nCriteri parzialmente soddisfatti. Richiede analisi aggiuntiva.")
     with lcol3:
-        st.error("**🔴 Rosso** — Segnali negativi\n\nP/E negativo/> 50 · ROE < 0 · D/E > 3 · Crollo 12M > 30%")
+        st.error("**🔴 Rosso** — Segnali negativi\n\nP/E negativo/> 60 · ROE < 0 · D/E > 3 · Crollo 12M > 30%")
 
 # ── Caricamento dati ─────────────────────────────────────────────────────────
 if carica_btn:
@@ -144,11 +144,7 @@ if carica_btn:
                 ), axis=1
             )
             df["settore_status"] = df["settore"].apply(
-                lambda s: next(
-                    (sector_status_label(v["status"]) for k, v in sector_mom.items()
-                     if k.lower() in str(s).lower() or str(s).lower() in k.lower()),
-                    "⚪ N/D"
-                )
+                lambda s: sector_status_label(sector_mom.get(settore_standard(s), {}).get("status", ""))
             )
         else:
             df["settore_status"] = "⚪ N/D"
@@ -165,6 +161,11 @@ if carica_btn:
     gialli = (df["rating"] == "giallo").sum()
     rossi  = (df["rating"] == "rosso").sum()
     st.success(f"✅ **{total} ticker caricati** — 🟢 {verdi} Verdi  🟡 {gialli} Gialli  🔴 {rossi} Rossi")
+
+    mancanti = senza_fondamentali(df)
+    if mancanti > 0.2 * total:
+        st.warning(f"⚠️ Per {mancanti} titoli su {total} la fonte non ha dato i fondamentali: "
+                   "il loro colore si basa quasi solo sui prezzi. Riprova più tardi.")
 
 # ── Tabella Universe ─────────────────────────────────────────────────────────
 df: pd.DataFrame = st.session_state.get("universe_data")
@@ -188,7 +189,7 @@ if df is not None and not df.empty:
         )
     with frow3:
         filter_mktcap = st.slider(
-            "MktCap min ($M)",
+            "MktCap min (M)",
             min_value=0, max_value=50000, value=0, step=500,
             key="filter_mktcap",
         )
@@ -231,8 +232,8 @@ if df is not None and not df.empty:
         "nome":           st.column_config.TextColumn("Nome", width="medium"),
         "settore":        st.column_config.TextColumn("Settore", width="medium"),
         "settore_status": st.column_config.TextColumn("Trend Settore", width="small"),
-        "mktcap_M":       st.column_config.NumberColumn("MktCap $M", format="$%,.0f", width="small"),
-        "prezzo":         st.column_config.NumberColumn("Prezzo", format="$%.2f", width="small"),
+        "mktcap_M":       st.column_config.NumberColumn("MktCap (M)", format="%,.0f", width="small"),
+        "prezzo":         st.column_config.NumberColumn("Prezzo", format="%.2f", width="small"),
         "ret_6m":         st.column_config.NumberColumn("Ret 6M", format="%.1f%%", width="small"),
         "ret_12m":        st.column_config.NumberColumn("Ret 12M", format="%.1f%%", width="small"),
         "vol_ann":        st.column_config.NumberColumn("Vol Ann", format="%.1f%%", width="small"),
@@ -250,7 +251,7 @@ if df is not None and not df.empty:
     edited = st.data_editor(
         display_df[show_cols].reset_index(drop=True),
         column_config=col_config,
-        use_container_width=True,
+        width="stretch",
         height=500,
         hide_index=True,
         key="universe_table",
@@ -272,7 +273,7 @@ if df is not None and not df.empty:
         btn_auto = st.button(
             "🤖 Selezione Automatica (Top N)",
             type="primary",
-            use_container_width=True,
+            width="stretch",
             help="Seleziona i migliori N: prima tutte le verdi, poi le gialle per score",
         )
 
@@ -280,7 +281,7 @@ if df is not None and not df.empty:
         st.write("")
         btn_manuale = st.button(
             "☑️ Trasferisci Selezionati",
-            use_container_width=True,
+            width="stretch",
             help="Trasferisci i ticker che hai flaggato manualmente con la checkbox",
         )
 

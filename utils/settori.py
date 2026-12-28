@@ -9,6 +9,7 @@ import pandas as pd
 import numpy as np
 import streamlit as st
 from typing import Dict
+from utils.config import settore_standard
 
 # ── ETF settoriali USA (SPDR Select Sector) ───────────────────
 ETF_USA = {
@@ -136,13 +137,8 @@ def sector_bonus(settore: str, momentum: Dict[str, dict]) -> float:
     """
     if not settore or not momentum:
         return 0.0
-    # Cerca corrispondenza parziale (es. "Information Technology" → "Technology")
-    for key, data in momentum.items():
-        if key.lower() in settore.lower() or settore.lower() in key.lower():
-            return {"favorevole": 0.10, "neutro": 0.0, "sfavorevole": -0.10}.get(
-                data["status"], 0.0
-            )
-    return 0.0
+    dati = momentum.get(settore_standard(settore), {})
+    return {"favorevole": 0.10, "sfavorevole": -0.10}.get(dati.get("status"), 0.0)
 
 
 def build_sector_table(momentum: Dict[str, dict]) -> pd.DataFrame:
@@ -154,9 +150,9 @@ def build_sector_table(momentum: Dict[str, dict]) -> pd.DataFrame:
         rows.append({
             "Settore":     settore,
             "ETF":         d["etf"],
-            "Ret 3M":      d["ret_3m"],
-            "Vs S&P 500":  d["rel_3m"],
-            "Ret 6M":      d["ret_6m"],
+            "Ret 3M":      d["ret_3m"] * 100,
+            "Vs S&P 500":  d["rel_3m"] * 100,
+            "Ret 6M":      d["ret_6m"] * 100,
             "Status":      sector_status_label(d["status"]),
         })
     return pd.DataFrame(rows)
