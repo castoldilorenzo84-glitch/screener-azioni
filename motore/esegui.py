@@ -1,7 +1,7 @@
 """
 esegui.py — Comandi del motore.
 
-    python -m motore.esegui sera        prezzi di 3 anni, segnali delle ultime sedute e classifica
+    python -m motore.esegui sera        prezzi di 3 anni, segnali delle ultime sedute, classifica e registro
     python -m motore.esegui backtest    prezzi di 10 anni e prova storica di segnali e punteggi
 """
 
@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from motore import backtest, prezzi, punteggi
+from motore import backtest, prezzi, punteggi, registro
 from motore.segnali import SEGNALI
 
 DATI = Path(__file__).resolve().parent.parent / "dati"
@@ -71,7 +71,11 @@ def main() -> None:
     eventi = backtest.tabella_eventi(tabella, universo)
     if a.comando == "sera":
         scrivi("segnali.json", {"segnali": segnali_recenti(eventi, universo)})
-        scrivi("classifica.json", {"titoli": punteggi.classifica(tabella, universo)})
+        titoli = punteggi.classifica(tabella, universo)
+        scrivi("classifica.json", {"titoli": titoli})
+        f = DATI / "registro.json"
+        ieri = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+        scrivi("registro.json", registro.aggiorna(ieri, tabella, titoli))
     else:
         scrivi("backtest.json", backtest.valuta(eventi))
         scrivi("punteggi.json", punteggi.valuta(punteggi.tabella_mensile(tabella, universo)))
