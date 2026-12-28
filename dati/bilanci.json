@@ -1,0 +1,443 @@
+{
+ "aggiornato": "2026-12-28T17:35+00:00",
+ "dal": "2018-01-02",
+ "al": "2026-12-01",
+ "controllo_dal": "2024-04-01",
+ "costo": 0.003,
+ "scelti": 20,
+ "risultati": [
+  {
+   "punteggio": "valore",
+   "nome": "Valore nascosto",
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 1440,
+    "mesi": 72,
+    "vantaggio": -0.005228776054882822,
+    "t": -1.8464637337037482,
+    "prob_sale": 0.5625,
+    "prob_batte": 0.48819444444444443
+   },
+   "controllo": {
+    "eventi": 640,
+    "mesi": 32,
+    "vantaggio": -0.006856409681468114,
+    "t": -1.32601828187508,
+    "prob_sale": 0.5078125,
+    "prob_batte": 0.45625
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "punteggio": "valore",
+   "nome": "Valore nascosto",
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 1440,
+    "mesi": 72,
+    "vantaggio": -0.008115559698365535,
+    "t": -1.8320445961037035,
+    "prob_sale": 0.59375,
+    "prob_batte": 0.47291666666666665
+   },
+   "controllo": {
+    "eventi": 620,
+    "mesi": 31,
+    "vantaggio": -0.006751958379682789,
+    "t": -0.7470091862258993,
+    "prob_sale": 0.5725806451612904,
+    "prob_batte": 0.47258064516129034
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "punteggio": "valore",
+   "nome": "Valore nascosto",
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 1440,
+    "mesi": 72,
+    "vantaggio": -0.011061283746132768,
+    "t": -1.693328995930356,
+    "prob_sale": 0.5930555555555556,
+    "prob_batte": 0.4597222222222222
+   },
+   "controllo": {
+    "eventi": 600,
+    "mesi": 30,
+    "vantaggio": -0.006526374118977416,
+    "t": -0.5859576927365339,
+    "prob_sale": 0.5766666666666667,
+    "prob_batte": 0.47
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "punteggio": "bilanci",
+   "nome": "Solo bilanci",
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 1440,
+    "mesi": 72,
+    "vantaggio": -0.0042760852846677406,
+    "t": -1.4111804008662223,
+    "prob_sale": 0.5479166666666667,
+    "prob_batte": 0.48055555555555557
+   },
+   "controllo": {
+    "eventi": 640,
+    "mesi": 32,
+    "vantaggio": -0.003112008714194918,
+    "t": -0.4419669971782514,
+    "prob_sale": 0.54375,
+    "prob_batte": 0.48125
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "punteggio": "bilanci",
+   "nome": "Solo bilanci",
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 1440,
+    "mesi": 72,
+    "vantaggio": -0.006548316868567942,
+    "t": -1.19576904058007,
+    "prob_sale": 0.5486111111111112,
+    "prob_batte": 0.47708333333333336
+   },
+   "controllo": {
+    "eventi": 620,
+    "mesi": 31,
+    "vantaggio": -0.007172068482488557,
+    "t": -0.6146162032097968,
+    "prob_sale": 0.5064516129032258,
+    "prob_batte": 0.4403225806451613
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "punteggio": "bilanci",
+   "nome": "Solo bilanci",
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 1440,
+    "mesi": 72,
+    "vantaggio": -0.00880596093866777,
+    "t": -1.1519788316114257,
+    "prob_sale": 0.5513888888888889,
+    "prob_batte": 0.4618055555555556
+   },
+   "controllo": {
+    "eventi": 600,
+    "mesi": 30,
+    "vantaggio": -0.01397037497200519,
+    "t": -0.8892899435223847,
+    "prob_sale": 0.5083333333333333,
+    "prob_batte": 0.42833333333333334
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "punteggio": "valore_bilanci",
+   "nome": "Valore nascosto con i bilanci",
+   "area": "USA",
+   "orizzonte": "1m",
+   "sviluppo": {
+    "eventi": 1440,
+    "mesi": 72,
+    "vantaggio": -0.0071982904932222525,
+    "t": -2.6447317288682717,
+    "prob_sale": 0.5555555555555556,
+    "prob_batte": 0.4666666666666667
+   },
+   "controllo": {
+    "eventi": 640,
+    "mesi": 32,
+    "vantaggio": -0.00880047744283817,
+    "t": -1.7668059072985693,
+    "prob_sale": 0.5203125,
+    "prob_batte": 0.4609375
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "punteggio": "valore_bilanci",
+   "nome": "Valore nascosto con i bilanci",
+   "area": "USA",
+   "orizzonte": "2m",
+   "sviluppo": {
+    "eventi": 1440,
+    "mesi": 72,
+    "vantaggio": -0.007730305711353154,
+    "t": -1.792676346895217,
+    "prob_sale": 0.5784722222222223,
+    "prob_batte": 0.4597222222222222
+   },
+   "controllo": {
+    "eventi": 620,
+    "mesi": 31,
+    "vantaggio": -0.01357720164971894,
+    "t": -1.669239120344094,
+    "prob_sale": 0.5435483870967742,
+    "prob_batte": 0.44516129032258067
+   },
+   "giudizio": "scartato"
+  },
+  {
+   "punteggio": "valore_bilanci",
+   "nome": "Valore nascosto con i bilanci",
+   "area": "USA",
+   "orizzonte": "3m",
+   "sviluppo": {
+    "eventi": 1440,
+    "mesi": 72,
+    "vantaggio": -0.008724419800958299,
+    "t": -1.388270277783201,
+    "prob_sale": 0.5916666666666667,
+    "prob_batte": 0.4583333333333333
+   },
+   "controllo": {
+    "eventi": 600,
+    "mesi": 30,
+    "vantaggio": -0.01568765055513998,
+    "t": -1.376077294639552,
+    "prob_sale": 0.5383333333333333,
+    "prob_batte": 0.44166666666666665
+   },
+   "giudizio": "scartato"
+  }
+ ],
+ "probabilita": {
+  "USA|valore": {
+   "1": {
+    "casi": 9001,
+    "sale_1m": 0.5516002245929253,
+    "sale_2m": 0.5603497218121949,
+    "sale_3m": 0.5743972445464983,
+    "balzo_3m": 0.14982778415614237,
+    "crollo_3m": 0.07083811710677382
+   },
+   "2": {
+    "casi": 9050,
+    "sale_1m": 0.5554562716407908,
+    "sale_2m": 0.5689129698611581,
+    "sale_3m": 0.5767606437621277,
+    "balzo_3m": 0.12236046113457368,
+    "crollo_3m": 0.05102157287980824
+   },
+   "3": {
+    "casi": 9018,
+    "sale_1m": 0.5630883012102196,
+    "sale_2m": 0.5795969202898551,
+    "sale_3m": 0.5961076130509445,
+    "balzo_3m": 0.11574127074985689,
+    "crollo_3m": 0.04533485975958786
+   },
+   "4": {
+    "casi": 9011,
+    "sale_1m": 0.5604531179901301,
+    "sale_2m": 0.584315503173164,
+    "sale_3m": 0.5977775231985336,
+    "balzo_3m": 0.09772024286859893,
+    "crollo_3m": 0.035628365219383666
+   },
+   "5": {
+    "casi": 9034,
+    "sale_1m": 0.5570454799418929,
+    "sale_2m": 0.5872926306285973,
+    "sale_3m": 0.5911009697661153,
+    "balzo_3m": 0.08100399315459213,
+    "crollo_3m": 0.035253850541928124
+   }
+  },
+  "USA|bilanci": {
+   "1": {
+    "casi": 8981,
+    "sale_1m": 0.5489423942394239,
+    "sale_2m": 0.567530695770805,
+    "sale_3m": 0.5748275862068966,
+    "balzo_3m": 0.12402298850574713,
+    "crollo_3m": 0.06103448275862069
+   },
+   "2": {
+    "casi": 9019,
+    "sale_1m": 0.559041003809097,
+    "sale_2m": 0.5884750367938413,
+    "sale_3m": 0.5951236263736264,
+    "balzo_3m": 0.10199175824175824,
+    "crollo_3m": 0.04304029304029304
+   },
+   "3": {
+    "casi": 9028,
+    "sale_1m": 0.5597716588314305,
+    "sale_2m": 0.5757267277457301,
+    "sale_3m": 0.5894797026872498,
+    "balzo_3m": 0.1017724413950829,
+    "crollo_3m": 0.03933676386506575
+   },
+   "4": {
+    "casi": 9019,
+    "sale_1m": 0.5612816491149452,
+    "sale_2m": 0.5821351749122609,
+    "sale_3m": 0.5998168498168498,
+    "balzo_3m": 0.11252289377289378,
+    "crollo_3m": 0.04532967032967033
+   },
+   "5": {
+    "casi": 9067,
+    "sale_1m": 0.5585645826367993,
+    "sale_2m": 0.5666666666666667,
+    "sale_3m": 0.5769099396561539,
+    "balzo_3m": 0.1261527951724923,
+    "crollo_3m": 0.049299783673004666
+   }
+  },
+  "USA|valore_bilanci": {
+   "1": {
+    "casi": 8981,
+    "sale_1m": 0.5473672367236724,
+    "sale_2m": 0.5628694861300592,
+    "sale_3m": 0.5716091954022988,
+    "balzo_3m": 0.13724137931034483,
+    "crollo_3m": 0.07022988505747127
+   },
+   "2": {
+    "casi": 9019,
+    "sale_1m": 0.5592650683396818,
+    "sale_2m": 0.5774934903203894,
+    "sale_3m": 0.5916895604395604,
+    "balzo_3m": 0.12190934065934066,
+    "crollo_3m": 0.047619047619047616
+   },
+   "3": {
+    "casi": 9027,
+    "sale_1m": 0.5612896003582223,
+    "sale_2m": 0.5786199095022625,
+    "sale_3m": 0.590576395242452,
+    "balzo_3m": 0.11253430924062215,
+    "crollo_3m": 0.04265782250686185
+   },
+   "4": {
+    "casi": 9020,
+    "sale_1m": 0.562338971659012,
+    "sale_2m": 0.5818428797826579,
+    "sale_3m": 0.5942543207050475,
+    "balzo_3m": 0.10026324825454962,
+    "crollo_3m": 0.03834268055396589
+   },
+   "5": {
+    "casi": 9067,
+    "sale_1m": 0.5573386827148111,
+    "sale_2m": 0.5796171171171172,
+    "sale_3m": 0.5879540020494136,
+    "balzo_3m": 0.09472845269270182,
+    "crollo_3m": 0.039280428099738134
+   }
+  }
+ },
+ "medie": {
+  "USA": {
+   "casi": 45114,
+   "sale_1m": 0.5575290613031111,
+   "sale_2m": 0.5761039313763212,
+   "sale_3m": 0.5872311212814645,
+   "balzo_3m": 0.11329519450800915,
+   "crollo_3m": 0.04759725400457666
+  }
+ },
+ "verifica_probabilita": [
+  {
+   "area": "USA",
+   "punteggio": "valore",
+   "evento": "sale",
+   "errore": 0.2455739098433269,
+   "errore_media": 0.24551495340235102
+  },
+  {
+   "area": "USA",
+   "punteggio": "valore",
+   "evento": "balzo",
+   "errore": 0.10571472221314379,
+   "errore_media": 0.10654754040261855
+  },
+  {
+   "area": "USA",
+   "punteggio": "bilanci",
+   "evento": "sale",
+   "errore": 0.24573339977416112,
+   "errore_media": 0.24551495340235102
+  },
+  {
+   "area": "USA",
+   "punteggio": "bilanci",
+   "evento": "balzo",
+   "errore": 0.10649156051437783,
+   "errore_media": 0.10654754040261855
+  },
+  {
+   "area": "USA",
+   "punteggio": "valore_bilanci",
+   "evento": "sale",
+   "errore": 0.24545964706886375,
+   "errore_media": 0.24551495340235102
+  },
+  {
+   "area": "USA",
+   "punteggio": "valore_bilanci",
+   "evento": "balzo",
+   "errore": 0.10622158168472598,
+   "errore_media": 0.10654754040261855
+  }
+ ],
+ "uscite": [
+  {
+   "area": "USA",
+   "punteggio": "valore",
+   "tieni": {
+    "medio": 0.027518629454061066,
+    "peggiori_5": -0.1714106336179364,
+    "perde_20": 0.03333333333333333
+   },
+   "stop": {
+    "medio": 0.023499862778279285,
+    "peggiori_5": -0.15501234470336886,
+    "perde_20": 0.008095238095238095
+   }
+  },
+  {
+   "area": "USA",
+   "punteggio": "bilanci",
+   "tieni": {
+    "medio": 0.027821657704287066,
+    "peggiori_5": -0.20926343986396787,
+    "perde_20": 0.056666666666666664
+   },
+   "stop": {
+    "medio": 0.01587508719905384,
+    "peggiori_5": -0.16656233859865047,
+    "perde_20": 0.016666666666666666
+   }
+  },
+  {
+   "area": "USA",
+   "punteggio": "valore_bilanci",
+   "tieni": {
+    "medio": 0.026143814694179125,
+    "peggiori_5": -0.18960148742831687,
+    "perde_20": 0.047142857142857146
+   },
+   "stop": {
+    "medio": 0.01973520813315563,
+    "peggiori_5": -0.1593492426122497,
+    "perde_20": 0.01619047619047619
+   }
+  }
+ ]
+}
