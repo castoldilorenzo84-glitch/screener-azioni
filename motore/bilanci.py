@@ -45,6 +45,7 @@ INGREDIENTI_BILANCIO = {
     "redditivita": +1, "utile_in_cassa": +1, "crescita_attivo": -1,
 }
 SOLO_NON_FINANZIARI = ["cassa_su_prezzo", "utile_in_cassa"]   # per banche e assicurazioni non dicono nulla
+CAPITALE_MINIMO, CAPITALE_MASSIMO = 3e8, 1e13     # dollari
 EPOCA = pd.Timestamp("1970-01-01")
 
 
@@ -208,6 +209,17 @@ def storia(fatti: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(righe)
 
 
+def _correggi_scala(capitale: pd.Series) -> pd.Series:
+    """
+    Qualche azienda deposita le azioni in migliaia o in milioni invece che in unità. Nessuna di
+    quelle dell'S&P 500 vale così poco o così tanto, quindi lo scarto rivela l'errore.
+    """
+    for _ in range(2):
+        capitale = capitale.where(~(capitale < CAPITALE_MINIMO), capitale * 1000)
+        capitale = capitale.where(~(capitale > CAPITALE_MASSIMO), capitale / 1000)
+    return capitale.where(capitale.between(CAPITALE_MINIMO, CAPITALE_MASSIMO))
+
+
 def ingredienti(prezzi: pd.DataFrame, fatti: pd.DataFrame, finanziario: bool) -> pd.DataFrame:
     """Ingredienti di bilancio per ogni seduta. Servono le colonne `chiusura` e `frazionamento`."""
     s = storia(fatti)
@@ -220,7 +232,7 @@ def ingredienti(prezzi: pd.DataFrame, fatti: pd.DataFrame, finanziario: bool) ->
     for voce in VOCI:
         t[voce] = t[voce].where(t["data"] - pd.to_datetime(t[f"fine_{voce}"]) <= pd.Timedelta(days=GIORNI_VALIDI))
     t.index = prezzi.index
-    capitale = prezzi["chiusura"] * t["azioni"]
+    capitale = _correggi_scala(prezzi["chiusura"] * t["azioni"])
     attivo = t["attivo"].where(t["attivo"] > 0)
     f = pd.DataFrame(index=prezzi.index)
     f["utile_su_prezzo"] = t["utile"] / capitale

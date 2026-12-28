@@ -71,6 +71,9 @@ def prova_bilanci(tabella: dict, universo: pd.DataFrame) -> None:
         print("Quota di titoli con ogni voce, per anno")
         print(validi[voci].notna().groupby(validi["data"].dt.year).mean().round(2))
         print(validi[voci].describe(percentiles=[0.01, 0.5, 0.99]).T)
+        for soglia, strani in {"sotto 2 miliardi": validi["capitale"] < 2e9, "utile oltre il 50% del valore":
+                               validi["utile_su_prezzo"].abs() > 0.5}.items():
+            print(soglia, validi[strani].groupby("ticker")["capitale"].agg(["size", "min", "max"]), sep="\n")
         # Controllo a occhio: valori estremi, dove si nascondono gli errori di lettura.
         for v in ["utile_su_prezzo", "patrimonio_su_prezzo", "capitale"]:
             ordine = ultimi[voci].sort_values(v)

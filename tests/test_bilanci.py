@@ -30,6 +30,10 @@ ESEMPIO = tabella([
 ])
 
 
+M = 1_000_000
+ESEMPIO["valore"] *= M
+
+
 def prezzi_piatti(split=None):
     giorni = pd.bdate_range("2020-01-01", "2021-06-30")
     p = pd.DataFrame({"chiusura": 10.0, "frazionamento": 1.0}, index=giorni)
@@ -41,9 +45,9 @@ def prezzi_piatti(split=None):
 def test_ultimi_dodici_mesi():
     s = bilanci.storia(ESEMPIO).set_index("deposito")["utile"]
     assert np.isnan(s["2019-05-01"])          # un solo trimestre non basta
-    assert s["2020-02-15"] == 100
-    assert s["2020-05-01"] == 100 + 30 - 10
-    assert s["2020-08-01"] == 90 + 30 - 10
+    assert s["2020-02-15"] == 100 * M
+    assert s["2020-05-01"] == (100 + 30 - 10) * M
+    assert s["2020-08-01"] == (90 + 30 - 10) * M
 
 
 def test_un_bilancio_vale_dal_giorno_dopo_il_deposito_e_scade():
@@ -64,8 +68,8 @@ def test_i_bilanci_non_guardano_il_futuro():
 
 def test_frazionamento_dopo_il_deposito():
     f = bilanci.ingredienti(prezzi_piatti(split="2020-04-01"), ESEMPIO, False)["capitale"]
-    assert f["2020-03-02"] == f["2020-04-20"] == 10 * 100    # deposito di febbraio: azioni da raddoppiare
-    assert f["2020-05-04"] == 10 * 50                        # deposito di maggio: già aggiornate
+    assert f["2020-03-02"] == f["2020-04-20"] == 10 * 100 * M    # deposito di febbraio: azioni da raddoppiare
+    assert f["2020-05-04"] == 10 * 50 * M                        # deposito di maggio: già aggiornate
 
 
 def test_yahoo_da_chiusura_senza_dividendi_e_frazionamenti():
@@ -95,7 +99,7 @@ def test_prova_dei_bilanci_su_dati_casuali():
             fatto("NetCashProvidedByUsedInOperatingActivities", f"{a}-01-01", f"{a}-12-31", g.normal(6, 5), f"{a + 1}-02-15"),
             fatto("StockholdersEquity", None, f"{a}-12-31", g.uniform(20, 90), f"{a + 1}-02-15"),
             fatto("Assets", None, f"{a}-12-31", g.uniform(100, 200), f"{a + 1}-02-15"),
-            fatto(AZIONI, f"{a}-01-01", f"{a}-12-31", 10, f"{a + 1}-02-15"),
+            fatto(AZIONI, f"{a}-01-01", f"{a}-12-31", 10 * M, f"{a + 1}-02-15"),
         ]])
     u = universo(nomi).assign(settore="Industrials")
     t = punteggi.assegna_bilanci(punteggi.tabella_mensile(prezzi, u, fatti))
@@ -103,3 +107,10 @@ def test_prova_dei_bilanci_su_dati_casuali():
     esito = punteggi.valuta(t, ["valore", "bilanci", "valore_bilanci"])
     assert len(esito["risultati"]) == 3 * len(backtest.ORIZZONTI)
     assert "tiene" not in {r["giudizio"] for r in esito["risultati"]}
+
+
+def test_azioni_depositate_nella_scala_sbagliata():
+    sbagliato = ESEMPIO.copy()
+    sbagliato.loc[sbagliato["concetto"] == AZIONI, "valore"] /= M
+    giusto = bilanci.ingredienti(prezzi_piatti(), ESEMPIO, False)
+    pd.testing.assert_frame_equal(bilanci.ingredienti(prezzi_piatti(), sbagliato, False), giusto)
