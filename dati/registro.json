@@ -1,0 +1,113 @@
+{
+ "aggiornato": "2026-12-28T22:46+00:00",
+ "sedute": {
+  "Europa": "2026-12-28",
+  "USA": "2026-12-28"
+ },
+ "novita": [
+  {
+   "tipo": "entra",
+   "ticker": "DB1.DE",
+   "nome": "Deutsche Börse AG",
+   "area": "Europa",
+   "profilo": "spinta",
+   "scelto": "2026-12-28",
+   "fase": "in attesa"
+  },
+  {
+   "tipo": "entra",
+   "ticker": "NG.L",
+   "nome": "National Grid plc",
+   "area": "Europa",
+   "profilo": "valore",
+   "scelto": "2026-12-24",
+   "fase": "in attesa"
+  },
+  {
+   "tipo": "entra",
+   "ticker": "SN",
+   "nome": "SharkNinja",
+   "area": "USA",
+   "profilo": "spinta",
+   "scelto": "2026-12-28",
+   "fase": "in attesa"
+  },
+  {
+   "tipo": "entra",
+   "ticker": "LHX",
+   "nome": "L3Harris",
+   "area": "USA",
+   "profilo": "valore",
+   "scelto": "2026-12-28",
+   "fase": "in attesa"
+  }
+ ],
+ "riepilogo": [
+  {
+   "area": "Europa",
+   "profilo": "spinta",
+   "aperte": 0,
+   "chiuse": 0,
+   "tutte": null,
+   "solo_chiuse": null
+  },
+  {
+   "area": "Europa",
+   "profilo": "valore",
+   "aperte": 0,
+   "chiuse": 0,
+   "tutte": null,
+   "solo_chiuse": null
+  },
+  {
+   "area": "USA",
+   "profilo": "spinta",
+   "aperte": 0,
+   "chiuse": 0,
+   "tutte": null,
+   "solo_chiuse": null
+  },
+  {
+   "area": "USA",
+   "profilo": "valore",
+   "aperte": 0,
+   "chiuse": 0,
+   "tutte": null,
+   "solo_chiuse": null
+  }
+ ],
+ "posizioni": [
+  {
+   "ticker": "DB1.DE",
+   "nome": "Deutsche Börse AG",
+   "area": "Europa",
+   "profilo": "spinta",
+   "scelto": "2026-12-28",
+   "fase": "in attesa"
+  },
+  {
+   "ticker": "NG.L",
+   "nome": "National Grid plc",
+   "area": "Europa",
+   "profilo": "valore",
+   "scelto": "2026-12-24",
+   "fase": "in attesa"
+  },
+  {
+   "ticker": "SN",
+   "nome": "SharkNinja",
+   "area": "USA",
+   "profilo": "spinta",
+   "scelto": "2026-12-28",
+   "fase": "in attesa"
+  },
+  {
+   "ticker": "LHX",
+   "nome": "L3Harris",
+   "area": "USA",
+   "profilo": "valore",
+   "scelto": "2026-12-28",
+   "fase": "in attesa"
+  }
+ ]
+}
