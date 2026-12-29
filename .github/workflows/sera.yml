@@ -40,7 +40,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dati
           git diff --cached --quiet || git commit -m "Aggiorna segnali"
-          git push
+          # Se nel frattempo è stato pubblicato altro, i dati nuovi ci vanno sopra e si riprova.
+          for tentativo in 1 2 3; do
+            git push && exit 0
+            git pull --rebase -X theirs
+          done
+          exit 1
       - name: Avvisa su Telegram
         if: inputs.comando != 'backtest'
         run: python -m motore.avvisi
