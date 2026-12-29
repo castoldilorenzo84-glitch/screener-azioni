@@ -26,7 +26,7 @@ def simula(sere, da=600):
     u, r, storia = universo(list(prezzi)), None, []
     for k in range(da, da + sere):
         noti = {t: d.iloc[:k] for t, d in prezzi.items()}
-        r = json.loads(json.dumps(registro.aggiorna(r, noti, punteggi.classifica(noti, u)), allow_nan=False))
+        r = json.loads(json.dumps(registro.aggiorna(r, noti, punteggi.classifica(punteggi.oggi(noti, u), u)), allow_nan=False))
         storia.append(r)
     return prezzi, u, storia
 
@@ -48,7 +48,7 @@ def test_una_entrata_per_sera_e_mai_oltre_i_posti():
 def test_ripetere_la_sera_non_cambia_nulla():
     prezzi, u, storia = simula(5)
     noti = {t: d.iloc[:604] for t, d in prezzi.items()}
-    ancora = registro.aggiorna(storia[-1], noti, punteggi.classifica(noti, u))
+    ancora = registro.aggiorna(storia[-1], noti, punteggi.classifica(punteggi.oggi(noti, u), u))
     assert ancora["novita"] == []
     assert ancora["posizioni"] == storia[-1]["posizioni"]
 
@@ -57,7 +57,7 @@ def test_titolo_senza_prezzi_si_chiude():
     prezzi, u, storia = simula(10)
     sparito = storia[-1]["posizioni"][0]["ticker"]
     noti = {t: d.iloc[:630] for t, d in prezzi.items() if t != sparito}
-    r = registro.aggiorna(storia[-1], noti, punteggi.classifica(noti, u))
+    r = registro.aggiorna(storia[-1], noti, punteggi.classifica(punteggi.oggi(noti, u), u))
     p = next(p for p in r["posizioni"] if p["ticker"] == sparito)
     assert (p["fase"], p["motivo"]) == ("chiusa", "senza prezzi")
 

@@ -1,7 +1,7 @@
 """
 esegui.py — Comandi del motore.
 
-    python -m motore.esegui sera        prezzi di 3 anni, segnali delle ultime sedute, classifica e registro
+    python -m motore.esegui sera        prezzi di 3 anni, segnali delle ultime sedute, classifica, schede e registro
     python -m motore.esegui backtest    prezzi di 10 anni e prova storica di segnali e punteggi
 """
 
@@ -50,9 +50,10 @@ def segnali_recenti(tabella: pd.DataFrame, universo: pd.DataFrame) -> list:
     return sorted(righe, key=lambda r: (r["data"], r["ticker"]), reverse=True)
 
 
-def scrivi(nome: str, contenuto: dict) -> None:
+def scrivi(nome: str, contenuto: dict, compatto: bool = False) -> None:
     contenuto = {"aggiornato": datetime.now(timezone.utc).isoformat(timespec="minutes"), **contenuto}
-    testo = json.dumps(contenuto, ensure_ascii=False, indent=1)
+    testo = json.dumps(contenuto, ensure_ascii=False, indent=None if compatto else 1,
+                       separators=(",", ":") if compatto else None)
     (DATI / nome).write_text(testo + "\n", encoding="utf-8")
     print(f"Scritto dati/{nome}")
 
@@ -71,8 +72,10 @@ def main() -> None:
     eventi = backtest.tabella_eventi(tabella, universo)
     if a.comando == "sera":
         scrivi("segnali.json", {"segnali": segnali_recenti(eventi, universo)})
-        titoli = punteggi.classifica(tabella, universo)
+        oggi = punteggi.oggi(tabella, universo)
+        titoli = punteggi.classifica(oggi, universo)
         scrivi("classifica.json", {"titoli": titoli})
+        scrivi("schede.json", punteggi.schede(oggi), compatto=True)
         f = DATI / "registro.json"
         ieri = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
         scrivi("registro.json", registro.aggiorna(ieri, tabella, titoli))

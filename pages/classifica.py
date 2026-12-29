@@ -72,8 +72,9 @@ def tabella(righe):
     })
 
 
-def mostra(righe):
-    st.dataframe(tabella(righe), hide_index=True, width="stretch", column_config={
+def mostra(righe, chiave):
+    scelta = st.dataframe(tabella(righe), key=chiave, on_select="rerun", selection_mode="single-row",
+                          hide_index=True, width="stretch", column_config={
         "Titolo": st.column_config.TextColumn(width="small"),
         "Ticker": st.column_config.TextColumn(width="small"),
         "Punti": st.column_config.NumberColumn(format="%d", width="small", help="100 = primo della sua area"),
@@ -82,10 +83,15 @@ def mostra(righe):
             help=f"Quante volte i titoli con un punteggio simile sono saliti in {ORIZZONTI[orizzonte]}"),
         "Uscita": st.column_config.TextColumn(help="Condizioni che, se possiedi il titolo, suggeriscono di rivederlo"),
     })
+    if scelta.selection.rows:
+        st.session_state["scheda_ticker"] = righe["ticker"].iloc[scelta.selection.rows[0]]
+        st.session_state["scheda_profilo"] = profilo
+        st.switch_page("pages/scheda.py")
 
 
 st.subheader(f"Primi {prova['scelti']}")
-mostra(titoli.sort_values(f"posto_{profilo}").head(prova["scelti"]))
+st.caption("Tocca la casella a sinistra di un titolo per aprire la sua scheda.")
+mostra(titoli.sort_values(f"posto_{profilo}").head(prova["scelti"]), "primi")
 st.caption(
     f"Prezzi fino al {titoli['seduta'].max()}. «Saliva» è una frequenza passata, non una previsione: "
     f"un titolo qualsiasi di quest'area saliva il {pct(media[f'sale_{orizzonte}'])} delle volte.")
@@ -98,7 +104,7 @@ if cerca:
     if trovati.empty:
         st.info(f"Nessun titolo trovato in {area}.")
     else:
-        mostra(trovati.sort_values(f"posto_{profilo}"))
+        mostra(trovati.sort_values(f"posto_{profilo}"), "trovati")
 
 with st.expander("Come è andata in passato"):
     c = esito["controllo"]

@@ -28,6 +28,7 @@ PUNTEGGI: Dict[str, Dict[str, int]] = {
 NOMI = {"spinta": "Spinta", "valore": "Valore nascosto"}
 INGREDIENTI = sorted({i for p in PUNTEGGI.values() for i in p})
 SCELTI = 20                          # quanti titoli mostra la classifica per area
+RISCHI = ["calo_1a", "giorno_peggiore"]
 GRANDE_MOVIMENTO = 0.20
 FASCE = 5
 STOP = 0.15                          # uscita se il titolo scende del 15% dal massimo dopo l'acquisto
@@ -57,6 +58,8 @@ def assegna(tabella: pd.DataFrame) -> pd.DataFrame:
     gruppi = [tabella["area"], tabella["data"]]
     completi = tabella["valido"] & tabella[INGREDIENTI].notna().all(axis=1)
     ranghi = {i: tabella[i].where(completi).groupby(gruppi).rank(pct=True) for i in INGREDIENTI}
+    for i in INGREDIENTI:
+        tabella[f"rango_{i}"] = ranghi[i]
     for nome, ingredienti in PUNTEGGI.items():
         media = sum(ranghi[i] if verso > 0 else 1 - ranghi[i] for i, verso in ingredienti.items())
         # Posizione finale: 100 = il migliore dell'area.
@@ -174,8 +177,14 @@ def valuta(tabella: pd.DataFrame) -> dict:
     }
 
 
-def classifica(prezzi: Dict[str, pd.DataFrame], universo: pd.DataFrame) -> list:
-    """Punteggi di oggi: una riga per titolo, con l'ultima chiusura disponibile di ciascuno."""
+def rischi(chiusure: pd.Series) -> dict:
+    """Quanto ha fatto male il titolo nell'ultimo anno."""
+    anno = chiusure.iloc[-252:]
+    return {"calo_1a": float((anno / anno.cummax() - 1).min()), "giorno_peggiore": float(anno.pct_change().min())}
+
+
+def oggi(prezzi: Dict[str, pd.DataFrame], universo: pd.DataFrame) -> pd.DataFrame:
+    """Ingredienti, ranghi e punteggi all'ultima chiusura disponibile di ciascun titolo."""
     info = universo.set_index("ticker")
     righe = []
     for ticker, df in prezzi.items():
@@ -183,17 +192,23 @@ def classifica(prezzi: Dict[str, pd.DataFrame], universo: pd.DataFrame) -> list:
             r = pd.concat([caratteristiche(df), base_titolo(ticker, df, info)], axis=1).iloc[-1].copy()
             massimo_3m = df["close"].iloc[-ORIZZONTI["3m"]:].max()
             r["seduta"], r["dal_massimo_3m"] = df.index[-1], df["close"].iloc[-1] / massimo_3m - 1
+            for voce, valore in rischi(df["close"]).items():
+                r[voce] = valore
             righe.append(r)
-    oggi = pd.DataFrame(righe).reset_index(drop=True)
-    oggi["valido"] = oggi["valido"].astype(bool)
-    oggi[INGREDIENTI] = oggi[INGREDIENTI].astype(float)
+    t = pd.DataFrame(righe).reset_index(drop=True)
+    t["valido"] = t["valido"].astype(bool)
+    t[INGREDIENTI] = t[INGREDIENTI].astype(float)
     # Le borse hanno festivi diversi: si confrontano le ultime chiusure, ma non quelle ferme da giorni.
-    ultima = oggi.groupby("area")["seduta"].transform("max")
-    oggi = oggi[ultima - oggi["seduta"] <= pd.Timedelta(days=7)].copy()
-    oggi["data"] = oggi.groupby("area")["seduta"].transform("max")
-    oggi = assegna(oggi)
-    oggi = oggi[oggi["spinta"].notna()].sort_values(["area", "ticker"])
-    nomi = info["nome"].fillna("")
+    ultima = t.groupby("area")["seduta"].transform("max")
+    t = t[ultima - t["seduta"] <= pd.Timedelta(days=7)].copy()
+    t["data"] = t.groupby("area")["seduta"].transform("max")
+    t = assegna(t)
+    return t[t["spinta"].notna()].sort_values(["area", "ticker"])
+
+
+def classifica(titoli: pd.DataFrame, universo: pd.DataFrame) -> list:
+    """Una riga per titolo, dalla tabella di `oggi`."""
+    nomi = universo.set_index("ticker")["nome"].fillna("")
     return [{
         "ticker": r["ticker"], "nome": nomi[r["ticker"]], "area": r["area"],
         "seduta": str(r["seduta"].date()),
@@ -201,4 +216,18 @@ def classifica(prezzi: Dict[str, pd.DataFrame], universo: pd.DataFrame) -> list:
         **{f"posto_{p}": int(r[f"posto_{p}"]) for p in PUNTEGGI},
         "sotto_media200": bool(r["sotto_media200"]),
         "dal_massimo_3m": round(float(r["dal_massimo_3m"]), 4),
-    } for _, r in oggi.iterrows()]
+    } for _, r in titoli.iterrows()]
+
+
+def schede(titoli: pd.DataFrame) -> dict:
+    """
+    Per la scheda di ogni titolo: valore di ogni ingrediente e sua posizione nell'area
+    (da 0 a 1, dove 1 è il valore più alto), più i rischi.
+    """
+    return {
+        "ingredienti": INGREDIENTI, "rischi": RISCHI,
+        "titoli": {r["ticker"]: {
+            "ingredienti": [[round(float(r[i]), 4), round(float(r[f"rango_{i}"]), 3)] for i in INGREDIENTI],
+            "rischi": [round(float(r[x]), 4) for x in RISCHI],
+        } for _, r in titoli.iterrows()},
+    }

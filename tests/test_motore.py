@@ -131,7 +131,7 @@ def test_classifica_ordina_e_scarta_i_titoli_fermi():
     nomi = [f"T{i}" for i in range(30)]
     dati = {n: serie(700, i, 0.0003 + (0.004 if n == "T7" else 0)) for i, n in enumerate(nomi)}
     dati["T3"] = dati["T3"].iloc[:-30]
-    righe = {r["ticker"]: r for r in punteggi.classifica(dati, universo(nomi))}
+    righe = {r["ticker"]: r for r in punteggi.classifica(punteggi.oggi(dati, universo(nomi)), universo(nomi))}
     assert "T3" not in righe and len(righe) == 29
     assert righe["T7"]["posto_spinta"] <= 3
     assert sorted(r["posto_spinta"] for r in righe.values()) == list(range(1, 30))
@@ -143,3 +143,20 @@ def test_i_punteggi_su_dati_casuali_non_passano_la_prova():
     esito = punteggi.valuta(t)
     assert all(r["giudizio"] != "tiene" for r in esito["risultati"])
     json.dumps(esito, allow_nan=False)
+
+
+def test_schede_coerenti_con_i_punteggi():
+    nomi = [f"T{i:02d}" for i in range(30)]
+    u = universo(nomi)
+    oggi = punteggi.oggi({t: serie(700, seme=i) for i, t in enumerate(nomi)}, u)
+    s = json.loads(json.dumps(punteggi.schede(oggi), allow_nan=False))
+    righe = {r["ticker"]: r for r in punteggi.classifica(oggi, u)}
+    assert set(s["titoli"]) == set(righe)
+    for profilo, voci in punteggi.PUNTEGGI.items():
+        def media(t):
+            ranghi = {i: r for i, (_, r) in zip(s["ingredienti"], s["titoli"][t]["ingredienti"])}
+            return np.mean([ranghi[i] if verso > 0 else 1 - ranghi[i] for i, verso in voci.items()])
+        primo = min(righe, key=lambda t: righe[t][f"posto_{profilo}"])
+        assert media(primo) == pytest.approx(max(map(media, righe)), abs=1e-3)
+    calo, peggiore = s["titoli"]["T00"]["rischi"]
+    assert -1 < calo <= peggiore < 0
