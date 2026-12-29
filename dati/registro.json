@@ -1,25 +1,52 @@
 {
- "aggiornato": "2026-12-29T11:07+00:00",
+ "aggiornato": "2026-12-29T17:01+00:00",
  "sedute": {
-  "Europa": "2026-12-28",
+  "Europa": "2026-12-29",
   "USA": "2026-12-28"
  },
- "novita": [],
+ "novita": [
+  {
+   "tipo": "entra",
+   "ticker": "CRDA.L",
+   "nome": "Croda International Plc",
+   "area": "Europa",
+   "profilo": "spinta",
+   "scelto": "2026-12-29",
+   "fase": "in attesa"
+  },
+  {
+   "tipo": "entra",
+   "ticker": "HER.MI",
+   "nome": "Hera S.p.A.",
+   "area": "Europa",
+   "profilo": "valore",
+   "scelto": "2026-12-29",
+   "fase": "in attesa"
+  }
+ ],
  "riepilogo": [
   {
    "area": "Europa",
    "profilo": "spinta",
-   "aperte": 0,
+   "aperte": 1,
    "chiuse": 0,
-   "tutte": null,
+   "tutte": {
+    "rendimento": -0.0073,
+    "vantaggio": -0.0076,
+    "battono": 0.0
+   },
    "solo_chiuse": null
   },
   {
    "area": "Europa",
    "profilo": "valore",
-   "aperte": 0,
+   "aperte": 1,
    "chiuse": 0,
-   "tutte": null,
+   "tutte": {
+    "rendimento": -0.012,
+    "vantaggio": -0.0123,
+    "battono": 0.0
+   },
    "solo_chiuse": null
   },
   {
@@ -46,7 +73,12 @@
    "area": "Europa",
    "profilo": "spinta",
    "scelto": "2026-12-28",
-   "fase": "in attesa"
+   "fase": "aperta",
+   "ingresso": "2026-12-29",
+   "al": "2026-12-29",
+   "motivo": null,
+   "rendimento": -0.0043,
+   "mercato": 0.0003
   },
   {
    "ticker": "NG.L",
@@ -54,7 +86,12 @@
    "area": "Europa",
    "profilo": "valore",
    "scelto": "2026-12-24",
-   "fase": "in attesa"
+   "fase": "aperta",
+   "ingresso": "2026-12-29",
+   "al": "2026-12-29",
+   "motivo": null,
+   "rendimento": -0.009,
+   "mercato": 0.0003
   },
   {
    "ticker": "SN",
@@ -70,6 +107,22 @@
    "area": "USA",
    "profilo": "valore",
    "scelto": "2026-12-28",
+   "fase": "in attesa"
+  },
+  {
+   "ticker": "CRDA.L",
+   "nome": "Croda International Plc",
+   "area": "Europa",
+   "profilo": "spinta",
+   "scelto": "2026-12-29",
+   "fase": "in attesa"
+  },
+  {
+   "ticker": "HER.MI",
+   "nome": "Hera S.p.A.",
+   "area": "Europa",
+   "profilo": "valore",
+   "scelto": "2026-12-29",
    "fase": "in attesa"
   }
  ]
