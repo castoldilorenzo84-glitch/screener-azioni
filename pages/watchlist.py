@@ -6,14 +6,10 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import time
+from utils.config import AIUTO_TIER, nome_tier
 from utils.data import fetch_watchlist_all, get_fmp_key, senza_fondamentali
 from utils.scoring import compute_watchlist_scores
 from utils.storage import save_snapshot, gdrive_available
-
-
-def _tier_badge(tier: str) -> str:
-    mapping = {"Alta": "🟢 Alta", "Media": "🟡 Media", "Bassa": "🔴 Bassa"}
-    return mapping.get(tier, tier)
 
 
 def _weight_desc(key: str) -> str:
@@ -122,7 +118,7 @@ if df is not None and not df.empty:
         if pct_col in display.columns:
             display[pct_col] = pd.to_numeric(display[pct_col], errors="coerce") * 100
 
-    display["tier_badge"] = display["tier"].map(_tier_badge)
+    display["tier_badge"] = display["tier"].map(nome_tier)
 
     show_cols = ["rank", "ticker", "nome", "settore", "mktcap_M",
                  "prezzo", "fv_quick", "fv_discount",
@@ -154,7 +150,7 @@ if df is not None and not df.empty:
         "div_yield":    st.column_config.NumberColumn("Div%", format="%.2f%%", width="small"),
         "score":        st.column_config.NumberColumn("Score", format="%.3f", width="small"),
         "percentile":   st.column_config.ProgressColumn("Percentile", min_value=0, max_value=100, width="small"),
-        "tier_badge":   st.column_config.TextColumn("Tier", width="small"),
+        "tier_badge":   st.column_config.TextColumn("Qualità dati", width="small", help=AIUTO_TIER),
         "sharpe":       st.column_config.NumberColumn("Sharpe", format="%.2f", width="small",
                             help="(Ret12M - 4.5%) / Vol. >1=buono, >2=ottimo"),
         "sortino":      st.column_config.NumberColumn("Sortino", format="%.2f", width="small",

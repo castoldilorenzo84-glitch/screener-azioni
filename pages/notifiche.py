@@ -4,6 +4,7 @@ Notifiche — Configurazione e invio manuale notifiche Telegram
 
 import streamlit as st
 import pandas as pd
+from utils.config import AIUTO_TIER, nome_tier
 from utils.notifiche import (
     telegram_configured, test_connection,
     invia_digest_top5, invia_alert_score,
@@ -99,10 +100,11 @@ else:
         st.caption("Anteprima — Top 5 che verrà inviato:")
         if "ticker" in top5.columns and "score" in top5.columns:
             st.dataframe(
-                top5[["ticker", "nome", "score", "tier"]].reset_index(drop=True),
+                top5[["ticker", "nome", "score", "tier"]].assign(tier=top5["tier"].map(nome_tier)).reset_index(drop=True),
                 hide_index=True, width="stretch",
                 column_config={
                     "score": st.column_config.NumberColumn("Score", format="%.3f"),
+                    "tier": st.column_config.TextColumn("Qualità dati", help=AIUTO_TIER),
                 }
             )
 
@@ -149,8 +151,8 @@ else:
         **Come funziona:**
 
         Il sistema confronta gli ultimi due snapshot di ogni ticker nei Preferiti.
-        Se lo score è cambiato di più di **{soglia:.2f}** punti, o se il tier è cambiato
-        (es. da Media ad Alta), ricevi un messaggio Telegram con i dettagli.
+        Se lo score è cambiato di più di **{soglia:.2f}** punti, o se la qualità dei dati è cambiata
+        (es. da Dati discreti a Dati solidi), ricevi un messaggio Telegram con i dettagli.
 
         💡 Usa questo pulsante dopo aver aggiornato i Preferiti ogni settimana.
         """)

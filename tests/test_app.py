@@ -105,3 +105,14 @@ def test_paper_trading_in_euro(monkeypatch):
     # KO: 10 x 10 $ x 0,5 = 50 €; Shell: 10 x 1000 pence x 0,01 = 100 €
     assert metriche["P&L Totale"] == "€+150.00"
     assert a.dataframe[0].value["P&L %"].iloc[0] == pytest.approx(20)
+
+
+def test_nomi_della_qualita_dati(monkeypatch):
+    # Cambia solo il testo: i codici salvati negli snapshot restano quelli, altrimenti partirebbero falsi avvisi.
+    riga = pd.Series({"ret_6m": 0.1, "ret_12m": 0.1, "vol_ann": 0.2, "pe": 10, "roe": 0.1,
+                      "de_ratio": 1, "gross_margin": 0.3, "mktcap_M": 50000})
+    assert scoring._classify_tier(riga) == "Alta"
+    inviati = []
+    monkeypatch.setattr(notifiche, "send_message", lambda testo, **k: inviati.append(testo) or True)
+    notifiche.invia_digest_top5(pd.DataFrame([{"ticker": "KO", "nome": "Coca", "rank": 1, "score": 0.5, "tier": "Alta"}]))
+    assert "🟢 Dati solidi" in inviati[0] and "Alta" not in inviati[0]

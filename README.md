@@ -169,10 +169,10 @@ Ogni azione viene valutata su **8 fattori**, normalizzati via **z-score** rispet
 
 **Score composito** = somma pesata dei z-score (clippati a ±3 per gestire outlier).
 
-**Tier affidabilità**:
-- 🟢 **Alta**: dati completi + MktCap > $2B + Vol < 60% + Ret12M > -30%
-- 🟡 **Media**: alcuni dati mancanti o criteri borderline
-- 🔴 **Bassa**: molti dati mancanti o sotto soglie di rischio
+**Qualità dati** (dice quanto fidarsi dei numeri, non se comprare):
+- 🟢 **Dati solidi**: dati completi + MktCap > $2B + Vol < 60% + Ret12M > -30%
+- 🟡 **Dati discreti**: alcuni dati mancanti o criteri borderline
+- 🔴 **Dati fragili**: molti dati mancanti o sotto soglie di rischio
 
 Per modificare i pesi: `utils/config.py → SCORING_WEIGHTS` (devono sommare a 1.0).
 

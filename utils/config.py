@@ -257,6 +257,21 @@ TIER_COLORI = {
     "Bassa":  {"bg": "#FFC7CE", "fg": "#9C0006"},
 }
 
+# Nomi mostrati del tier. I codici Alta/Media/Bassa restano nei calcoli e negli snapshot salvati.
+NOMI_TIER = {
+    "Alta":  "🟢 Dati solidi",
+    "Media": "🟡 Dati discreti",
+    "Bassa": "🔴 Dati fragili",
+}
+AIUTO_TIER = ("Dice quanto ti puoi fidare dei numeri, non se comprare. Solidi: dati completi, azienda grande, "
+              "titolo senza oscillazioni o perdite eccessive. Fragili: mancano molti dati, azienda piccola "
+              "o titolo molto instabile.")
+
+
+def nome_tier(tier) -> str:
+    return NOMI_TIER.get(str(tier), str(tier))
+
+
 # Etichette per la UI
 LABEL_RATING = {
     "verde":  "🟢 Verde",

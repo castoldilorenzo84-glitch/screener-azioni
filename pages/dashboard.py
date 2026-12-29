@@ -7,7 +7,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 import plotly.express as px
-from utils.config import valuta
+from utils.config import nome_tier, valuta
 
 
 TIER_COLOR = {"Alta": "#2d7a2d", "Media": "#b38600", "Bassa": "#c0392b"}
@@ -80,7 +80,7 @@ for i, (_, row) in enumerate(display.iterrows()):
             <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span style="font-size:1.4rem; font-weight:700;">{medal} #{rank} — {row.get('ticker','')}</span>
                 <span style="background:{tc}; color:white; padding:3px 12px;
-                             border-radius:20px; font-size:0.9rem; font-weight:600;">{tier}</span>
+                             border-radius:20px; font-size:0.9rem; font-weight:600;">{nome_tier(tier)}</span>
             </div>
             <div style="color:#555; font-size:0.95rem; margin-top:2px;">
                 {row.get('nome','')} · {row.get('settore','N/A')}

@@ -12,7 +12,7 @@ from utils.storage import (
     load_preferiti, save_snapshot, delete_ticker_history,
     get_ticker_evolution, get_tracked_tickers, gdrive_available
 )
-from utils.config import valuta
+from utils.config import AIUTO_TIER, nome_tier, valuta
 from utils.data import fetch_watchlist_all, fetch_watchlist_ticker
 from utils.scoring import compute_watchlist_scores
 
@@ -250,12 +250,15 @@ with tab3:
                               "vol_ann", "pe", "roe", "de_ratio", "div_yield",
                               "tier", "note", "fonte"] if c in display_evo.columns]
 
+    if "tier" in display_evo.columns:
+        display_evo["tier"] = display_evo["tier"].map(nome_tier)
     st.dataframe(
         display_evo[show_cols].sort_values("data_snapshot", ascending=False),
         width="stretch",
         hide_index=True,
         column_config={
             "data_snapshot": st.column_config.DatetimeColumn("Data", format="YYYY-MM-DD HH:mm"),
+            "tier": st.column_config.TextColumn("Qualità dati", help=AIUTO_TIER),
             "prezzo": st.column_config.NumberColumn("Prezzo", format="%.2f"),
             "ret_6m": st.column_config.NumberColumn("Ret 6M%", format="%.1f%%"),
             "ret_12m": st.column_config.NumberColumn("Ret 12M%", format="%.1f%%"),
@@ -308,11 +311,14 @@ if not latest_all.empty:
     show_all = [c for c in ["ticker", "nome", "settore", "prezzo", "ret_12m",
                              "pe", "roe", "tier", "data_snapshot", "n_snapshot"]
                 if c in latest_all.columns]
+    if "tier" in latest_all.columns:
+        latest_all["tier"] = latest_all["tier"].map(nome_tier)
     st.dataframe(
         latest_all[show_all],
         width="stretch",
         hide_index=True,
         column_config={
+            "tier": st.column_config.TextColumn("Qualità dati", help=AIUTO_TIER),
             "prezzo":       st.column_config.NumberColumn("Prezzo", format="%.2f"),
             "ret_12m":      st.column_config.NumberColumn("Ret 12M%", format="%.1f%%"),
             "pe":           st.column_config.NumberColumn("P/E", format="%.1f"),

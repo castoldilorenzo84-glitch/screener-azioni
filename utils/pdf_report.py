@@ -11,7 +11,7 @@ import pandas as pd
 from datetime import datetime
 from typing import Optional, Dict
 from xml.sax.saxutils import escape
-from utils.config import valuta
+from utils.config import nome_tier, valuta
 
 try:
     from reportlab.lib.pagesizes import A4
@@ -138,7 +138,7 @@ def genera_pdf(
 
     metriche = [
         ["Score Composito", f"{score:.3f}" if score else "—",
-         "Tier Affidabilità", str(tier)],
+         "Qualità dati", nome_tier(tier).split(" ", 1)[-1].replace("Dati ", "").capitalize()],
         ["Prezzo", _fmt(prezzo, prefix=valuta(ticker)),
          "Percentile", f"{pct_rank}°" if pct_rank else "—"],
         ["Ret 6M", _fmt(ret_6m, pct=True),

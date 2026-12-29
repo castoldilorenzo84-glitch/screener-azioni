@@ -5,6 +5,7 @@ Supporta: digest settimanale Top 5, alert su variazione score Preferiti,
 """
 
 import requests
+from utils.config import nome_tier
 from utils.segreti import leggi_segreto
 import pandas as pd
 import numpy as np
@@ -81,9 +82,6 @@ def _fmt_num(v, dec=1) -> str:
         return "—"
     return f"{float(v):,.{dec}f}"
 
-def _tier_emoji(tier: str) -> str:
-    return {"Alta": "🟢", "Media": "🟡", "Bassa": "🔴"}.get(str(tier), "⚪")
-
 
 def invia_digest_top5(df_watchlist: pd.DataFrame, indice: str = "") -> bool:
     """
@@ -115,7 +113,7 @@ def invia_digest_top5(df_watchlist: pd.DataFrame, indice: str = "") -> bool:
 
         riga = (
             f"{medaglie[i]} <b>{ticker}</b> — {nome}\n"
-            f"   Score: <b>{score:.3f}</b>  {_tier_emoji(tier)} {tier}\n"
+            f"   Score: <b>{score:.3f}</b>  {nome_tier(tier)}\n"
             f"   Ret 6M: {_fmt_pct(ret6)}  |  Ret 12M: {_fmt_pct(ret12)}"
         )
         if pe:
@@ -153,9 +151,9 @@ def invia_alert_score(
     )
     if cambio_tier:
         testo += (
-            f"\n📊 Cambio tier: "
-            f"{_tier_emoji(tier_old)} {tier_old} → "
-            f"{_tier_emoji(tier_new)} <b>{tier_new}</b>"
+            f"\n📊 Qualità dei dati: "
+            f"{nome_tier(tier_old)} → "
+            f"<b>{nome_tier(tier_new)}</b>"
         )
 
     testo += "\n\n⚠️ <i>Non è consulenza finanziaria.</i>"
