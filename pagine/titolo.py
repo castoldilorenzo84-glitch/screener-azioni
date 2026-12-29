@@ -47,7 +47,7 @@ if ticker in seguiti.elenco():
 elif azioni.button("☆ Segui", width="stretch"):
     segui([ticker])
     st.rerun()
-if azioni.button("Registra acquisto", type="primary", width="stretch"):
+if azioni.button("Compra per finta", type="primary", width="stretch"):
     st.session_state["acquisto"] = ticker
     st.switch_page("pagine/portafoglio.py")
 

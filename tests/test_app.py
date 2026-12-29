@@ -9,7 +9,7 @@ pytest.importorskip("streamlit")
 
 from streamlit.testing.v1 import AppTest
 
-from utils import data, notifiche, scoring, seguiti, storage
+from utils import data, notifiche, scoring, seguiti, simulatore, storage
 from viste import comuni
 from utils.config import TICKER_MAP, pulisci_ticker, settore_standard, valuta
 from utils.price_targets import ScaleOutPlan
@@ -20,8 +20,25 @@ class Foglio:
     def __init__(self, righe):
         self.righe = righe
 
-    def get_all_values(self):
-        return [[str(c) for c in r] for r in self.righe]
+    row_count, col_count = 5000, 12
+
+    def get_all_values(self, value_render_option=None):
+        return [[c if value_render_option else str(c) for c in r] for r in self.righe]
+
+    def resize(self, rows, cols):
+        self.row_count, self.col_count = rows, cols
+
+    def batch_update(self, richieste, value_input_option):
+        assert value_input_option == "RAW"
+        for r in richieste:
+            inizio = r["range"].split(":")[0]
+            colonna, riga = ord(inizio[0]) - ord("A"), int(inizio[1:]) - 1
+            for n, valori in enumerate(r["values"], start=riga):
+                assert n < self.row_count and colonna + len(valori) <= self.col_count
+                while len(self.righe) <= n:
+                    self.righe.append([])
+                self.righe[n] += [""] * (colonna + len(valori) - len(self.righe[n]))
+                self.righe[n][colonna:colonna + len(valori)] = valori
 
     def get_all_records(self, value_render_option=None):
         assert value_render_option == "UNFORMATTED_VALUE"
@@ -95,23 +112,41 @@ def test_avvisi_solo_fra_score_confrontabili():
     assert notifiche.controlla_alert_preferiti(veri)[0]["delta"] == pytest.approx(-0.5)
 
 
-def test_paper_trading_in_euro(monkeypatch):
-    colonne = ["id", "data_apertura", "ticker", "nome", "direzione", "quantita", "prezzo_entrata",
-               "prezzo_uscita", "data_uscita", "stato", "note", "score_entrata"]
-    foglio = Foglio([colonne,
-                     [1, "2026-01-01 10:00:00", "KO", "", "Long", 10, 50, "", "", "Aperta", "", ""],
-                     [2, "2026-01-01 10:00:00", "SHEL.L", "", "Long", 10, 2000, 3000, 46054, "Chiusa", "", ""]])
-    monkeypatch.setattr(storage, "apri_foglio", lambda *a: foglio)
-    monkeypatch.setattr(storage, "gdrive_available", lambda: True)
+PAGINA = str(pathlib.Path(__file__).resolve().parent.parent / "pagine" / "portafoglio.py")
+VECCHIE = simulatore.COLONNE[:12]   # i fogli creati prima del simulatore
+
+
+def apri_simulatore(monkeypatch, foglio, prezzo=60.0):
+    comuni.st.cache_data.clear()
+    monkeypatch.setattr(simulatore, "apri_foglio", lambda *a: foglio)
+    monkeypatch.setattr(storage, "gdrive_available", lambda: foglio is not None)
     monkeypatch.setattr(data, "cambi_in_euro", lambda: {"€": 1.0, "$": 0.5, "p ": 0.01})
     storia = pd.DataFrame({"close": [80.0, 60.0]}, index=pd.to_datetime(["2026-01-05", "2026-01-06"]))
     monkeypatch.setattr(comuni, "_prezzi", lambda t, anni: storia)
-    pagina = pathlib.Path(__file__).resolve().parent.parent / "pagine" / "portafoglio.py"
-    a = AppTest.from_file(str(pagina), default_timeout=30).run()
+    monkeypatch.setattr(comuni, "_adesso", lambda t: (prezzo, pd.Timestamp("2026-01-07 15:00"), True))
+    a = AppTest.from_file(PAGINA, default_timeout=30).run()
     assert not a.exception
-    metriche = {m.label: m.value for m in a.metric}
+    return a
+
+
+def metriche(a):
+    return {m.label: m.value for m in a.metric}
+
+
+def premi(a, nome):
+    a = next(b for b in a.button if b.label == nome).click().run()
+    assert not a.exception
+    return a
+
+
+def test_simulatore_con_gli_acquisti_vecchi(monkeypatch):
+    foglio = Foglio([VECCHIE,
+                     [1, "2026-01-01 10:00:00", "KO", "", "Long", 10, 50, "", "", "Aperta", "", ""],
+                     [2, "2026-01-01 10:00:00", "SHEL.L", "", "Long", 10, 2000, 3000, 46054, "Chiusa", "", ""]])
+    a = apri_simulatore(monkeypatch, foglio)
     # KO: 10 x 10 $ x 0,5 = 50 €; Shell: 10 x 1000 pence x 0,01 = 100 €
-    assert metriche["Guadagno totale"] == "+150,00 €"
+    assert metriche(a) == {"Il conto vale": "1.150,00 €", "Guadagno totale": "+150,00 €", "Da spendere": "850,00 €",
+                           "Vendite in utile": "1 su 1"}
     assert a.dataframe[0].value["Guadagno %"].iloc[0] == pytest.approx(20)
     # Il massimo dopo l'acquisto è 80: si esce sotto 68, e 60 è già sotto.
     assert a.dataframe[0].value["Esci sotto"].iloc[0] == pytest.approx(68)
@@ -120,26 +155,98 @@ def test_paper_trading_in_euro(monkeypatch):
     assert any("Giorni" in d.value and d.value["Giorni"].iloc[0] == 30 for d in a.dataframe)
 
 
+def test_simulatore_compra_e_vende_una_parte(monkeypatch):
+    foglio = Foglio([list(VECCHIE)])
+    a = apri_simulatore(monkeypatch, foglio, prezzo=40.0)
+    a = a.selectbox[0].set_value("KO").run()
+    quanto = next(n for n in a.number_input if n.label == "Quanti euro")
+    a = quanto.set_value(1000.0).run()   # con la commissione supera i 1000 euro finti
+    assert any("Servono 1.001,00 €" in e.value for e in a.error)
+    assert next(b for b in a.button if b.label == "Compra").disabled
+    a = next(n for n in a.number_input if n.label == "Quanti euro").set_value(200.0).run()
+    a = premi(a, "Compra")
+    # 10 azioni a 40 $ x 0,5 più 1 € di commissione
+    assert foglio.righe[0] == simulatore.COLONNE and foglio.righe[1][5:7] == [10.0, 40.0]
+    assert metriche(a)["Da spendere"] == "799,00 €" and metriche(a)["Il conto vale"] == "999,00 €"
+
+    # Il prezzo sale a 60: vende 4 azioni su 10.
+    monkeypatch.setattr(comuni, "_adesso", lambda t: (60.0, pd.Timestamp("2026-01-08 15:00"), False))
+    a = next(t for t in a.toggle if t.label == "Vendo solo una parte").set_value(True).run()
+    a = next(n for n in a.number_input if n.label.startswith("Quante azioni (ne hai 10)")).set_value(4.0).run()
+    a = premi(a, "Vendi")
+    aperta, chiusa = (dict(zip(simulatore.COLONNE, r)) for r in foglio.righe[1:])
+    assert (aperta["stato"], aperta["quantita"], aperta["commissioni"]) == ("Aperta", 6, 0.6)
+    assert (chiusa["stato"], chiusa["quantita"], chiusa["commissioni"]) == ("Chiusa", 4, 1.4)
+    # Incasso 4 x 60 x 0,5 - 1 = 119; in tutto 10 x 20 x 0,5 = 100 di guadagno meno 2 di commissioni.
+    assert metriche(a)["Da spendere"] == "918,00 €" and metriche(a)["Guadagno totale"] == "+98,00 €"
+
+    assert not any(b.label == "Vendi" for b in a.button)   # un secondo tocco non vende il resto
+    a = a.selectbox(key="sel_close_1").select_index(0).run()
+    a = premi(a, "Vendi")
+    assert [r[9] for r in foglio.righe[1:]] == ["Chiusa", "Chiusa"]
+    assert metriche(a)["Il conto vale"] == metriche(a)["Da spendere"] == "1.097,00 €"
+
+    # Ricominciare toglie le operazioni dal conto, non dal foglio.
+    a = next(t for t in a.toggle if t.label == "Ricomincia da capo").set_value(True).run()
+    a = premi(a, "Ricomincia")
+    assert metriche(a)["Il conto vale"] == "1.000,00 €" and len(foglio.righe) == 4
+
+
+def test_simulatore_se_google_non_salva_lo_dice(monkeypatch):
+    foglio = Foglio([list(VECCHIE), ["1", "2026-01-01", "KO", "", "Long", 10, 50, "", "", "Aperta", "", ""]])
+    a = apri_simulatore(monkeypatch, foglio)
+    foglio.righe[1][9] = "Chiusa"   # venduta intanto da un altro dispositivo
+    a = premi(a, "Vendi")
+    assert any("non è stata salvata" in e.value for e in a.error) and len(foglio.righe) == 2
+
+
+def test_simulatore_nel_browser(monkeypatch):
+    """Il browser finto risponde con quello che ha, come il pezzo JavaScript."""
+    memoria = {"testo": "", "risponde": False}
+
+    def browser(dati):
+        if dati["testo"] is not None and memoria["testo"] in dati["prima"]:
+            memoria["testo"] = dati["testo"]
+        return memoria["testo"] if memoria["risponde"] else None
+    monkeypatch.setattr(simulatore, "_browser", browser)
+    a = apri_simulatore(monkeypatch, None, prezzo=40.0)
+    assert not a.metric   # finché il browser non risponde non si mostra un conto vuoto
+    memoria["risponde"] = True
+    a = a.run()
+
+    def compra(a):
+        a = a.selectbox[0].set_value("KO").run()
+        a = next(n for n in a.number_input if n.label == "Quanti euro").set_value(200.0).run()
+        return premi(a, "Compra")
+    a = compra(a)
+    assert "KO" in memoria["testo"] and metriche(a)["Da spendere"] == "799,00 €"
+    # Un'altra finestra ha svuotato il conto: vale quello che c'è nel browser, senza sovrascriverlo.
+    memoria["testo"] = "[]"
+    a = a.run()
+    assert metriche(a)["Da spendere"] == "1.000,00 €" and memoria["testo"] == "[]"
+
+
+def test_copia_del_simulatore():
+    buona = [{"id": "1", "stato": "Aperta", "ticker": "KO", "quantita": 1, "prezzo_entrata": 2.5, "altro": "x"}]
+    assert simulatore.leggi_copia(simulatore.json.dumps(buona))[0]["prezzo_entrata"] == 2.5
+    for storta in ("ciao", "[]", "{}", '[{"id": "1", "stato": "Aperta", "ticker": "KO", "quantita": "tre"}]',
+                   '[{"id": "1", "stato": "Capitale"}]'):
+        with pytest.raises(ValueError):
+            simulatore.leggi_copia(storta)
+
+
 def test_due_acquisti_uguali_restano_distinti(monkeypatch):
     # Streamlit riconosce la scelta dal testo: con testi uguali la vendita finirebbe sull'acquisto sbagliato.
-    comuni.st.cache_data.clear()
-    colonne = ["id", "data_apertura", "ticker", "nome", "direzione", "quantita", "prezzo_entrata",
-               "prezzo_uscita", "data_uscita", "stato", "note", "score_entrata"]
-    foglio = Foglio([colonne] + [[i, "2026-01-01 10:00:00", "KO", "", "Long", 10, 50, "", "", "Aperta", "", ""]
+    foglio = Foglio([VECCHIE] + [[i, "2026-01-01 10:00:00", "KO", "", "Long", 10, 50, "", "", "Aperta", "", ""]
                                  for i in (1, 2, 3)])
-    monkeypatch.setattr(storage, "apri_foglio", lambda *a: foglio)
-    monkeypatch.setattr(storage, "gdrive_available", lambda: True)
-    monkeypatch.setattr(data, "cambi_in_euro", lambda: {"$": 0.5})
-    storia = pd.DataFrame({"close": [80.0, 60.0]}, index=pd.to_datetime(["2026-01-05", "2026-01-06"]))
-    monkeypatch.setattr(comuni, "_prezzi", lambda t, anni: storia)
-    pagina = pathlib.Path(__file__).resolve().parent.parent / "pagine" / "portafoglio.py"
-    a = AppTest.from_file(str(pagina), default_timeout=30).run()
-    scelta = a.selectbox(key="sel_close")
+    a = apri_simulatore(monkeypatch, foglio)
+    scelta = a.selectbox(key="sel_close_0")
     assert len(set(scelta.options)) == 3
     primo = scelta.value
-    a = a.text_input(key=f"p_out_{primo}").input("70").run()
-    assert not a.exception and a.selectbox(key="sel_close").value == primo
-    assert a.text_input(key=f"p_out_{primo}").value == "70"
+    a = a.toggle(key=f"mano_v_{primo}_10").set_value(True).run()
+    a = a.text_input(key=f"prezzo_v_{primo}_10").input("70").run()
+    assert not a.exception and a.selectbox(key="sel_close_0").value == primo
+    assert a.text_input(key=f"prezzo_v_{primo}_10").value == "70"
 
 
 def test_nomi_della_qualita_dati(monkeypatch):

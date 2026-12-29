@@ -38,7 +38,13 @@ class Yahoo:
         self.sessione.headers["User-Agent"] = "Mozilla/5.0"
 
     def scarica(self, ticker: str, anni: int) -> pd.DataFrame:
-        parametri = {"range": f"{anni}y", "interval": "1d", "events": "div,splits"}
+        return leggi_yahoo(self._chiedi(ticker, {"range": f"{anni}y", "interval": "1d", "events": "div,splits"}), time.time())
+
+    def adesso(self, ticker: str) -> Tuple[float, pd.Timestamp, bool]:
+        """Ultimo prezzo scambiato (può avere circa 15 minuti di ritardo), ora locale della borsa e se è aperta."""
+        return leggi_adesso(self._chiedi(ticker, {"range": "1d", "interval": "1d"}), time.time())
+
+    def _chiedi(self, ticker: str, parametri: dict) -> dict:
         errore = "nessuna risposta"
         for tentativo in range(self.TENTATIVI):
             if tentativo:
@@ -49,11 +55,22 @@ class Yahoo:
                 errore = type(e).__name__
                 continue
             if r.status_code == 200:
-                return leggi_yahoo(r.json(), time.time())
+                return r.json()
             errore = f"HTTP {r.status_code}"
             if r.status_code not in (429, 500, 502, 503, 504):
                 break
         raise ErroreFonte(errore)
+
+
+def leggi_adesso(risposta: dict, adesso: float) -> Tuple[float, pd.Timestamp, bool]:
+    risultati = (risposta.get("chart") or {}).get("result") or []
+    meta = risultati[0]["meta"] if risultati else {}
+    prezzo, momento = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    if not prezzo or not momento:
+        raise ErroreFonte("nessun prezzo")
+    seduta = meta.get("currentTradingPeriod", {}).get("regular", {})
+    aperta = seduta.get("start", 0) <= adesso < seduta.get("end", 0)
+    return float(prezzo), pd.Timestamp(momento + meta.get("gmtoffset", 0), unit="s"), aperta
 
 
 def leggi_yahoo(risposta: dict, adesso: float) -> pd.DataFrame:

@@ -1,209 +1,99 @@
 """
-portafoglio.py — Gli acquisti finti o del conto demo, con guadagno e livello di uscita.
-Le operazioni stanno su Google Sheets, nel file Screener_PaperTrading.
+portafoglio.py — Il simulatore: compri e vendi con soldi finti, al prezzo di mercato.
+I conti e il salvataggio stanno in utils/simulatore.py.
 """
 
-from datetime import date, datetime
+import math
+from datetime import date
 
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
 from motore.punteggi import STOP
+from utils import simulatore as sim
 from utils.config import valuta
 from utils.data import cambi_in_euro
-from utils.storage import GoogleNonRisponde, apri_foglio, gdrive_available, leggi_righe
-from viste.comuni import apri, chiedi_prezzo, con_sigla, euro, fatto, guida_google, nome, numero, pct, prezzi, scegli_titolo, soldi
+from utils.storage import GoogleNonRisponde, gdrive_available
+from viste.comuni import (adesso, apri, chiedi_prezzo, con_sigla, euro, fatto, guida_google, nome, numero, pct, prezzi,
+                          scegli_titolo, scelta, soldi)
 
-# ══════════════════════════════════════════════
-# STORAGE SU GOOGLE SHEETS
-# ══════════════════════════════════════════════
+st.title("Simulatore")
 
-PT_SHEET  = "Screener_PaperTrading"
-PT_COLS   = ["id", "data_apertura", "ticker", "nome", "direzione",
-             "quantita", "prezzo_entrata", "prezzo_uscita",
-             "data_uscita", "stato", "note", "score_entrata"]
-
-
-def _get_pt_sheet():
-    return apri_foglio(PT_SHEET, "Operazioni", PT_COLS)
-
-
-def _data(x):
-    """Google può aver trasformato la data in un numero: i giorni dal 30/12/1899."""
-    if isinstance(x, (int, float)):
-        return pd.Timestamp("1899-12-30") + pd.Timedelta(days=x) if pd.notna(x) else pd.NaT
-    return pd.to_datetime(x, errors="coerce")
-
-
-@st.cache_data(ttl=300, show_spinner=False)
-def _load_operazioni() -> pd.DataFrame:
-    """Le operazioni salvate. Un errore di Google non è un portafoglio vuoto: solleva GoogleNonRisponde."""
-    ws = _get_pt_sheet()
-    if ws is None:
-        raise GoogleNonRisponde
+# ── Il conto salvato ─────────────────────────────────────
+su_google = gdrive_available()
+if su_google:
     try:
-        df = pd.DataFrame(leggi_righe(ws), columns=PT_COLS)
-        for col in ["data_apertura", "data_uscita"]:
-            df[col] = df[col].map(_data)
-        for col in ["quantita", "prezzo_entrata", "prezzo_uscita", "score_entrata"]:
-            df[col] = pd.to_numeric(df[col], errors="coerce")
-        return df
-    except Exception as e:
-        raise GoogleNonRisponde from e
-
-
-def _salva_operazione(op: dict) -> bool:
-    ws = _get_pt_sheet()
-    if ws is None:
-        return False
-    try:
-        ws.append_row([op.get(c, "") for c in PT_COLS])
-        _load_operazioni.clear()
-        return True
-    except Exception:
-        return False
-
-
-def _aggiorna_uscita(op_id: str, prezzo_uscita: float, giorno: date, note: str = "") -> bool:
-    ws = _get_pt_sheet()
-    if ws is None:
-        return False
-    try:
-        cell = ws.find(str(op_id))
-        if not cell:
-            return False
-        valori = {"prezzo_uscita": prezzo_uscita, "data_uscita": f"{giorno} 00:00:00", "stato": "Chiusa"}
-        if note:
-            valori["note"] = note
-        # In un colpo solo, e RAW perché Google non trasformi la data in un numero.
-        ws.batch_update([{"range": f"{chr(ord('A') + PT_COLS.index(c))}{cell.row}", "values": [[v]]}
-                         for c, v in valori.items()], value_input_option="RAW")
-        _load_operazioni.clear()
-        return True
-    except Exception:
-        return False
-
-
-def calc_pnl(row: pd.Series, prezzo_attuale: float = None) -> dict:
-    """Calcola P&L di una posizione."""
-    p_in  = row["prezzo_entrata"]
-    qty   = row["quantita"]
-    stato = str(row["stato"])
-
-    if stato == "Chiusa":
-        p_out = row["prezzo_uscita"]
-    elif prezzo_attuale:
-        p_out = prezzo_attuale
-    else:
-        return {"pnl": None, "pnl_pct": None, "valore_attuale": None}
-
-    if not p_in or not qty or not p_out:
-        return {"pnl": None, "pnl_pct": None, "valore_attuale": None}
-
-    pnl     = (p_out - p_in) * qty
-    pnl_pct = (p_out / p_in - 1)
-    valore  = p_out * qty
-
-    return {"pnl": pnl, "pnl_pct": pnl_pct, "valore_attuale": valore,
-            "costo": p_in * qty}
-
-
-# ══════════════════════════════════════════════
-# PAGINA
-# ══════════════════════════════════════════════
-
-st.title("I miei acquisti")
-
-if not gdrive_available():
-    st.info("**Per usare questa pagina serve Google Sheets**, dove l'app salva gli acquisti. Non è ancora collegato.")
-    guida_google()
-    st.stop()
-try:
-    df_op = _load_operazioni()
-except GoogleNonRisponde:
-    st.error("Google Sheets non risponde. I tuoi acquisti non sono persi: riprova fra qualche minuto.")
-    if st.button("Riprova"):
-        st.rerun()
-    st.stop()
-
-
-# ── Registra un acquisto ─────────────────────────────────
-def registra():
-    # Il numero nella chiave cambia dopo ogni salvataggio: i campi tornano vuoti e non si inserisce due volte.
-    giro = st.session_state.setdefault("acquisto_giro", 0)
-    ticker = scegli_titolo("Titolo", st.session_state.get("acquisto"))
-    if not ticker:
-        return
-    st.session_state["acquisto"] = ticker
-    k = f"{ticker}_{giro}"
-    storia = prezzi(ticker)
-    ultimo = float(storia["close"].iloc[-1]) if storia is not None else None
-    a, b = st.columns(2)
-    quantita = a.number_input("Quante azioni", min_value=0.0001, value=None, step=1.0, format="%g", key=f"pt_qty_{k}")
-    with b:
-        prezzo = chiedi_prezzo(f"Prezzo pagato ({valuta(ticker).strip()})", f"pt_price_{k}", ultimo)
-    giorno = st.date_input("Quando", value=date.today(), max_value=date.today(), format="DD/MM/YYYY", key=f"pt_data_{k}")
-    note = st.text_input("Perché lo compri (facoltativo)", key=f"pt_note_{k}")
-
-    wl_data = st.session_state.get("watchlist_data")
-    punteggio = float(wl_data.loc[ticker, "score"] or 0) if wl_data is not None and ticker in wl_data.index else None
-    if punteggio is not None:
-        st.caption(f"Con l'acquisto salvo anche il punteggio di oggi nel Confronto: {punteggio:.3f}.")
-    if quantita and prezzo:
-        st.markdown(f"Spesa: **{soldi(prezzo * quantita, ticker)}** · vendi se chiude sotto "
-                    f"**{soldi(prezzo * (1 - STOP), ticker)}**")
-    if st.button("Salva acquisto", type="primary", width="stretch", disabled=not (quantita and prezzo)):
-        ok = _salva_operazione({
-            "id": datetime.now().strftime("%Y%m%d%H%M%S"), "data_apertura": f"{giorno} 00:00:00",
-            "ticker": ticker, "nome": nome(ticker), "direzione": "Long", "quantita": quantita,
-            "prezzo_entrata": round(prezzo, 4), "stato": "Aperta", "note": note,
-            "score_entrata": round(punteggio, 4) if punteggio is not None else "",
-        })
-        if ok:
-            st.session_state["acquisto"], st.session_state["acquisto_giro"] = None, giro + 1
-            fatto(f"Acquisto salvato: {nome(ticker)}")
+        tutte = sim.leggi_google()
+    except GoogleNonRisponde:
+        st.error("Google Sheets non risponde. I tuoi acquisti non sono persi: riprova fra qualche minuto.")
+        if st.button("Riprova"):
             st.rerun()
-        st.error("Google non risponde e l'acquisto non è stato salvato. Premi di nuovo fra poco.")
+        st.stop()
+else:
+    tutte, avviso = sim.leggi_browser()
+    if tutte is None:
+        st.caption("Apro il tuo conto finto...")
+        st.stop()
+    if avviso:
+        st.warning(avviso)
+
+capitale, commissione, operazioni = sim.apri_conto(sim.tabella(tutte))
+aperte, chiuse = operazioni[operazioni["stato"] == "Aperta"], operazioni[operazioni["stato"] == "Chiusa"]
+cambi = cambi_in_euro()
 
 
-with st.expander("➕ Registra un acquisto", expanded=bool(st.session_state.get("acquisto")) or df_op.empty):
-    registra()
-
-# ── Conti ────────────────────────────────────────────────
-aperte, chiuse = df_op[df_op["stato"] == "Aperta"], df_op[df_op["stato"] == "Chiusa"]
-chiusure = {t: storia["close"] for t in aperte["ticker"].unique() if t and (storia := prezzi(t, 2)) is not None}
-ultimi = {t: float(c.iloc[-1]) for t, c in chiusure.items()}
-cambi = cambi_in_euro() if not df_op.empty else {}
+def salva(modifiche, nuove, messaggio):
+    if (sim.scrivi_google if su_google else sim.scrivi_browser)(modifiche, nuove):
+        fatto(messaggio)
+        return True
+    st.error("Google non risponde e l'operazione non è stata salvata. Premi di nuovo fra poco.")
+    return False
 
 
-def righe(operazioni, chiusa):
-    elenco = []
-    for _, op in operazioni.iterrows():
+def azioni(x) -> str:
+    return f"{x:.4f}".rstrip("0").rstrip(".").replace(".", ",")
+
+
+# ── Prezzi e guadagni ────────────────────────────────────
+storie = {t: storia["close"] for t in aperte["ticker"].unique() if t and (storia := prezzi(t, 2)) is not None}
+ultimi = {}
+for t in aperte["ticker"].unique():
+    if t and (quota := adesso(t)):
+        ultimi[t] = quota[0]
+    elif t in storie:
+        ultimi[t] = float(storie[t].iloc[-1])
+
+
+def righe(elenco, chiusa):
+    fatte = []
+    for _, op in elenco.iterrows():
         t = op["ticker"]
-        r = calc_pnl(op, None if chiusa else ultimi.get(t))
-        cambio = cambi.get(valuta(t))
+        prezzo = op["prezzo_uscita"] if chiusa else ultimi.get(t)
+        r = sim.risultato(op, prezzo, cambi)
         riga = {
-            "Titolo": op["nome"] or t, "Guadagno %": r["pnl_pct"] * 100 if r["pnl_pct"] is not None else None,
-            "Guadagno €": r["pnl"] * cambio if r["pnl"] is not None and cambio else None,
-            "Sigla": t, "Azioni": op["quantita"], "Pagato": op["prezzo_entrata"], "Comprato il": op["data_apertura"],
-            "Guadagno in valuta": r["pnl"], "Punteggio": op["score_entrata"], "Note": op["note"], "id": op["id"],
+            "Titolo": op["nome"] or t, "Guadagno %": r["pct"] * 100 if r["pct"] is not None else None,
+            "Guadagno €": r["euro"], "Costo €": r["costo"], "Vale €": r["valore"], "Sigla": t, "Azioni": op["quantita"],
+            "Pagato": op["prezzo_entrata"], "Comprato il": op["data_apertura"], "Commissioni €": op["commissioni"],
+            "Punteggio": op["score_entrata"], "Note": op["note"], "id": op["id"],
         }
         if chiusa:
-            riga |= {"Venduto a": op["prezzo_uscita"], "Venduto il": op["data_uscita"],
+            riga |= {"Venduto a": prezzo, "Venduto il": op["data_uscita"],
                      "Giorni": (op["data_uscita"] - op["data_apertura"]).days}
         else:
-            dopo = chiusure[t][chiusure[t].index >= op["data_apertura"]] if t in ultimi else []
-            riga |= {"Prezzo ora": ultimi.get(t), "Esci sotto": max([op["prezzo_entrata"], *dopo]) * (1 - STOP)}
-        elenco.append(riga)
-    return pd.DataFrame(elenco)
+            # L'uscita si decide sulle chiusure: un calo durante la giornata non conta.
+            dopo = storie[t][storie[t].index >= op["data_apertura"]] if t in storie else []
+            uscita = max([op["prezzo_entrata"], *dopo]) * (1 - STOP)
+            riga |= {"Prezzo ora": prezzo, "Esci sotto": uscita, "sotto": len(dopo) > 0 and dopo.iloc[-1] < uscita}
+        fatte.append(riga)
+    return pd.DataFrame(fatte)
 
 
 def tabella(df, colonne):
     percento = {c: lambda x: pct(x / 100, True, 1) for c in ("Guadagno %",)}
-    importi = {c: lambda x: numero(x, 2, True) for c in ("Guadagno €", "Guadagno in valuta")}
-    prezzi_ = {c: numero for c in ("Esci sotto", "Pagato", "Prezzo ora", "Venduto a")}
-    altri = {"Azioni": "{:g}".format, "Punteggio": lambda x: numero(x, 3), "Giorni": lambda x: numero(x, 0),
+    importi = {c: lambda x: numero(x, 2, True) for c in ("Guadagno €",)}
+    prezzi_ = {c: numero for c in ("Esci sotto", "Pagato", "Prezzo ora", "Venduto a", "Costo €", "Vale €", "Commissioni €")}
+    altri = {"Azioni": azioni, "Punteggio": lambda x: numero(x, 3), "Giorni": lambda x: numero(x, 0),
              **{c: lambda x: f"{x:%d/%m/%Y}" if pd.notna(x) else "—" for c in ("Comprato il", "Venduto il")}}
     formati = {c: f for c, f in {**percento, **importi, **prezzi_, **altri}.items() if c in colonne}
     vista = df[colonne].astype({c: float for c in (*percento, *importi, *prezzi_, "Punteggio") if c in colonne})
@@ -212,35 +102,102 @@ def tabella(df, colonne):
 
 
 df_ap, df_ch = righe(aperte, False), righe(chiuse.sort_values("data_uscita"), True)
+guadagni = pd.concat([d["Guadagno €"] for d in (df_ap, df_ch) if not d.empty] or [pd.Series(dtype=float)]).astype(float)
+costi = df_ap["Costo €"].astype(float) if len(df_ap) else pd.Series(dtype=float)
+incassi = df_ch["Guadagno €"].astype(float) if len(df_ch) else pd.Series(dtype=float)
+# Se manca il cambio di un'operazione non si sa quanto resta: meglio non dirlo che dire un numero sbagliato.
+liquidi = None if costi.isna().any() or incassi.isna().any() else capitale + incassi.sum() - costi.sum()
 
-if not df_op.empty:
-    guadagni = pd.concat([d["Guadagno €"] for d in (df_ap, df_ch) if not d.empty]).astype(float)
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Guadagno totale", euro(guadagni.sum(), segno=True))
-    m2.metric("Sui titoli che hai", euro(df_ap["Guadagno €"].astype(float).sum(), segno=True) if len(df_ap) else "—")
-    m3.metric("Titoli che hai", len(aperte))
-    m4.metric("Vendite in utile", f"{int((df_ch['Guadagno %'] >= 0).sum())} su {len(df_ch)}" if len(df_ch) else "—")
-    if guadagni.isna().any():
-        st.warning(f"{int(guadagni.isna().sum())} operazioni non sono nel totale: manca il prezzo o il cambio.")
+a, b, c, d = st.columns(4)
+a.metric("Il conto vale", euro(capitale + guadagni.sum()))
+b.metric("Guadagno totale", euro(guadagni.sum(), segno=True))
+c.metric("Da spendere", euro(liquidi))
+d.metric("Vendite in utile", f"{int((df_ch['Guadagno %'] >= 0).sum())} su {len(df_ch)}" if len(df_ch) else "—")
+if guadagni.isna().any():
+    st.warning(f"{int(guadagni.isna().sum())} operazioni non sono nel totale: manca il prezzo o il cambio.")
+if liquidi is not None and liquidi < 0:
+    st.warning("Hai comprato per più del capitale finto. Puoi alzarlo in fondo, in «Capitale e commissioni».")
 
-# ── Titoli in portafoglio ────────────────────────────────
-st.subheader("Titoli che hai")
-if df_ap.empty:
-    st.info("Nessun acquisto aperto. Registrane uno qui sopra, oppure parti dalla pagina di un titolo.")
-else:
-    da_vendere = df_ap[df_ap["Prezzo ora"].astype(float) < df_ap["Esci sotto"]]
-    if len(da_vendere):
-        st.error("Sotto il livello di uscita: **" + ", ".join(da_vendere["Titolo"]) + "**.")
-    tabella(df_ap, ["Titolo", "Guadagno %", "Esci sotto", "Guadagno €"])
-    st.caption(f"«Esci sotto» è il {STOP:.0%} sotto il massimo dopo l'acquisto, nella valuta del titolo. "
-               "Euro al cambio di oggi. Le commissioni non sono contate.")
 
+def prezzo_e_giorno(ticker, chiave, dal=None):
+    """Il prezzo di mercato di adesso, oppure prezzo e giorno scritti a mano."""
+    quota = adesso(ticker)
+    a_mano = st.toggle("Scrivo io prezzo e data", key=f"mano_{chiave}")
+    if a_mano:
+        x, y = st.columns(2)
+        with x:
+            prezzo = chiedi_prezzo(f"Prezzo ({valuta(ticker).strip()})", f"prezzo_{chiave}", quota[0] if quota else None)
+        giorno = y.date_input("Quando", value=date.today(), min_value=dal, max_value=date.today(), format="DD/MM/YYYY",
+                              key=f"giorno_{chiave}")
+        return prezzo, giorno
+    if not quota:
+        st.warning(f"Yahoo non dà il prezzo di {ticker}. Controlla la sigla, riprova fra poco o scrivi tu il prezzo.")
+        return None, date.today()
+    prezzo, quando, aperta = quota
+    st.markdown(f"Prezzo: **{soldi(prezzo, ticker)}**")
+    st.caption(f"Alle {quando:%H:%M} del {quando:%d/%m}, ora della borsa. Può avere 15 minuti di ritardo." if aperta
+               else f"La borsa è chiusa: vale l'ultimo prezzo, del {quando:%d/%m}. Alla riapertura può essere diverso.")
+    return prezzo, date.today()
+
+
+# ── Compra ───────────────────────────────────────────────
+def compra():
+    # Il numero nella chiave cambia dopo ogni salvataggio: i campi tornano vuoti e non si compra due volte.
+    giro = st.session_state.setdefault("acquisto_giro", 0)
+    ticker = scegli_titolo("Titolo", st.session_state.get("acquisto"))
+    if not ticker:
+        return
+    st.session_state["acquisto"] = ticker
+    k = f"{ticker}_{giro}"
+    prezzo, giorno = prezzo_e_giorno(ticker, k)
+    cambio = cambi.get(valuta(ticker))
+    if not cambio:
+        cambi_in_euro.clear()
+        st.warning("Manca il cambio con l'euro: riprova fra poco.")
+        return
+    in_euro = scelta("Come scegli quanto comprare", ["Euro da spendere", "Numero di azioni"], "sim_modo") == "Euro da spendere"
+    quanto = st.number_input("Quanti euro" if in_euro else "Quante azioni", min_value=0.0, value=None, format="%g",
+                             step=50.0 if in_euro else 1.0, key=f"quanto_{in_euro}_{k}",
+                             placeholder=f"Hai {euro(liquidi)} da spendere")
+    note = st.text_input("Perché lo compri (facoltativo)", key=f"note_{k}")
+    pronto = False
+    if quanto and prezzo:
+        quantita = math.floor(quanto / (prezzo * cambio) * 10000) / 10000 if in_euro else quanto
+        spesa = quantita * prezzo * cambio + commissione
+        if not quantita:
+            st.error("L'importo è troppo piccolo per questo titolo.")
+        elif liquidi is None:
+            st.error("Non so quanti soldi finti restano, perché manca un cambio. Riprova fra poco.")
+        elif spesa > liquidi + 0.005:
+            st.error(f"Servono {euro(spesa)}, commissione compresa, ma restano {euro(liquidi)}.")
+        else:
+            pronto = True
+            st.markdown(f"**{azioni(quantita)} azioni** per **{euro(spesa)}**, commissione di {euro(commissione)} compresa. "
+                        f"Vendi se chiude sotto **{soldi(prezzo * (1 - STOP), ticker)}**.")
+    if st.button("Compra", type="primary", width="stretch", disabled=not pronto) and pronto:
+        wl = st.session_state.get("watchlist_data")
+        punteggio = float(wl.loc[ticker, "score"] or 0) if wl is not None and ticker in wl.index else None
+        riga = {"id": sim.nuovo_id(), "data_apertura": f"{giorno} 00:00:00", "ticker": ticker, "nome": nome(ticker),
+                "direzione": "Long", "quantita": quantita, "prezzo_entrata": round(prezzo, 4), "stato": "Aperta",
+                "note": note, "score_entrata": punteggio, "cambio_entrata": cambio, "commissioni": commissione}
+        if salva({}, [riga], f"Comprato: {azioni(quantita)} {nome(ticker)} a {soldi(prezzo, ticker)}"):
+            st.session_state["acquisto"], st.session_state["acquisto_giro"] = None, giro + 1
+            st.rerun()
+
+
+with st.expander("Compra", icon=":material/add_shopping_cart:",
+                 expanded=bool(st.session_state.get("acquisto")) or operazioni.empty):
+    compra()
+
+
+# ── Vendi ────────────────────────────────────────────────
+def vendi():
     voci = {r["id"]: r for _, r in df_ap.iterrows()}
 
     def descrivi(i):
         r = voci[i]
         dal = f" il {r['Comprato il']:%d/%m/%Y}" if pd.notna(r["Comprato il"]) else ""
-        return f"{r['Titolo']}, {r['Azioni']:g} azioni a {soldi(r['Pagato'], r['Sigla'])}{dal}"
+        return f"{r['Titolo']}, {azioni(r['Azioni'])} azioni a {soldi(r['Pagato'], r['Sigla'])}{dal}"
 
     # Due acquisti uguali devono avere testi diversi, altrimenti Streamlit li scambia fra loro.
     testi = {}
@@ -248,22 +205,56 @@ else:
         testo, n = descrivi(i), sum(t.split(" · n. ")[0] == descrivi(i) for t in testi.values())
         testi[i] = f"{testo} · n. {n + 1}" if n else testo
 
-    with st.expander("Registra una vendita"):
-        r = voci[st.selectbox("Quale acquisto", list(voci), format_func=testi.get, key="sel_close")]
-        p_out = chiedi_prezzo(f"Prezzo di vendita ({valuta(r['Sigla']).strip()})", f"p_out_{r['id']}", r["Prezzo ora"])
-        comprato = r["Comprato il"].date() if pd.notna(r["Comprato il"]) else None
-        giorno = st.date_input("Quando", value=date.today(), max_value=date.today(), format="DD/MM/YYYY",
-                               min_value=comprato, key=f"d_out_{r['id']}")
-        note_ch = st.text_input("Note (facoltative)", key=f"note_close_{r['id']}")
-        if st.button("Salva vendita", type="primary", width="stretch", disabled=not p_out):
-            # La nota di vendita si aggiunge al motivo dell'acquisto, senza cancellarlo.
-            if _aggiorna_uscita(r["id"], p_out, giorno, " | ".join(str(n) for n in (r["Note"], note_ch) if n)):
-                fatto(f"Vendita salvata: {r['Titolo']}")
-                st.rerun()
-            st.error("Google non risponde e la vendita non è stata salvata. Premi di nuovo fra poco.")
+    # Dopo una vendita la scelta riparte vuota: un secondo tocco su "Vendi" non deve vendere anche il resto.
+    giro = st.session_state.setdefault("vendita_giro", 0)
+    scelto = st.selectbox("Quale acquisto", list(voci), index=None if giro else 0, format_func=testi.get,
+                          placeholder="Scegli cosa vendere", key=f"sel_close_{giro}")
+    if not scelto:
+        return
+    op = aperte[aperte["id"] == scelto].iloc[0]
+    ticker, k = op["ticker"], f"{scelto}_{op['quantita']:g}"
+    comprato = op["data_apertura"].date() if pd.notna(op["data_apertura"]) else None
+    prezzo, giorno = prezzo_e_giorno(ticker, f"v_{k}", comprato)
+    quantita = op["quantita"]
+    if st.toggle("Vendo solo una parte", key=f"parte_{k}"):
+        quantita = st.number_input(f"Quante azioni (ne hai {azioni(op['quantita'])})", min_value=0.0, step=1.0, value=None,
+                                   max_value=float(op["quantita"]), format="%g", key=f"quante_{k}")
+    note = st.text_input("Note (facoltative)", key=f"note_v_{k}")
+    cambio = cambi.get(valuta(ticker))
+    pronto = bool(quantita and prezzo and cambio)
+    if pronto:
+        campi, venduta = sim.dividi_vendita(op, quantita, prezzo, cambio, commissione, giorno, note)
+        conto = sim.risultato(pd.Series({**op, **(venduta or campi)}), prezzo, cambi)
+        st.markdown(f"Incassi **{euro(quantita * prezzo * cambio - commissione)}**, "
+                    f"guadagno **{euro(conto['euro'], True)}** ({pct(conto['pct'], True, 1)}), commissioni comprese.")
+    elif not cambio:
+        cambi_in_euro.clear()
+        st.warning("Manca il cambio con l'euro: riprova fra poco.")
+    if st.button("Vendi", type="primary", width="stretch", disabled=not pronto) and pronto:
+        if salva({scelto: campi}, [venduta] if venduta else [],
+                 f"Venduto: {azioni(quantita)} {op['nome'] or ticker} a {soldi(prezzo, ticker)}"):
+            st.session_state["vendita_giro"] = giro + 1
+            st.rerun()
+
+
+if not df_ap.empty:
+    with st.expander("Vendi", icon=":material/sell:"):
+        vendi()
+
+# ── Titoli in portafoglio ────────────────────────────────
+st.subheader("Titoli che hai")
+if df_ap.empty:
+    st.info("Nessun titolo. Comprane uno qui sopra, oppure parti dalla pagina di un titolo.")
+else:
+    da_vendere = df_ap[df_ap["sotto"].astype(bool)]
+    if len(da_vendere):
+        st.error("Sotto il livello di uscita: **" + ", ".join(da_vendere["Titolo"]) + "**.")
+    tabella(df_ap, ["Titolo", "Guadagno %", "Esci sotto", "Guadagno €"])
+    st.caption(f"«Esci sotto» è il {STOP:.0%} sotto il massimo dopo l'acquisto, nella valuta del titolo. L'app non vende "
+               "da sola. Il guadagno conta cambio e commissioni, non i dividendi e le tasse.")
     with st.expander("Tutti i dati degli acquisti"):
-        tabella(df_ap, ["Titolo", "Sigla", "Azioni", "Pagato", "Prezzo ora", "Guadagno in valuta", "Guadagno €",
-                        "Comprato il", "Punteggio", "Note"])
+        tabella(df_ap, ["Titolo", "Sigla", "Azioni", "Pagato", "Prezzo ora", "Costo €", "Vale €", "Guadagno €",
+                        "Commissioni €", "Comprato il", "Punteggio", "Note"])
         scelto = st.selectbox("Apri la pagina di", df_ap["Sigla"].unique(), format_func=con_sigla, index=None,
                               placeholder="Scegli un titolo")
         if scelto:
@@ -274,8 +265,8 @@ if not df_ch.empty:
     st.subheader("Titoli venduti")
     tabella(df_ch, ["Titolo", "Guadagno %", "Giorni", "Guadagno €"])
     with st.expander("Tutti i dati delle vendite"):
-        tabella(df_ch, ["Titolo", "Sigla", "Azioni", "Pagato", "Venduto a", "Guadagno in valuta", "Guadagno €",
-                        "Comprato il", "Venduto il", "Giorni", "Punteggio", "Note"])
+        tabella(df_ch, ["Titolo", "Sigla", "Azioni", "Pagato", "Venduto a", "Costo €", "Vale €", "Guadagno €",
+                        "Commissioni €", "Comprato il", "Venduto il", "Giorni", "Punteggio", "Note"])
     in_euro = df_ch.dropna(subset=["Guadagno €"])
     if len(in_euro) >= 2:
         with st.expander("Il guadagno nel tempo"):
@@ -289,3 +280,43 @@ if not df_ch.empty:
             fig.update_layout(height=320, margin=dict(l=10, r=10, t=20, b=80), legend=dict(orientation="h"),
                               yaxis=dict(title="€"), xaxis=dict(tickangle=-30), dragmode=False)
             st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+
+# ── Impostazioni ─────────────────────────────────────────
+st.subheader("Impostazioni")
+with st.expander("Capitale e commissioni"):
+    x, y = st.columns(2)
+    nuovo = x.number_input("Soldi finti (€)", min_value=1.0, value=capitale, step=500.0, format="%g")
+    nuova = y.number_input("Commissione per ordine (€)", min_value=0.0, value=commissione, step=0.5, format="%g")
+    da_capo = st.toggle("Ricomincia da capo", help="Toglie dal conto gli acquisti e le vendite fatti finora")
+    if da_capo:
+        st.warning("Acquisti e vendite fatti finora spariscono dal conto. Restano solo nella copia scaricabile qui sotto.")
+    cambiato = da_capo or (nuovo, nuova) != (capitale, commissione)
+    if st.button("Ricomincia" if da_capo else "Salva", width="stretch", disabled=not cambiato):
+        regola = {"id": sim.nuovo_id(), "data_apertura": f"{date.today()} 00:00:00", "stato": "Capitale", "quantita": nuovo,
+                  "commissioni": nuova, "note": sim.DA_CAPO if da_capo else ""}
+        if salva({}, [regola], "Conto ripartito" if da_capo else "Salvato"):
+            st.rerun()
+
+with st.expander("Dove è salvato il conto"):
+    if su_google:
+        st.markdown(f"Nel tuo Google Sheets, file `{sim.FOGLIO}`: lo ritrovi da ogni dispositivo.")
+    else:
+        st.markdown("**Solo in questo browser.** Da un altro telefono o computer non lo vedi, e lo perdi se cancelli i dati "
+                    "del browser. Su iPhone Safari può cancellarlo dopo 7 giorni senza aprire l'app. "
+                    "Scarica una copia ogni tanto, oppure collega Google Sheets.")
+        guida_google()
+    if tutte:
+        st.download_button("Scarica una copia", sim.json.dumps(tutte, ensure_ascii=False, default=str),
+                           f"simulatore-{date.today()}.json", "application/json", width="stretch")
+    copia = st.file_uploader("Riprendi da una copia", type="json")
+    if copia and st.button("Aggiungi le operazioni della copia", width="stretch"):
+        try:
+            presenti = set(sim.tabella(tutte)["id"])
+            mancanti = [r for r in sim.leggi_copia(copia.getvalue().decode("utf-8")) if str(r["id"]) not in presenti]
+        except (ValueError, TypeError):
+            st.error("Questo file non è una copia del simulatore.")
+        else:
+            if not mancanti:
+                st.info("Le operazioni della copia ci sono già tutte.")
+            elif salva({}, mancanti, f"Riprese {len(mancanti)} righe"):
+                st.rerun()

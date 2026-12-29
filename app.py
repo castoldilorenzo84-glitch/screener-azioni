@@ -90,7 +90,7 @@ PRINCIPALI = [
     st.Page("pagine/trova.py", title="Trova", icon=":material/search:", default=True),
     st.Page("pagine/titolo.py", title="Titolo", icon=":material/show_chart:"),
     st.Page("pagine/seguiti.py", title="Seguiti", icon=":material/star:"),
-    st.Page("pagine/portafoglio.py", title="Acquisti", icon=":material/account_balance_wallet:"),
+    st.Page("pagine/portafoglio.py", title="Simulatore", icon=":material/account_balance_wallet:"),
     st.Page("pagine/altro.py", title="Altro", icon=":material/menu:"),
 ]
 SECONDARIE = [

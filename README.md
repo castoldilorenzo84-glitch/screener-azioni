@@ -14,11 +14,12 @@ Quattro pagine per l'uso normale, più "Altro". Il titolo scelto segue l'utente 
 | **Trova** | Cerca un titolo o sceglilo dalla classifica | `pagine/trova.py` |
 | **Titolo** | In breve, valore stimato, grafico, dividendi | `pagine/titolo.py`, `viste/` |
 | **Seguiti** | Lista, confronto fra i titoli, storia dei salvataggi | `pagine/seguiti.py`, `viste/` |
-| **Acquisti** | Acquisti del conto demo, guadagno e livello di uscita | `pagine/portafoglio.py` |
+| **Simulatore** | Compri e vendi con soldi finti al prezzo di mercato: guadagno e livello di uscita | `pagine/portafoglio.py` |
 | **Altro** | Cerca per indice, sottovalutati, prova automatica, segnali, clima, Telegram | `pagine/` |
 
 La lista dei Seguiti si salva nel foglio "Watchlist" di `Screener_Preferiti` (vedi punto 4). Senza Google Sheets
-resta solo nell'indirizzo della pagina.
+resta solo nell'indirizzo della pagina. Il conto del Simulatore sta nel file `Screener_PaperTrading`; senza Google
+Sheets resta solo nella memoria del browser, con una copia da scaricare.
 
 ---
 

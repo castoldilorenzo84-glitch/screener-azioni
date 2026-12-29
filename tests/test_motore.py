@@ -160,3 +160,14 @@ def test_schede_coerenti_con_i_punteggi():
         assert media(primo) == pytest.approx(max(map(media, righe)), abs=1e-3)
     calo, peggiore = s["titoli"]["T00"]["rischi"]
     assert -1 < calo <= peggiore < 0
+
+
+def test_prezzo_di_adesso():
+    meta = {"regularMarketPrice": 25.08, "regularMarketTime": 1798562338, "gmtoffset": 3600,
+            "currentTradingPeriod": {"regular": {"start": 1798531200, "end": 1798561800}}}
+    risposta = {"chart": {"result": [{"meta": meta}]}}
+    prezzo, quando, aperta = prezzi.leggi_adesso(risposta, 1798550000)
+    assert (prezzo, f"{quando:%d/%m %H:%M}", aperta) == (25.08, "29/12 17:38", True)
+    assert not prezzi.leggi_adesso(risposta, 1798570000)[2]
+    with pytest.raises(prezzi.ErroreFonte):
+        prezzi.leggi_adesso({"chart": {"result": None}}, 0)

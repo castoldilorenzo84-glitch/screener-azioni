@@ -88,6 +88,19 @@ def prezzi(ticker, anni=1):
         return None
 
 
+@st.cache_data(ttl=120, show_spinner="Leggo il prezzo...")
+def _adesso(ticker):
+    return Yahoo(pausa=0.5).adesso(ticker)
+
+
+def adesso(ticker):
+    """(ultimo prezzo, quando, borsa aperta), o None se Yahoo non risponde."""
+    try:
+        return _adesso(ticker)
+    except ErroreFonte:
+        return None
+
+
 # ── Il titolo scelto ─────────────────────────────────────
 def scegli_titolo(etichetta, scelto=None, chiave=None):
     """Cerca per nome o sigla fra i titoli noti; accetta anche una sigla che l'app non conosce."""
