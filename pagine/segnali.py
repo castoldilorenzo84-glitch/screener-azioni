@@ -18,10 +18,16 @@ def leggi(nome):
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
-st.title("📡 Segnali tecnici")
+def data(testo):
+    return f"{pd.Timestamp(testo):%d/%m/%Y}"
+
+
+st.title("Segnali tecnici")
+st.caption("Figure che si formano sui grafici dei prezzi. «tiene» = ha funzionato nella prova sul passato, "
+           "«debole» = poco, «scartato» = no.")
 prova, sera = leggi("backtest.json"), leggi("segnali.json")
 if prova is None:
-    st.info("Il backtest non è ancora stato eseguito.")
+    st.info("La prova sul passato non è ancora stata fatta.")
     st.stop()
 
 orizzonte = st.radio("Orizzonte", list(ORIZZONTI), format_func=ORIZZONTI.get, horizontal=True)
@@ -31,8 +37,8 @@ st.subheader("Ultime sedute")
 if sera is None:
     st.info("Lo scarico serale non è ancora stato eseguito.")
 else:
-    st.caption(f"Aggiornato: {sera['aggiornato']} (UTC)")
-    tutti = st.toggle("Mostra anche i segnali che il backtest non ha confermato")
+    st.caption(f"Aggiornato il {pd.Timestamp(sera['aggiornato']).tz_convert('Europe/Rome'):%d/%m alle %H:%M}")
+    tutti = st.toggle("Mostra anche i segnali che in passato non hanno funzionato")
     righe = []
     for s in sera["segnali"]:
         r = storia[(s["segnale"], s["area"])]
@@ -42,7 +48,7 @@ else:
                 "Segnale": ("▲ " if s["direzione"] > 0 else "▼ ") + s["descrizione"],
                 "Saliva dopo": r["controllo"].get("prob_sale"),
                 "Media del mercato": prova["prob_sale_media"][s["area"]][orizzonte],
-                "Backtest": r["giudizio"],
+                "Prova sul passato": r["giudizio"],
             })
     if righe:
         st.dataframe(
@@ -50,21 +56,21 @@ else:
                 {"Saliva dopo": "{:.0%}", "Media del mercato": "{:.0%}"}, na_rep="n.d."),
             hide_index=True, width="stretch")
     else:
-        st.write("Nessun segnale confermato dal backtest nelle ultime cinque sedute.")
+        st.write(f"Nessun segnale affidabile. Ce ne sono {len(sera['segnali'])}, ma nessuno ha funzionato nella prova sul passato.")
 
 st.subheader("Quanto hanno funzionato")
 st.caption(
-    f"Storia dal {prova['dal']} al {prova['al']}, controllo dal {prova['controllo_dal']}. "
+    f"Storia dal {data(prova['dal'])} al {data(prova['al'])}, controllo dal {data(prova['controllo_dal'])}. "
     f"Vantaggio medio sul mercato, tolto lo {prova['costo']:.1%} di costi. "
     "Il passato non garantisce il futuro.")
 tab = pd.DataFrame([{
-    "Segnale": r["nome"], "Area": r["area"], "Backtest": r["giudizio"],
-    "Vantaggio (scelta)": r["sviluppo"].get("vantaggio"),
-    "Vantaggio (controllo)": r["controllo"].get("vantaggio"),
+    "Segnale": r["nome"], "Area": r["area"], "Prova sul passato": r["giudizio"],
+    "Prima parte": r["sviluppo"].get("vantaggio"),
+    "Controllo": r["controllo"].get("vantaggio"),
     "Casi": r["sviluppo"]["eventi"] + r["controllo"]["eventi"],
 } for r in storia.values()])
 ordine = {"tiene": 0, "debole": 1, "scartato": 2, "pochi dati": 3}
-tab = tab.sort_values("Backtest", key=lambda c: c.map(ordine), kind="stable")
+tab = tab.sort_values("Prova sul passato", key=lambda c: c.map(ordine), kind="stable")
 st.dataframe(
-    tab.style.format({"Vantaggio (scelta)": "{:+.1%}", "Vantaggio (controllo)": "{:+.1%}"}, na_rep="n.d."),
+    tab.style.format({"Prima parte": "{:+.1%}", "Controllo": "{:+.1%}"}, na_rep="n.d."),
     hide_index=True, width="stretch")

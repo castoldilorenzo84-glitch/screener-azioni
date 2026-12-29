@@ -94,7 +94,7 @@ def rileva_regime_mercato(mercato: str = "🇺🇸 USA (S&P 500)") -> RegimeMerc
     try:
         raw = yf.download(
             tickers_da_scaricare,
-            period="1y", interval="1d",
+            period="2y", interval="1d",
             auto_adjust=True, progress=False, threads=True,
         )
         if raw.empty:
@@ -109,7 +109,7 @@ def rileva_regime_mercato(mercato: str = "🇺🇸 USA (S&P 500)") -> RegimeMerc
 
     if len(bench) >= 50:
         ma50  = bench.rolling(50).mean().iloc[-1]
-        n200  = min(200, len(bench)//2)
+        n200  = min(200, len(bench))
         ma200 = bench.rolling(n200).mean().iloc[-1]
         now   = bench.iloc[-1]
         p1m   = bench.iloc[max(0, len(bench)-21)]

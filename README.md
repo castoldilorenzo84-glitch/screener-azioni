@@ -7,14 +7,18 @@ Accessibile da browser e smartphone, hostata gratuitamente su Streamlit Communit
 
 ## 🗺️ Struttura dell'app
 
-| Sezione | Funzione |
-|---|---|
-| 🌍 **Universe** | Scarica un intero indice, pre-filtra con colori 🟢🟡🔴, seleziona i candidati |
-| 📋 **Watchlist** | Scoring multi-fattoriale (8 fattori, z-score pesati) sui ticker selezionati |
-| 🏆 **Dashboard** | Top 5 con card, radar chart, metriche chiave |
-| 📈 **Storico Prezzi** | Grafico interattivo (candele + MA) per ogni ticker |
-| 💰 **Dividendi** | Storico distribuzioni, DGR, yield forward |
-| ⭐ **Preferiti** | Memoria storica su Google Sheets: salva snapshot, traccia l'evoluzione |
+Quattro pagine per l'uso normale, più "Altro". Il titolo scelto segue l'utente da una pagina all'altra.
+
+| Pagina | A cosa serve | File |
+|---|---|---|
+| **Trova** | Cerca un titolo o sceglilo dalla classifica | `pagine/trova.py` |
+| **Titolo** | In breve, valore stimato, grafico, dividendi | `pagine/titolo.py`, `viste/` |
+| **Seguiti** | Lista, confronto fra i titoli, storia dei salvataggi | `pagine/seguiti.py`, `viste/` |
+| **Acquisti** | Acquisti del conto demo, guadagno e livello di uscita | `pagine/portafoglio.py` |
+| **Altro** | Cerca per indice, sottovalutati, prova automatica, segnali, clima, Telegram | `pagine/` |
+
+La lista dei Seguiti si salva nel foglio "Watchlist" di `Screener_Preferiti` (vedi punto 4). Senza Google Sheets
+resta solo nell'indirizzo della pagina.
 
 ---
 
@@ -59,7 +63,7 @@ streamlit run app.py
 
 ### 3. API Key Financial Modeling Prep (FMP)
 
-> **Per cosa serve:** dati fondamentali dettagliati nella Watchlist (P/E, ROE, D/E, margini, dividendi).
+> **Per cosa serve:** dati fondamentali dettagliati nel Confronto dei Seguiti (P/E, ROE, D/E, margini, dividendi).
 > Senza API key l'app usa yfinance come fallback (dati meno completi ma funzionanti).
 
 1. Vai su [financialmodelingprep.com/developer/docs](https://financialmodelingprep.com/developer/docs)
@@ -71,8 +75,7 @@ streamlit run app.py
    ```
 
 **Gestione chiamate API (250/giorno):**
-- Universe (yfinance): 0 chiamate FMP
-- Watchlist 20 ticker (FMP): ~60 chiamate
+- Confronto fra 20 titoli (FMP): ~60 chiamate
 - Dividendi per ticker: ~1 chiamata
 - Puoi fare ~3-4 aggiornamenti watchlist al giorno con il piano gratuito
 
@@ -152,7 +155,7 @@ L'URL funziona su qualsiasi browser, incluso smartphone.
 
 ---
 
-## 🧮 Metodologia di scoring (Watchlist)
+## 🧮 Metodologia del punteggio (Confronto)
 
 Ogni azione viene valutata su **8 fattori**, normalizzati via **z-score** rispetto alla watchlist corrente:
 
@@ -200,13 +203,9 @@ screener_app/
 │   ├── data.py                 # Fetch dati (yfinance + FMP)
 │   ├── scoring.py              # Modello z-score e pre-filtro
 │   └── storage.py              # Google Sheets (Preferiti)
-└── pages/
-    ├── universe.py             # 🌍 Fase 1 - screening largo
-    ├── watchlist.py            # 📋 Fase 2 - scoring dettagliato
-    ├── dashboard.py            # 🏆 Top 5
-    ├── storico.py              # 📈 Prezzi storici
-    ├── dividendi.py            # 💰 Dividendi
-    └── preferiti.py            # ⭐ Memoria storica
+├── motore/                     # Prezzi serali, segnali, classifica, prova automatica
+├── viste/                      # Sezioni delle pagine Titolo e Seguiti
+└── pagine/                     # Una pagina per file (vedi tabella in alto)
 ```
 
 ---

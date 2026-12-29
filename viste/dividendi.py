@@ -1,55 +1,24 @@
 """
-Dividendi — Storico distribuzioni per ticker selezionato
+dividendi.py — I dividendi pagati da un titolo e quanto crescono.
 """
 
-import streamlit as st
 import pandas as pd
-import numpy as np
 import plotly.graph_objects as go
-from utils.config import pulisci_ticker, valuta
-from utils.data import fetch_dividends, fetch_watchlist_ticker, MAX_DIVIDENDI
+import streamlit as st
+
+from utils.data import MAX_DIVIDENDI, fetch_dividends
+from viste.comuni import pct, prezzi, soldi
 
 
-st.title("💰 Dividendi")
-
-# ── Selezione ticker ─────────────────────────────────────────────────────────
-wl = st.session_state.get("watchlist_tickers", [])
-
-col1, col2 = st.columns([3, 1])
-with col1:
-    if wl:
-        ticker_sel = st.selectbox("Ticker", options=wl, key="div_ticker")
-    else:
-        ticker_sel = pulisci_ticker(st.text_input("Ticker (es. JNJ, KO)", key="div_ticker_free"))
-with col2:
-    st.write("")
-    st.write("")
-    btn_load = st.button("📊 Carica", type="primary", width="stretch")
-
-if not ticker_sel:
-    st.info("Seleziona o inserisci un ticker per vedere i dividendi.")
-    st.stop()
-
-simbolo = valuta(ticker_sel)
-
-# ── Dati ─────────────────────────────────────────────────────────────────────
-if btn_load or ticker_sel:
-    with st.spinner(f"Caricamento dividendi {ticker_sel}..."):
-        df_div = fetch_dividends(ticker_sel)
-        # Info prezzo per calcolo yield
-        try:
-            wl_data: pd.DataFrame = st.session_state.get("watchlist_data")
-            if wl_data is not None and ticker_sel in wl_data.index:
-                current_price = float(wl_data.loc[ticker_sel, "prezzo"] or 0)
-            else:
-                info = fetch_watchlist_ticker(ticker_sel)
-                current_price = float(info.get("prezzo") or 0)
-        except Exception:
-            current_price = 0
+def mostra(ticker):
+    with st.spinner(f"Caricamento dividendi {ticker}..."):
+        df_div = fetch_dividends(ticker)
+    storia = prezzi(ticker)
+    current_price = float(storia["close"].iloc[-1]) if storia is not None else 0
 
     if df_div is None or df_div.empty:
-        st.warning(f"Nessun dividendo trovato per {ticker_sel}. Potrebbe non distribuire dividendi.")
-        st.stop()
+        st.warning(f"Nessun dividendo trovato per {ticker}. Può darsi che non ne paghi, o che Yahoo in questo momento non risponda.")
+        return
 
     # ── Metriche ──────────────────────────────────────────────────────────────
     # Normalizza le date rimuovendo il timezone per evitare errori di confronto
@@ -59,17 +28,17 @@ if btn_load or ticker_sel:
     fwd_yield  = (annual_div / current_price * 100) if current_price > 0 else None
     pay_count  = len(last_year)
     freq_map   = {0: "—", 1: "Annuale", 2: "Semestrale", 4: "Trimestrale", 12: "Mensile"}
-    freq = freq_map.get(pay_count, f"{pay_count}x/anno")
+    freq = freq_map.get(pay_count, f"{pay_count} volte l'anno")
     last_div   = df_div["dividendo"].iloc[0] if not df_div.empty else None
 
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Dividendo annuo", f"{simbolo}{annual_div:.4f}" if annual_div else "—")
-    m2.metric("Rendimento ultimi 12 mesi", f"{fwd_yield:.2f}%" if fwd_yield else "—")
+    m1.metric("Dividendo annuo", soldi(annual_div, ticker, decimali=3) if annual_div else "—")
+    m2.metric("Rendimento ultimi 12 mesi", pct(fwd_yield / 100, False, 2) if fwd_yield else "—")
     m3.metric("Frequenza", freq)
-    m4.metric("Ultimo dividendo", f"{simbolo}{last_div:.4f}" if last_div else "—")
+    m4.metric("Ultimo dividendo", soldi(last_div, ticker, decimali=3) if last_div else "—")
 
     # ── Grafico barre dividendi ────────────────────────────────────────────────
-    st.subheader(f"📊 Storico distribuzioni — {ticker_sel}")
+    st.subheader("Dividendi pagati")
     df_plot = df_div.sort_values("date").copy()
 
     fig = go.Figure()
@@ -78,7 +47,7 @@ if btn_load or ticker_sel:
         y=df_plot["dividendo"],
         name="Dividendo",
         marker_color="#2d7a2d",
-        text=[f"{simbolo}{v:.4f}" for v in df_plot["dividendo"]],
+        text=[soldi(v, ticker, decimali=3) for v in df_plot["dividendo"]],
         textposition="outside",
     ))
     # Linea trend
@@ -102,21 +71,21 @@ if btn_load or ticker_sel:
     st.plotly_chart(fig, width="stretch")
 
     # ── Tabella ────────────────────────────────────────────────────────────────
-    st.subheader("📋 Tabella distribuzione")
+    st.subheader("Elenco")
     df_table = df_div.copy()
-    df_table["data"] = df_table["date"].dt.strftime("%Y-%m-%d")
+    df_table["data"] = df_table["date"].dt.strftime("%d/%m/%Y")
     df_table["variazione"] = df_table["dividendo"].pct_change(-1) * 100  # rispetto al precedente
 
     st.dataframe(
         df_table[["data", "dividendo", "variazione"]].rename(columns={
-            "data": "Data Ex-Div",
+            "data": "Data di stacco",
             "dividendo": "Dividendo",
-            "variazione": "Variaz. %",
+            "variazione": "Variazione",
         }),
         column_config={
-            "Data Ex-Div": st.column_config.TextColumn("Data Ex-Div"),
+            "Data di stacco": st.column_config.TextColumn("Data di stacco"),
             "Dividendo": st.column_config.NumberColumn("Dividendo", format="%.4f"),
-            "Variaz. %": st.column_config.NumberColumn("Var. %", format="%.1f%%"),
+            "Variazione": st.column_config.NumberColumn("Variazione", format="%.1f%%"),
         },
         width="stretch",
         hide_index=True,
@@ -136,21 +105,21 @@ if btn_load or ticker_sel:
 
     # ── Crescita dividendi ────────────────────────────────────────────────────
     if len(per_anno) >= 2:
-        with st.expander("📈 Analisi crescita dividendi (DGR)", expanded=False):
+        with st.expander("Quanto cresce il dividendo", expanded=False):
             yearly_sum = per_anno.reset_index()
             dgr1, dgr3, dgr5 = crescita(1), crescita(3), crescita(5)
 
             d1, d2, d3 = st.columns(3)
-            d1.metric("DGR 1 anno", f"{dgr1*100:+.1f}%" if dgr1 is not None else "—")
-            d2.metric("DGR 3 anni (CAGR)", f"{dgr3*100:+.1f}%" if dgr3 is not None else "—")
-            d3.metric("DGR 5 anni (CAGR)", f"{dgr5*100:+.1f}%" if dgr5 is not None else "—")
+            d1.metric("Crescita in 1 anno", pct(dgr1, True, 1) if dgr1 is not None else "—")
+            d2.metric("All'anno, su 3 anni", pct(dgr3, True, 1) if dgr3 is not None else "—")
+            d3.metric("All'anno, su 5 anni", pct(dgr5, True, 1) if dgr5 is not None else "—")
 
             fig_y = go.Figure(go.Bar(
                 x=yearly_sum["anno"].astype(str),
                 y=yearly_sum["dividendo"],
                 marker_color=["#2d7a2d" if v >= (yearly_sum["dividendo"].iloc[max(0, i-1)] if i > 0 else 0) else "#c0392b"
                               for i, v in enumerate(yearly_sum["dividendo"])],
-                text=[f"{simbolo}{v:.2f}" for v in yearly_sum["dividendo"]],
+                text=[soldi(v, ticker) for v in yearly_sum["dividendo"]],
                 textposition="outside",
             ))
             fig_y.update_layout(height=250, margin=dict(l=10, r=10, t=20, b=10),
@@ -159,7 +128,7 @@ if btn_load or ticker_sel:
 
     # ── Yield on Cost — Proiezione 10 anni ────────────────────────────────────
     if annual_div > 0 and current_price > 0:
-        with st.expander("📊 Proiezione Yield on Cost (5 e 10 anni)", expanded=False):
+        with st.expander("Quanto renderebbe fra 5 e 10 anni", expanded=False):
             st.caption(
                 "Mostra quale sarà il rendimento sul capitale investito OGGI "
                 "se l'azienda continua a far crescere il dividendo al ritmo storico."
@@ -171,15 +140,15 @@ if btn_load or ticker_sel:
             yoc_col1, yoc_col2 = st.columns([2, 3])
             with yoc_col1:
                 prezzo_acquisto = st.number_input(
-                    "Prezzo di acquisto ipotetico",
+                    "Se lo compri a",
                     value=float(current_price), min_value=0.01,
-                    step=0.01, key="yoc_price",
+                    step=0.01, key=f"yoc_price_{ticker}",
                 )
                 dgr_input = st.slider(
-                    "DGR annuo ipotetico (%)",
+                    "Se il dividendo cresce ogni anno del (%)",
                     min_value=0.0, max_value=20.0,
                     value=min(20.0, max(0.0, dgr_proj * 100)) if dgr_proj is not None else 5.0,
-                    step=0.5, key="yoc_dgr",
+                    step=0.5, key=f"yoc_dgr_{ticker}",
                 ) / 100
 
             with yoc_col2:
@@ -196,17 +165,17 @@ if btn_load or ticker_sel:
                     yoc_now = annual_div / prezzo_acquisto * 100
 
                     yc1, yc2, yc3 = st.columns(3)
-                    yc1.metric("Yield attuale",  f"{yoc_now:.2f}%")
-                    yc2.metric("Yield on Cost 5Y", f"{yoc_5:.2f}%",
-                               delta=f"+{yoc_5-yoc_now:.2f}%")
-                    yc3.metric("Yield on Cost 10Y", f"{yoc_10:.2f}%",
-                               delta=f"+{yoc_10-yoc_now:.2f}%")
+                    yc1.metric("Rende oggi",  pct(yoc_now / 100, False, 2))
+                    yc2.metric("Fra 5 anni", pct(yoc_5 / 100, False, 2),
+                               delta=pct((yoc_5 - yoc_now) / 100, True, 2))
+                    yc3.metric("Fra 10 anni", pct(yoc_10 / 100, False, 2),
+                               delta=pct((yoc_10 - yoc_now) / 100, True, 2))
 
                     fig_yoc = go.Figure()
                     fig_yoc.add_trace(go.Scatter(
                         x=anni, y=yoc_vals,
                         mode="lines+markers",
-                        name="Yield on Cost",
+                        name="Rendimento",
                         line=dict(color="#2d7a2d", width=2.5),
                         marker=dict(size=8),
                         fill="tozeroy",
@@ -215,7 +184,7 @@ if btn_load or ticker_sel:
                     fig_yoc.add_hline(
                         y=yoc_now, line_dash="dash",
                         line_color="#999",
-                        annotation_text=f"Yield attuale: {yoc_now:.2f}%",
+                        annotation_text=f"Rende oggi: {pct(yoc_now / 100, decimali=2)}",
                     )
                     fig_yoc.update_layout(
                         height=250,
@@ -223,11 +192,11 @@ if btn_load or ticker_sel:
                         paper_bgcolor="rgba(0,0,0,0)",
                         plot_bgcolor="#f9f9f9",
                         xaxis=dict(title="Anni", tickvals=anni),
-                        yaxis=dict(title="Yield on Cost (%)", tickformat=".1f"),
+                        yaxis=dict(title="Rendimento sulla spesa (%)", tickformat=".1f"),
                         showlegend=False,
                     )
                     st.plotly_chart(fig_yoc, width="stretch")
                     st.caption(
-                        f"Con DGR {dgr_input*100:.1f}%/anno e prezzo acquisto {simbolo}{prezzo_acquisto:.2f}, "
-                        f"tra 10 anni riceveresti il {yoc_10:.2f}% del tuo capitale investito ogni anno solo in dividendi."
+                        f"Se cresce del {pct(dgr_input, decimali=1)} all'anno e lo paghi {soldi(prezzo_acquisto, ticker)}, "
+                        f"fra 10 anni riceveresti il {pct(yoc_10 / 100, decimali=2)} del tuo capitale investito ogni anno solo in dividendi."
                     )

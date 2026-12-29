@@ -1,5 +1,5 @@
 """
-registro.py — La prova dal vivo della classifica, con acquisti finti.
+prova.py — La prova dal vivo della classifica, con acquisti finti.
 Legge dati/registro.json, scritto ogni sera dal motore; non scarica nulla.
 """
 
@@ -14,13 +14,13 @@ PROFILI = {"spinta": "🚀 Spinta", "valore": "💎 Valore nascosto"}
 MOTIVI = {"stop": "-15% dal massimo", "tempo": "3 mesi", "senza prezzi": "senza prezzi"}
 MINIMO_CHIUSE = 30
 
-st.title("📒 Registro")
+st.title("Prova automatica")
 if not FILE.exists():
-    st.info("Il registro parte con il prossimo aggiornamento serale.")
+    st.info("La prova parte con il prossimo aggiornamento serale.")
     st.stop()
 registro = json.loads(FILE.read_text(encoding="utf-8"))
 
-st.caption("Acquisti finti, per vedere se la classifica funziona su mesi nuovi. Ogni sera entra al massimo "
+st.caption("L'app compra per finta i primi in classifica, per vedere se funziona su mesi nuovi. Non sono i tuoi acquisti. Ogni sera entra al massimo "
            "un titolo per portafoglio. Esce dopo 3 mesi, o prima se scende del 15% dal massimo.")
 profilo = st.radio("Profilo", list(PROFILI), format_func=PROFILI.get, horizontal=True)
 area = st.radio("Mercato", ["USA", "Europa"], horizontal=True)
@@ -42,13 +42,13 @@ posizioni = posizioni[(posizioni["area"] == area) & (posizioni["profilo"] == pro
 def mostra(righe, ultima, valori):
     st.dataframe(pd.DataFrame({
         "Titolo": righe["nome"].where(righe["nome"] != "", righe["ticker"]),
-        "Resa": righe["rendimento"].astype(float) * 100,
+        "Rendimento": righe["rendimento"].astype(float) * 100,
         "Mercato": righe["mercato"].astype(float) * 100,
         ultima: valori,
-        "Ticker": righe["ticker"],
+        "Sigla": righe["ticker"],
     }), hide_index=True, width="stretch", column_config={
         "Titolo": st.column_config.TextColumn(width="small"),
-        "Resa": st.column_config.NumberColumn(format="%+.1f%%", width="small", help="Prima dei costi"),
+        "Rendimento": st.column_config.NumberColumn(format="%+.1f%%", width="small", help="Prima dei costi"),
         "Mercato": st.column_config.NumberColumn(format="%+.1f%%", width="small"),
         ultima: st.column_config.TextColumn(width="small"),
     })

@@ -7,8 +7,9 @@ pytest.importorskip("streamlit")
 
 from streamlit.testing.v1 import AppTest
 
-from utils import data, notifiche, scoring, storage
+from utils import data, notifiche, scoring, seguiti, storage
 from utils.config import TICKER_MAP, pulisci_ticker, settore_standard, valuta
+from utils.price_targets import ScaleOutPlan
 
 class Foglio:
     """Il minimo di un foglio gspread: righe numerate da 1, intestazione compresa."""
@@ -28,6 +29,9 @@ class Foglio:
 
     def append_row(self, r):
         self.righe.append(r)
+
+    def append_rows(self, righe):
+        self.righe.extend(righe)
 
 
 def test_elimina_solo_il_ticker_scelto(monkeypatch):
@@ -96,15 +100,16 @@ def test_paper_trading_in_euro(monkeypatch):
     monkeypatch.setattr(storage, "gdrive_available", lambda: True)
     monkeypatch.setattr(data, "cambi_in_euro", lambda: {"€": 1.0, "$": 0.5, "p ": 0.01})
     # Ultima riga senza prezzo per KO: borsa chiusa quel giorno.
-    prezzi = pd.DataFrame({("Close", "KO"): [60.0, np.nan], ("Close", "ENI.MI"): [1.0, 2.0]})
+    prezzi = pd.DataFrame({("Close", "KO"): [60.0, np.nan], ("Close", "ENI.MI"): [1.0, 2.0]},
+                          index=pd.to_datetime(["2026-01-05", "2026-01-06"]))
     monkeypatch.setattr(data.yf, "download", lambda *a, **k: prezzi)
-    pagina = pathlib.Path(__file__).resolve().parent.parent / "pages" / "paper_trading.py"
+    pagina = pathlib.Path(__file__).resolve().parent.parent / "pagine" / "portafoglio.py"
     a = AppTest.from_file(str(pagina), default_timeout=30).run()
     assert not a.exception
     metriche = {m.label: m.value for m in a.metric}
     # KO: 10 x 10 $ x 0,5 = 50 €; Shell: 10 x 1000 pence x 0,01 = 100 €
-    assert metriche["P&L Totale"] == "€+150.00"
-    assert a.dataframe[0].value["P&L %"].iloc[0] == pytest.approx(20)
+    assert metriche["Guadagno totale"] == "+150,00 €"
+    assert a.dataframe[0].value["Guadagno %"].iloc[0] == pytest.approx(20)
 
 
 def test_nomi_della_qualita_dati(monkeypatch):
@@ -152,3 +157,47 @@ def test_riprova_chi_resta_vuoto_e_ricorda_solo_le_risposte(monkeypatch):
     data.fetch_watchlist_all(["OK1", "MAI"])
     assert chiamate.count("OK1") == 1 and chiamate.count("MAI") == 6
     data._info_in_memoria.clear()
+
+
+@pytest.fixture
+def lista_su_google(monkeypatch):
+    """Seguiti con un foglio finto. `rotto["si"]` simula Google che non risponde."""
+    foglio, rotto = Foglio([["ticker", "data"], ["AAPL", "2026-01-01"], ["KO", "2026-01-02"]]), {"si": False}
+    stato = {}
+    monkeypatch.setattr(seguiti.st, "session_state", stato)
+    monkeypatch.setattr(seguiti, "gdrive_available", lambda: True)
+    monkeypatch.setattr(seguiti, "apri_foglio", lambda *a: None if rotto["si"] else foglio)
+    return foglio, rotto, stato
+
+
+def test_seguiti_salvati(lista_su_google):
+    foglio, _, stato = lista_su_google
+    seguiti.carica()
+    assert seguiti.elenco() == ["AAPL", "KO"]
+    assert seguiti.aggiungi(["eni.mi", "KO"]) == ["ENI.MI"]
+    seguiti.togli(["AAPL"])
+    assert [r[0] for r in foglio.righe] == ["ticker", "KO", "ENI.MI"]
+    assert seguiti.elenco() == ["KO", "ENI.MI"] and stato["seguiti_stato"] == "salvata"
+
+
+def test_seguiti_se_google_non_risponde_non_si_perde_niente(lista_su_google):
+    foglio, rotto, stato = lista_su_google
+    rotto["si"] = True
+    seguiti.carica()
+    seguiti.aggiungi(["MSFT"])
+    assert stato["seguiti_stato"] == "errore" and seguiti.elenco() == ["MSFT"]
+    assert len(foglio.righe) == 3   # il foglio non è stato toccato
+    rotto["si"] = False
+    seguiti.riprova()
+    assert seguiti.elenco() == ["AAPL", "KO", "MSFT"] and stato["seguiti_stato"] == "salvata"
+
+
+def test_google_che_non_risponde_non_e_una_storia_vuota(monkeypatch):
+    monkeypatch.setattr(storage, "_get_sheet", lambda: None)
+    with pytest.raises(storage.GoogleNonRisponde):
+        storage.load_preferiti()
+
+
+def test_terza_tappa_di_vendita():
+    p = ScaleOutPlan("KO", 10, 100, 11, 12, 13, 0.5, 0.5, 0.4)
+    assert (p.qty1, p.qty2, p.qty3) == (50, 25, 10)

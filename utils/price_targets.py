@@ -88,7 +88,8 @@ class ScaleOutPlan:
     @property
     def qty3(self) -> int:
         """Quantità rimanente da vendere al target 3."""
-        return max(0, self.quantita_totale - self.qty1 - self.qty2)
+        rimasto = self.quantita_totale - self.qty1 - self.qty2
+        return max(0, round(rimasto * self.pct3))
 
     @property
     def profitto_atteso_t1(self) -> float:
@@ -142,6 +143,9 @@ def calc_livelli_prezzo(
         info = tkr.info
     except Exception:
         return None
+
+    if settore == "N/A":
+        settore = info.get("sector") or settore
 
     prezzo = float(hist["Close"].iloc[-1])
     if prezzo <= 0:

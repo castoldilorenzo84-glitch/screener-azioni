@@ -1,15 +1,16 @@
 """
-Universe — Fase 1: Esplorazione larga del mercato
-Dropdown Borsa → Indice → Scarica dati → Tabella colorata → Selezione tickers per Watchlist
+indice.py — Cerca per indice: scarica un indice intero, colora i titoli e porta i migliori nei Seguiti
+Borsa → Indice → Scarica → Tabella → Seguiti
 """
 
 import streamlit as st
 import pandas as pd
 import numpy as np
 import time
-from utils.config import MERCATI, LABEL_RATING, settore_standard
+from utils.config import MERCATI, settore_standard
 from utils.data import get_tickers_for_index, fetch_universe_data, senza_fondamentali
 from utils.scoring import apply_universe_ratings, select_auto_top_n, compute_universe_score
+from viste.comuni import segui
 from utils.settori import get_sector_momentum, build_sector_table, sector_status_label, sector_bonus
 
 
@@ -32,17 +33,17 @@ def _color_row(row):
     return [f"background-color: {bg}" for _ in row]
 
 def _badge(rating: str) -> str:
-    labels = {"verde": "🟢 Verde", "giallo": "🟡 Giallo", "rosso": "🔴 Rosso"}
+    labels = {"verde": "🟢", "giallo": "🟡", "rosso": "🔴"}
     return labels.get(rating, "—")
 
 
 # ─── pagina principale ───────────────────────────────────────────────────────
 
-st.title("🌍 Universe — Esplorazione Mercato")
-st.caption("Scegli borsa e indice, scarica i dati, seleziona i candidati da portare in Watchlist.")
+st.title("Cerca per indice")
+st.caption("Scegli un indice, scaricalo e aggiungi ai Seguiti i titoli che ti interessano.")
 
 # ── Pannello Momentum Settoriale ─────────────────────────────────────────────
-with st.expander("📡 Momentum Settoriale (aggiornato ogni 4 ore)", expanded=False):
+with st.expander("Quali settori stanno andando meglio", expanded=False):
     with st.spinner("Caricamento momentum settori..."):
         sector_mom = get_sector_momentum()
 
@@ -66,12 +67,12 @@ with st.expander("📡 Momentum Settoriale (aggiornato ogni 4 ore)", expanded=Fa
             width="stretch",
             hide_index=True,
             column_config={
-                "Ret 3M":     st.column_config.NumberColumn("Ret 3M", format="%.1f%%"),
-                "Vs S&P 500": st.column_config.NumberColumn("Vs S&P", format="%.1f%%"),
-                "Ret 6M":     st.column_config.NumberColumn("Ret 6M", format="%.1f%%"),
+                "Ret 3M":     st.column_config.NumberColumn("3 mesi", format="%.1f%%"),
+                "Vs S&P 500": st.column_config.NumberColumn("Contro il mercato", format="%.1f%%"),
+                "Ret 6M":     st.column_config.NumberColumn("6 mesi", format="%.1f%%"),
             }
         )
-        st.caption("💡 Il momentum settoriale viene applicato come bonus/malus (+10%/-10%) allo score Universe.")
+        st.caption("I settori forti spostano un po' più in alto i loro titoli nella tabella, quelli deboli più in basso.")
     else:
         st.info("Dati settoriali non disponibili. Controlla la connessione.")
 
@@ -80,7 +81,7 @@ col1, col2, col3 = st.columns([2, 2, 1])
 
 with col1:
     borsa = st.selectbox(
-        "🏦 Borsa / Paese",
+        "Paese",
         options=list(MERCATI.keys()),
         key="sel_borsa",
     )
@@ -88,7 +89,7 @@ with col1:
 with col2:
     indici_disponibili = MERCATI[borsa]["indici"]
     indice = st.selectbox(
-        "📊 Indice azionario",
+        "Indice",
         options=indici_disponibili,
         key="sel_indice",
     )
@@ -96,25 +97,24 @@ with col2:
 with col3:
     st.write("")
     st.write("")
-    carica_btn = st.button("⬇️ Scarica dati", type="primary", width="stretch")
+    carica_btn = st.button("Scarica i dati", type="primary", width="stretch")
 
 # ── Legenda ──────────────────────────────────────────────────────────────────
-with st.expander("ℹ️ Legenda pre-filtro", expanded=False):
+with st.expander("Cosa vogliono dire i colori", expanded=False):
     lcol1, lcol2, lcol3 = st.columns(3)
     with lcol1:
-        st.success("**🟢 Verde** — Opportunità\n\nP/E 5–35 · ROE > 8% · D/E < 1.5 · Momentum 6M positivo · MktCap > $2B")
+        st.success("**🟢 Verde** — Opportunità\n\nAlmeno 3 di questi: prezzo/utili fra 5 e 35 · redditività (ROE) sopra 8% · debito/capitale sotto 1,5 · in salita da 6 mesi · vale più di 2 miliardi")
     with lcol2:
-        st.warning("**🟡 Giallo** — Da valutare\n\nCriteri parzialmente soddisfatti. Richiede analisi aggiuntiva.")
+        st.warning("**🟡 Giallo** — Da valutare\n\nMeno di 3 criteri su 5, o dati mancanti.")
     with lcol3:
-        st.error("**🔴 Rosso** — Segnali negativi\n\nP/E negativo/> 60 · ROE < 0 · D/E > 3 · Crollo 12M > 30%")
+        st.error("**🔴 Rosso** — Segnali negativi\n\nNe basta uno: in perdita o prezzo/utili sopra 60 · redditività negativa · debito/capitale sopra 3 · sceso più del 30% in un anno")
 
 # ── Caricamento dati ─────────────────────────────────────────────────────────
 if carica_btn:
     st.session_state["universe_data"] = None
-    st.session_state["universe_selection"] = []
 
     with st.spinner(f"Caricamento {indice} in corso..."):
-        prog = st.progress(0, text="Recupero lista ticker...")
+        prog = st.progress(0, text="Leggo l'elenco dei titoli...")
 
         def update_prog(pct, msg):
             prog.progress(pct, text=msg)
@@ -122,10 +122,10 @@ if carica_btn:
         # 1. Lista ticker
         tickers_df = get_tickers_for_index(indice)
         if tickers_df.empty:
-            st.error("Impossibile recuperare la lista dei ticker. Verifica la connessione.")
+            st.error("Non riesco a leggere l'elenco dei titoli. Riprova fra qualche minuto.")
             st.stop()
 
-        update_prog(0.05, f"Trovati {len(tickers_df)} ticker. Download prezzi storici...")
+        update_prog(0.05, f"Trovati {len(tickers_df)} titoli. Scarico i prezzi...")
 
         # 2. Fetch dati completi
         df = fetch_universe_data(tickers_df, progress_cb=update_prog)
@@ -155,16 +155,16 @@ if carica_btn:
         time.sleep(0.3)
         prog.empty()
 
-    st.session_state["universe_data"] = df
+    st.session_state["universe_data"], st.session_state["universe_indice"] = df, indice
     total = len(df)
     verdi  = (df["rating"] == "verde").sum()
     gialli = (df["rating"] == "giallo").sum()
     rossi  = (df["rating"] == "rosso").sum()
-    st.success(f"✅ **{total} ticker caricati** — 🟢 {verdi} Verdi  🟡 {gialli} Gialli  🔴 {rossi} Rossi")
+    st.success(f"✅ **{total} titoli scaricati** — 🟢 {verdi} Verdi  🟡 {gialli} Gialli  🔴 {rossi} Rossi")
 
     mancanti = senza_fondamentali(df)
     if mancanti > 0.2 * total:
-        st.warning(f"⚠️ Per {mancanti} titoli su {total} la fonte non ha dato i fondamentali: "
+        st.warning(f"⚠️ Per {mancanti} titoli su {total} mancano i bilanci: "
                    "il loro colore si basa quasi solo sui prezzi. Riprova più tardi.")
 
 # ── Tabella Universe ─────────────────────────────────────────────────────────
@@ -176,25 +176,25 @@ if df is not None and not df.empty:
     frow1, frow2, frow3, frow4 = st.columns([1, 1, 1, 1])
     with frow1:
         filter_rating = st.multiselect(
-            "Filtra rating",
+            "Colore",
             options=["🟢 Verde", "🟡 Giallo", "🔴 Rosso"],
             default=["🟢 Verde", "🟡 Giallo"],
             key="filter_rating",
         )
     with frow2:
         filter_settore = st.multiselect(
-            "Filtra settore",
+            "Settore",
             options=sorted(df["settore"].dropna().unique().tolist()),
-            key="filter_settore",
+            key="filter_settore", placeholder="Tutti",
         )
     with frow3:
         filter_mktcap = st.slider(
-            "MktCap min (M)",
+            "Dimensione minima (milioni)",
             min_value=0, max_value=50000, value=0, step=500,
             key="filter_mktcap",
         )
     with frow4:
-        search_ticker = st.text_input("🔍 Cerca ticker", key="search_ticker").upper().strip()
+        search_ticker = st.text_input("Nome o sigla", key="search_ticker").upper().strip()
 
     # Applica filtri
     display_df = df.copy()
@@ -212,7 +212,7 @@ if df is not None and not df.empty:
             display_df["nome"].str.upper().str.contains(search_ticker, na=False)
         ]
 
-    st.caption(f"Visualizzati **{len(display_df)}** di {len(df)} ticker")
+    st.caption(f"{st.session_state.get('universe_indice', '')}: **{len(display_df)}** titoli su {len(df)}, dal migliore al peggiore")
 
     # Checkbox selezione manuale
     display_df = display_df.copy()
@@ -220,27 +220,26 @@ if df is not None and not df.empty:
 
     # Prepara colonne formattate per display
     display_df["Rating"] = display_df["rating"].map(_badge)
-    show_cols = ["✅ Seleziona", "ticker", "nome", "settore", "settore_status",
-                 "mktcap_M", "prezzo", "ret_6m", "ret_12m",
-                 "vol_ann", "pe", "roe", "de_ratio", "Rating"]
+    show_cols = ["✅ Seleziona", "nome", "Rating", "ret_12m", "ticker", "settore", "settore_status",
+                 "mktcap_M", "prezzo", "ret_6m", "vol_ann", "pe", "roe", "de_ratio"]
     # Rimuovi settore_status se non esiste
     show_cols = [c for c in show_cols if c in display_df.columns or c in ["✅ Seleziona", "Rating"]]
 
     col_config = {
         "✅ Seleziona":   st.column_config.CheckboxColumn("✅", width="small"),
-        "ticker":         st.column_config.TextColumn("Ticker", width="small"),
-        "nome":           st.column_config.TextColumn("Nome", width="medium"),
+        "ticker":         st.column_config.TextColumn("Sigla", width="small"),
+        "nome":           st.column_config.TextColumn("Titolo", width="small"),
         "settore":        st.column_config.TextColumn("Settore", width="medium"),
-        "settore_status": st.column_config.TextColumn("Trend Settore", width="small"),
-        "mktcap_M":       st.column_config.NumberColumn("MktCap (M)", format="%,.0f", width="small"),
+        "settore_status": st.column_config.TextColumn("Settore ora", width="small"),
+        "mktcap_M":       st.column_config.NumberColumn("Dimensione (milioni)", format="%,.0f", width="small"),
         "prezzo":         st.column_config.NumberColumn("Prezzo", format="%.2f", width="small"),
-        "ret_6m":         st.column_config.NumberColumn("Ret 6M", format="%.1f%%", width="small"),
-        "ret_12m":        st.column_config.NumberColumn("Ret 12M", format="%.1f%%", width="small"),
-        "vol_ann":        st.column_config.NumberColumn("Vol Ann", format="%.1f%%", width="small"),
-        "pe":             st.column_config.NumberColumn("P/E", format="%.1f", width="small"),
-        "roe":            st.column_config.NumberColumn("ROE", format="%.1f%%", width="small"),
-        "de_ratio":       st.column_config.NumberColumn("D/E", format="%.2f", width="small"),
-        "Rating":         st.column_config.TextColumn("Rating", width="small"),
+        "ret_6m":         st.column_config.NumberColumn("6 mesi", format="%+.1f%%", width="small"),
+        "ret_12m":        st.column_config.NumberColumn("1 anno", format="%+.0f%%", width="small"),
+        "vol_ann":        st.column_config.NumberColumn("Oscillazione", format="%.1f%%", width="small"),
+        "pe":             st.column_config.NumberColumn("Prezzo/utili", format="%.1f", width="small"),
+        "roe":            st.column_config.NumberColumn("Redditività (ROE)", format="%.1f%%", width="small"),
+        "de_ratio":       st.column_config.NumberColumn("Debito/capitale", format="%.2f", width="small"),
+        "Rating":         st.column_config.TextColumn("Colore", width="small"),
     }
 
     # Percentuali: converti per display
@@ -258,20 +257,19 @@ if df is not None and not df.empty:
     )
 
     # ── Pulsanti di selezione ────────────────────────────────────────────────
-    st.divider()
-    st.subheader("📤 Trasferisci in Watchlist")
+    st.subheader("Aggiungi ai Seguiti")
 
     btn_col1, btn_col2, btn_col3 = st.columns([2, 2, 3])
 
     with btn_col1:
         n_auto = st.number_input(
-            "Max ticket selezione auto",
+            "Quanti dei migliori",
             min_value=5, max_value=50, value=20, step=5,
             key="n_auto",
-            help="Limite consigliato: 20 per rispettare le 250 chiamate/giorno FMP"
+            help="Meglio non più di 20: i bilanci gratuiti hanno un limite giornaliero"
         )
         btn_auto = st.button(
-            "🤖 Selezione Automatica (Top N)",
+            "Aggiungi i migliori",
             type="primary",
             width="stretch",
             help="Seleziona i migliori N: prima tutte le verdi, poi le gialle per score",
@@ -280,7 +278,7 @@ if df is not None and not df.empty:
     with btn_col2:
         st.write("")
         btn_manuale = st.button(
-            "☑️ Trasferisci Selezionati",
+            "Aggiungi quelli spuntati",
             width="stretch",
             help="Trasferisci i ticker che hai flaggato manualmente con la checkbox",
         )
@@ -288,57 +286,41 @@ if df is not None and not df.empty:
     with btn_col3:
         current_wl = st.session_state.get("watchlist_tickers", [])
         if current_wl:
-            st.info(f"📋 Watchlist attuale: **{len(current_wl)} ticker** — {', '.join(current_wl[:8])}{'...' if len(current_wl) > 8 else ''}")
+            st.page_link("pagine/seguiti.py", label=f"Segui già {len(current_wl)} titoli: vai ai Seguiti", icon="⭐")
         else:
-            st.info("📋 Watchlist vuota. Aggiungi ticker con i pulsanti a sinistra.")
+            st.caption("Non segui ancora nessun titolo.")
 
     # ── Azione: selezione automatica ─────────────────────────────────────────
     if btn_auto:
         auto_tickers = select_auto_top_n(df, n=int(n_auto))
-        existing = st.session_state["watchlist_tickers"]
-        new_tickers = [t for t in auto_tickers if t not in existing]
-        st.session_state["watchlist_tickers"] = existing + new_tickers
-        st.session_state["watchlist_data"] = None  # forza refresh
-        st.success(f"✅ **{len(auto_tickers)} ticker** aggiunti alla Watchlist ({len(new_tickers)} nuovi).")
+        segui(auto_tickers)
         st.rerun()
 
     # ── Azione: selezione manuale ─────────────────────────────────────────────
     if btn_manuale:
         selected_rows = edited[edited["✅ Seleziona"] == True]
         if selected_rows.empty:
-            st.warning("Nessun ticker selezionato. Usa le checkbox nella tabella.")
+            st.warning("Spunta prima qualche titolo nella tabella.")
         else:
             selected_tickers = selected_rows["ticker"].tolist()
-            existing = st.session_state["watchlist_tickers"]
-            new_tickers = [t for t in selected_tickers if t not in existing]
-            st.session_state["watchlist_tickers"] = existing + new_tickers
-            st.session_state["watchlist_data"] = None
-            st.success(f"✅ **{len(selected_tickers)} ticker** trasferiti ({len(new_tickers)} nuovi).")
+            segui(selected_tickers)
             st.rerun()
 
     # ── Mini statistiche ─────────────────────────────────────────────────────
-    with st.expander("📊 Statistiche indice", expanded=False):
+    with st.expander("Numeri dell'indice", expanded=False):
         s1, s2, s3, s4, s5 = st.columns(5)
         with s1:
-            st.metric("Ticker totali", len(df))
+            st.metric("Titoli", len(df))
         with s2:
-            st.metric("🟢 Verde", (df["rating"] == "verde").sum())
+            st.metric("🟢 Verdi", (df["rating"] == "verde").sum())
         with s3:
-            st.metric("🟡 Giallo", (df["rating"] == "giallo").sum())
+            st.metric("🟡 Gialli", (df["rating"] == "giallo").sum())
         with s4:
-            st.metric("🔴 Rosso", (df["rating"] == "rosso").sum())
+            st.metric("🔴 Rossi", (df["rating"] == "rosso").sum())
         with s5:
             avg_ret = df["ret_12m"].mean()
-            st.metric("Ret 12M medio", f"{avg_ret*100:+.1f}%" if pd.notna(avg_ret) else "—")
+            st.metric("Media a 1 anno", f"{avg_ret*100:+.1f}%" if pd.notna(avg_ret) else "—")
 
 else:
     # Placeholder prima del caricamento
-    st.info("👆 Seleziona una borsa e un indice, poi premi **Scarica dati** per iniziare.")
-    st.markdown("""
-    **Come funziona Universe:**
-    1. Scegli la borsa e l'indice di riferimento
-    2. Premi **Scarica dati** — l'app recupera i dati di tutto l'indice
-    3. Ogni azione viene colorata 🟢🟡🔴 in base ai criteri di pre-filtro
-    4. Usa **Selezione Automatica** per mandare i migliori 20 in Watchlist
-    5. Oppure usa le checkbox per selezionare manualmente
-    """)
+    st.info("Scegli un indice e premi **Scarica i dati**. Per un indice grande come S&P 500 può servire qualche minuto.")

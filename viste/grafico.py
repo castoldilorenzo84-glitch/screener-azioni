@@ -1,47 +1,35 @@
 """
-Storico Prezzi — Grafico interattivo 1-2 anni per ticker selezionato
+grafico.py — La storia dei prezzi di un titolo, con medie, forza e volumi.
 """
 
-import streamlit as st
-import pandas as pd
 import numpy as np
+import pandas as pd
 import plotly.graph_objects as go
-from utils.config import pulisci_ticker, valuta
+import streamlit as st
+
 from utils.data import fetch_price_history
+from viste.comuni import pct, scelta, soldi
+
+PERIODI = {"6mo": ("6 mesi", pd.DateOffset(months=6)), "1y": ("1 anno", pd.DateOffset(years=1)),
+           "2y": ("2 anni", pd.DateOffset(years=2)), "5y": ("5 anni", pd.DateOffset(years=5))}
+PRIMA = {"6mo": "2y", "1y": "2y", "2y": "5y", "5y": "10y"}   # quanto scaricare per avere già la media a 200
 
 
-st.title("📈 Storico Prezzi")
-
-# ── Selezione ticker ─────────────────────────────────────────────────────────
-wl = st.session_state.get("watchlist_tickers", [])
-
-col1, col2, col3 = st.columns([2, 2, 1])
-with col1:
-    if wl:
-        ticker_sel = st.selectbox("Ticker", options=wl, key="storico_ticker")
-    else:
-        ticker_sel = pulisci_ticker(st.text_input("Ticker (es. AAPL)", key="storico_ticker_free"))
-with col2:
-    period = st.selectbox("Periodo", options=["6mo", "1y", "2y", "5y"], index=1, key="storico_period")
-with col3:
-    st.write("")
-    st.write("")
-    btn_load = st.button("📊 Carica", type="primary", width="stretch")
-
-if not ticker_sel:
-    st.info("Inserisci o seleziona un ticker per visualizzare lo storico.")
-    st.stop()
-
-simbolo = valuta(ticker_sel)
-
-# ── Caricamento ──────────────────────────────────────────────────────────────
-if btn_load or ticker_sel:
-    with st.spinner(f"Caricamento storico {ticker_sel}..."):
-        df = fetch_price_history(ticker_sel, period=period)
+def mostra(ticker):
+    st.session_state.setdefault("periodo", "1y")
+    period = scelta("Periodo", PERIODI, "periodo", lambda p: PERIODI[p][0])
+    with st.spinner(f"Caricamento storico {ticker}..."):
+        df = fetch_price_history(ticker, period=PRIMA[period])
 
     if df is None or df.empty:
-        st.error(f"Nessun dato storico trovato per {ticker_sel}.")
-        st.stop()
+        st.error(f"Yahoo non dà la storia dei prezzi di {ticker}. Riprova fra qualche minuto.")
+        return
+
+    # Le medie si calcolano su una storia più lunga, poi si mostra solo il periodo scelto.
+    for giorni in (20, 50, 200):
+        df[f"ma{giorni}"] = df["close"].rolling(giorni).mean()
+    inizio = df["date"].max() - PERIODI[period][1]
+    tutto, df = df, df[df["date"] >= inizio].reset_index(drop=True)
 
     # ── Metriche riassunto ────────────────────────────────────────────────────
     latest  = df["close"].iloc[-1]
@@ -53,18 +41,19 @@ if btn_load or ticker_sel:
     dd      = (latest / max_p - 1) * 100
 
     m1, m2, m3, m4, m5 = st.columns(5)
-    m1.metric("Prezzo attuale", f"{simbolo}{latest:,.2f}")
-    m2.metric(f"Performance ({period})", f"{perf:+.1f}%", delta=f"{perf:+.1f}%")
-    m3.metric("Volatilità annua", f"{vol_ann:.1f}%")
-    m4.metric("Massimo periodo", f"{simbolo}{max_p:,.2f}")
-    m5.metric("Dal massimo", f"{dd:.1f}%", delta=f"{dd:.1f}%")
+    m2.metric("Andamento nel periodo", pct(perf / 100, True, 1))
+    m3.metric("Oscillazione annua", pct(vol_ann / 100), help="Quanto si muove il prezzo in un anno normale")
+    m4.metric("Massimo", soldi(max_p, ticker))
+    m1.metric("Minimo", soldi(min_p, ticker))
+    m5.metric("Distanza dal massimo", pct(dd / 100, decimali=1))
 
     # ── Opzioni overlay ───────────────────────────────────────────────────────
-    ov_col1, ov_col2, ov_col3, ov_col4 = st.columns(4)
-    show_ma50  = ov_col1.toggle("MA 50",  value=True,  key="ov_ma50")
-    show_ma200 = ov_col2.toggle("MA 200", value=True,  key="ov_ma200")
-    show_ma20  = ov_col3.toggle("MA 20",  value=False, key="ov_ma20")
-    show_rsi   = ov_col4.toggle("RSI 14", value=False, key="ov_rsi")
+    medie = st.container(horizontal=True)
+    show_ma50  = medie.toggle("Media 50 giorni",  value=True,  key="ov_ma50")
+    show_ma200 = medie.toggle("Media 200 giorni", value=True,  key="ov_ma200")
+    show_ma20  = medie.toggle("Media 20 giorni",  value=False, key="ov_ma20")
+    show_rsi   = medie.toggle("Forza (RSI)", value=False,
+                                help="Sopra 70 il titolo è salito molto in fretta, sotto 30 è sceso molto in fretta", key="ov_rsi")
 
     # ── Calcolo RSI ───────────────────────────────────────────────────────────
     def calc_rsi(series: pd.Series, period: int = 14) -> pd.Series:
@@ -76,7 +65,7 @@ if btn_load or ticker_sel:
         rs     = avg_g / avg_l.replace(0, np.nan)
         return 100 - (100 / (1 + rs))
 
-    rsi = calc_rsi(df["close"]) if show_rsi else None
+    rsi = calc_rsi(tutto["close"])[tutto["date"] >= inizio].reset_index(drop=True) if show_rsi else None
 
     # ── Grafico candele ───────────────────────────────────────────────────────
     # Layout con subplot RSI se attivo
@@ -101,30 +90,27 @@ if btn_load or ticker_sel:
             high=df["high"],
             low=df["low"],
             close=df["close"],
-            name=ticker_sel,
+            name=ticker,
             increasing_line_color="#2d7a2d",
             decreasing_line_color="#c0392b",
         ), row=1, col=1)
     else:
         fig.add_trace(go.Scatter(
             x=df["date"], y=df["close"],
-            name=ticker_sel,
+            name=ticker,
             line=dict(color="#1a5276", width=2),
         ), row=1, col=1)
 
     # Medie mobili
-    df["ma20"]  = df["close"].rolling(20).mean()
-    df["ma50"]  = df["close"].rolling(50).mean()
-    df["ma200"] = df["close"].rolling(200).mean()
 
     if show_ma20:
-        fig.add_trace(go.Scatter(x=df["date"], y=df["ma20"],  name="MA 20",
+        fig.add_trace(go.Scatter(x=df["date"], y=df["ma20"],  name="Media 20",
                                  line=dict(color="#f39c12", width=1, dash="dot")), row=1, col=1)
     if show_ma50:
-        fig.add_trace(go.Scatter(x=df["date"], y=df["ma50"],  name="MA 50",
+        fig.add_trace(go.Scatter(x=df["date"], y=df["ma50"],  name="Media 50",
                                  line=dict(color="#2980b9", width=1.5)), row=1, col=1)
     if show_ma200:
-        fig.add_trace(go.Scatter(x=df["date"], y=df["ma200"], name="MA 200",
+        fig.add_trace(go.Scatter(x=df["date"], y=df["ma200"], name="Media 200",
                                  line=dict(color="#8e44ad", width=1.5, dash="dash")), row=1, col=1)
 
     # RSI subplot
@@ -143,22 +129,21 @@ if btn_load or ticker_sel:
         rsi_now = rsi.dropna().iloc[-1] if rsi.dropna().shape[0] > 0 else None
         if rsi_now:
             if rsi_now > 70:
-                st.warning(f"⚠️ RSI attuale: **{rsi_now:.1f}** — zona ipercomprato. Potenziale inversione.")
+                st.warning(f"RSI: **{rsi_now:.1f}** — è salito molto in fretta.")
             elif rsi_now < 30:
-                st.success(f"✅ RSI attuale: **{rsi_now:.1f}** — zona ipervenduto. Potenziale rimbalzo.")
+                st.info(f"RSI: **{rsi_now:.1f}** — è sceso molto in fretta.")
             else:
-                st.info(f"ℹ️ RSI attuale: **{rsi_now:.1f}** — zona neutrale.")
+                st.info(f"RSI: **{rsi_now:.1f}** — nella norma.")
 
     fig.update_layout(
-        title=f"{ticker_sel} — {period}",
-        xaxis_rangeslider_visible=False,
+        xaxis_rangeslider_visible=False, dragmode=False,
         height=480 if not show_rsi else 580,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="#f9f9f9",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
-        margin=dict(l=10, r=10, t=60, b=10),
+        margin=dict(l=10, r=10, t=30, b=10),
     )
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False, "scrollZoom": False})
 
     # ── Volume ────────────────────────────────────────────────────────────────
     if "volume" in df.columns and df["volume"].notna().any():
@@ -181,7 +166,7 @@ if btn_load or ticker_sel:
         st.plotly_chart(fig_vol, width="stretch")
 
     # ── Rendimenti mensili ────────────────────────────────────────────────────
-    with st.expander("📅 Rendimenti mensili", expanded=False):
+    with st.expander("Rendimento mese per mese", expanded=False):
         df_m = df.set_index("date")["close"].resample("ME").last().pct_change().dropna() * 100
         df_m.name = "ret_%"
         df_m = df_m.reset_index()

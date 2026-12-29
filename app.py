@@ -11,12 +11,12 @@ import streamlit as st
 st.set_page_config(
     page_title="Screener Azioni",
     page_icon="📊",
-    layout="wide",
-    initial_sidebar_state="expanded",
+    layout="centered",
+    initial_sidebar_state="collapsed",
     menu_items={
         "Get Help": None,
         "Report a bug": None,
-        "About": "Screener Azioni USA & Europa — Ricerca diamanti grezzi",
+        "About": "Screener Azioni USA & Europa — Titoli da studiare, 1-3 mesi",
     },
 )
 
@@ -30,89 +30,92 @@ def _codice_caricato() -> dict:
 def _ricarica_se_cambiato() -> None:
     """
     Dopo una pubblicazione Streamlit rilegge le pagine ma può tenere in memoria i vecchi moduli
-    di utils/ e motore/, e gli import falliscono. Se i file sono cambiati, li fa rileggere.
+    di utils/, motore/ e viste/, e gli import falliscono. Se i file sono cambiati, li fa rileggere.
     """
     radice = Path(__file__).resolve().parent
-    file = sorted(f for c in ("utils", "motore") for f in (radice / c).glob("*.py"))
+    file = sorted(f for c in ("utils", "motore", "viste") for f in (radice / c).glob("*.py"))
     impronta = [(f.name, f.stat().st_mtime_ns, f.stat().st_size) for f in file]
     caricato = _codice_caricato()
     if caricato.get("impronta") != impronta:
         for nome in list(sys.modules):
-            if nome.split(".")[0] in ("utils", "motore"):
+            if nome.split(".")[0] in ("utils", "motore", "viste"):
                 sys.modules.pop(nome, None)
         caricato["impronta"] = impronta
 
 
 _ricarica_se_cambiato()
 
-# ── CSS globale per mobile + stile ──────────────────────
+from utils import seguiti  # noqa: E402  (dopo la rilettura dei moduli)
+
+# ── Stile ────────────────────────────────────────────────
 st.markdown("""
 <style>
-/* Font base */
-html, body, [class*="css"] { font-family: 'Segoe UI', sans-serif; }
-
-/* Sidebar più stretta su desktop */
-[data-testid="stSidebar"] { min-width: 220px; max-width: 260px; }
-
-/* Tabelle scrollabili su mobile */
-[data-testid="stDataFrame"] { overflow-x: auto !important; }
-
-/* Bottoni primari */
-.stButton > button {
-    border-radius: 8px;
-    font-weight: 600;
-    padding: 0.4rem 1.2rem;
-}
-
-/* Metriche più compatte */
-[data-testid="metric-container"] {
-    background: #f0f2f6;
-    border-radius: 8px;
-    padding: 0.5rem !important;
-}
-
-/* Colori tier badge */
-.tier-alta  { background:#C6EFCE; color:#276221; padding:2px 8px; border-radius:12px; font-weight:700; }
-.tier-media { background:#FFEB9C; color:#7D5A00; padding:2px 8px; border-radius:12px; font-weight:700; }
-.tier-bassa { background:#FFC7CE; color:#9C0006; padding:2px 8px; border-radius:12px; font-weight:700; }
-
-/* Nasconde footer Streamlit */
+[data-testid="stMainBlockContainer"] { padding-top: 3.5rem; padding-bottom: 4rem; }
+[data-testid="stHeading"] h1 { font-size: 1.7rem; padding: .2rem 0 .4rem; }
+[data-testid="stHeading"] h2 { font-size: 1.35rem; }
+[data-testid="stHeading"] h3 { font-size: 1.15rem; padding: .4rem 0; }
+[data-testid="stMetricValue"] { font-size: 1.35rem; }
 footer { visibility: hidden; }
+
+/* Barra delle pagine: sempre in vista, cinque voci uguali */
+.st-key-barra { position: sticky; top: 3rem; z-index: 100; background: var(--st-background-color, #fff);
+    border-bottom: 1px solid rgba(128,128,128,.3); padding: .3rem 0; }
+.st-key-barra [data-testid="stHorizontalBlock"], .st-key-barra { flex-wrap: nowrap; gap: .15rem; }
+.st-key-barra [data-testid="stElementContainer"], .st-key-barra [data-testid="stPageLink"] { flex: 1 1 0; min-width: 0; width: 100%; }
+.st-key-barra a { flex-direction: column; justify-content: center; gap: 0; padding: .3rem 0; min-height: 48px; }
+.st-key-barra a p { font-size: .72rem; white-space: nowrap; }
+
+/* Elenchi di titoli: righe larghe, facili da toccare */
+[class*="st-key-righe"] { gap: .4rem; }
+[class*="st-key-righe"] button { justify-content: flex-start; min-height: 48px; text-align: left; }
+[class*="st-key-righe"] button > div { justify-content: flex-start; width: 100%; }
+
+/* Sul telefono i numeri stanno a coppie invece che uno sotto l'altro */
+@media (max-width: 640px) {
+    [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] [data-testid="stMetric"]) > [data-testid="stColumn"] {
+        min-width: calc(50% - .5rem); flex: 1 1 calc(50% - .5rem); }
+}
 </style>
 """, unsafe_allow_html=True)
 
-# ── Inizializzazione session state globale ───────────────
-def _init_state():
-    defaults = {
-        "watchlist_tickers":  [],           # lista ticker in Watchlist
-        "watchlist_data":     None,         # DataFrame dati watchlist
-        "universe_data":      None,         # DataFrame Universe corrente
-        "universe_selection": [],           # ticker selezionati in Universe
-        "preferiti_df":       None,         # cache DataFrame Preferiti
-        "last_update":        None,
-    }
-    for key, val in defaults.items():
-        if key not in st.session_state:
-            st.session_state[key] = val
+# ── Stato della sessione ────────────────────────────────
+st.session_state.setdefault("universe_data", None)
+st.session_state.setdefault("preferiti_df", None)
 
-_init_state()
+# ── Pagine ───────────────────────────────────────────────
+PRINCIPALI = [
+    st.Page("pagine/trova.py", title="Trova", icon=":material/search:", default=True),
+    st.Page("pagine/titolo.py", title="Titolo", icon=":material/show_chart:"),
+    st.Page("pagine/seguiti.py", title="Seguiti", icon=":material/star:"),
+    st.Page("pagine/portafoglio.py", title="Acquisti", icon=":material/account_balance_wallet:"),
+    st.Page("pagine/altro.py", title="Altro", icon=":material/menu:"),
+]
+SECONDARIE = [
+    st.Page("pagine/indice.py", title="Cerca per indice"),
+    st.Page("pagine/sottovalutati.py", title="Titoli sottovalutati"),
+    st.Page("pagine/prova.py", title="Prova automatica"),
+    st.Page("pagine/segnali.py", title="Segnali tecnici"),
+    st.Page("pagine/clima.py", title="Clima di mercato"),
+    st.Page("pagine/notifiche.py", title="Messaggi Telegram"),
+]
 
-# ── Navigazione ──────────────────────────────────────────
-pg = st.navigation([
-    st.Page("pages/universe.py",       title="🌍 Universe",          icon="🌍", default=True),
-    st.Page("pages/diamond_hunter.py", title="💎 Diamond Hunter",    icon="💎"),
-    st.Page("pages/classifica.py",     title="🥇 Classifica",        icon="🥇"),
-    st.Page("pages/scheda.py",         title="🔎 Scheda titolo",     icon="🔎"),
-    st.Page("pages/registro.py",       title="📒 Registro",          icon="📒"),
-    st.Page("pages/segnali.py",        title="📡 Segnali",           icon="📡"),
-    st.Page("pages/watchlist.py",      title="📋 Watchlist",         icon="📋"),
-    st.Page("pages/dashboard.py",      title="🏆 Dashboard",         icon="🏆"),
-    st.Page("pages/price_targets.py",  title="🎯 Price Targets",     icon="🎯"),
-    st.Page("pages/storico.py",        title="📈 Storico Prezzi",    icon="📈"),
-    st.Page("pages/dividendi.py",      title="💰 Dividendi",         icon="💰"),
-    st.Page("pages/preferiti.py",      title="⭐ Preferiti",         icon="⭐"),
-    st.Page("pages/paper_trading.py",  title="📊 Paper Trading",     icon="📊"),
-    st.Page("pages/ml_insights.py",    title="🧠 ML Insights",       icon="🧠"),
-    st.Page("pages/notifiche.py",      title="🔔 Notifiche",         icon="🔔"),
-])
+
+def _rimanda(nuova: str):
+    """Pagina vuota per un vecchio indirizzo salvato sul telefono: porta a quella nuova."""
+    def vai():
+        st.switch_page(nuova)
+    return vai
+
+
+VECCHI = {"classifica": "trova", "scheda": "titolo", "price_targets": "titolo", "storico": "titolo",
+          "dividendi": "titolo", "watchlist": "seguiti", "dashboard": "seguiti", "preferiti": "seguiti",
+          "paper_trading": "portafoglio", "diamond_hunter": "sottovalutati", "registro": "prova", "ml_insights": "clima"}
+rimandi = [st.Page(_rimanda(f"pagine/{nuova}.py"), title=nuova, url_path=vecchia) for vecchia, nuova in VECCHI.items()]
+
+pg = st.navigation(PRINCIPALI + SECONDARIE + rimandi, position="hidden")
+seguiti.carica()
+
+with st.container(horizontal=True, key="barra"):
+    for pagina in PRINCIPALI:
+        st.page_link(pagina)
 pg.run()

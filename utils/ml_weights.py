@@ -105,14 +105,14 @@ def confronta_pesi(pesi_attuali: Dict[str, float]) -> list:
     Utile per la visualizzazione in UI.
     """
     labels = {
-        "mom_6m":  "Momentum 6M",
-        "mom_12m": "Momentum 12M",
-        "roe":     "ROE",
-        "de_inv":  "D/E inverso",
-        "margin":  "Gross Margin",
-        "lowvol":  "Low Volatility",
-        "pe_inv":  "P/E inverso",
-        "div_yld": "Dividend Yield",
+        "mom_6m":  "6 mesi",
+        "mom_12m": "1 anno",
+        "roe":     "Redditività",
+        "de_inv":  "Poco debito",
+        "margin":  "Margine",
+        "lowvol":  "Calma",
+        "pe_inv":  "Prezzo/utili",
+        "div_yld": "Dividendo",
     }
     rows = []
     for k, label in labels.items():

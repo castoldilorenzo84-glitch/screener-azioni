@@ -100,7 +100,8 @@ def compute_universe_score(row: pd.Series) -> float:
 
 def select_auto_top_n(df: pd.DataFrame, n: int = 20) -> List[str]:
     df = df.copy()
-    df["__score"] = df.apply(compute_universe_score, axis=1)
+    if "__score" not in df.columns:   # la pagina lo calcola già, con il bonus di settore
+        df["__score"] = df.apply(compute_universe_score, axis=1)
     verdi  = df[df["rating"] == "verde"].sort_values("__score", ascending=False)
     gialli = df[df["rating"] == "giallo"].sort_values("__score", ascending=False)
     selected = verdi["ticker"].tolist()

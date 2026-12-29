@@ -14,15 +14,12 @@ CERCA chi è fermo ma sta per muoversi:
 
 import streamlit as st
 import pandas as pd
-import numpy as np
 import plotly.graph_objects as go
-import plotly.express as px
-import time
-import yfinance as yf
 
-from utils.config import MERCATI, TICKER_MAP
+from utils.config import MERCATI
 from utils.data import get_tickers_for_index, fetch_universe_data
-from utils.scoring import _calc_fv_quick, _calc_fv_discount, _PE_SETTORE
+from viste.comuni import nome, segui
+from utils.scoring import _calc_fv_quick, _calc_fv_discount
 
 # ── Costanti Diamond Score ────────────────────────────────────
 MKTCAP_MAX_M   = 30_000   # Focus mid cap: sotto 30B
@@ -163,79 +160,71 @@ def check_laterality(ret_6m, ret_12m, vol_ann) -> str:
 def valutazione_fv(fv_disc) -> str:
     d = _safe(fv_disc)
     if d is None:         return "⚪ N/D"
-    if d >= 0.20:         return "🟢 Sotto -20%"
-    if d >= 0.08:         return "🟡 Sotto -8%"
-    if d >= -0.08:        return "⚖️ Corretto"
-    return "🔴 Sopra"
+    if d >= 0.20:         return "🟢 Molto scontato"
+    if d >= 0.08:         return "🟡 Scontato"
+    if d >= -0.08:        return "⚪ In linea"
+    return "🔴 Caro"
 
 
 # ══════════════════════════════════════════════
 # UI
 # ══════════════════════════════════════════════
 
-st.title("💎 Diamond Hunter — Ricerca Diamanti Grezzi")
+st.title("Titoli sottovalutati")
 st.caption(
-    "Algoritmo alternativo che cerca aziende in lateralità con fondamentali solidi "
-    "e prezzo sotto il fair value — non chi sta già volando."
+    "Cerca aziende ferme in borsa, con bilanci sani e un prezzo basso rispetto agli utili. "
+    "È un filtro mai provato sul passato: usalo per scegliere cosa studiare."
 )
 
 # ── Info metodologia ──────────────────────────────────────────
-with st.expander("ℹ️ Come funziona il Diamond Score — differenze dall'Universe", expanded=False):
+with st.expander("Come è fatto il punteggio", expanded=False):
     st.markdown("""
-    **Universe classico** cerca chi sta già performando bene: premia momentum alto,
-    volatilità controllata, fondamentali solidi. Tende a trovare le stesse grandi
-    aziende già seguite da tutti gli analisti.
+    Il punteggio va da 0 a 100 circa. Conta, dal più al meno importante:
+    - **Prezzo fermo**: fra 0 e +10% in 6 mesi è l'ideale; chi è già salito molto perde punti
+    - **Sconto sul valore stimato**: prezzo basso rispetto agli utili, confrontato col settore
+    - **Bilanci sani**: buona redditività e poco debito
+    - **Prezzo che oscilla poco**
+    - **Aziende medie**: da 1 a 10 miliardi; sopra 50 miliardi perde punti
 
-    **Diamond Hunter** usa la logica opposta:
-
-    | Fattore | Universe | Diamond Hunter |
-    |---------|----------|----------------|
-    | Momentum 6M alto (+30%) | ✅ Bonus | ❌ Malus — già scoperta |
-    | Momentum 6M basso (0-10%) | ⚠️ Neutro | ✅ Bonus — lateralità |
-    | Prezzo < Fair Value | ⚠️ Lieve bonus | ✅ Bonus forte (30% peso) |
-    | Mid cap (2-15B) | ⚠️ Neutro | ✅ Bonus |
-    | Mega cap (>50B) | ✅ Bonus (liquidità) | ❌ Malus (già prezzata) |
-    | Bassa volatilità | ✅ Bonus | ✅ Bonus (compressione) |
-
-    **Diamond Score** va da 0 a 100. Sopra 50 = candidato interessante.
+    È quasi il contrario di «Cerca per indice», che premia chi sta già salendo.
     """)
 
 # ── Selezione indice ──────────────────────────────────────────
 col1, col2, col3 = st.columns([2, 2, 1])
 with col1:
-    borsa = st.selectbox("🏦 Borsa", options=list(MERCATI.keys()), key="dh_borsa")
+    borsa = st.selectbox("Paese", options=list(MERCATI.keys()), key="dh_borsa")
 with col2:
     indici = MERCATI[borsa]["indici"]
-    indice = st.selectbox("📊 Indice", options=indici, key="dh_indice")
+    indice = st.selectbox("Indice", options=indici, key="dh_indice")
 with col3:
     st.write("")
     st.write("")
-    btn = st.button("🔍 Cerca Diamanti", type="primary", width="stretch")
+    btn = st.button("Cerca", type="primary", width="stretch")
 
 # Avviso per indici grandi
 if "Russell" in indice:
-    st.warning("⚠️ Russell 2000 contiene oltre 100 ticker — l'analisi richiede 3-5 minuti. Considera di usare S&P 500 o Dow Jones per una ricerca più rapida.")
+    st.warning("Russell 2000 ha oltre 100 titoli: servono 3-5 minuti.")
 
 # ── Filtri avanzati ───────────────────────────────────────────
-with st.expander("⚙️ Filtri avanzati", expanded=False):
+with st.expander("Filtri", expanded=False):
     fc1, fc2, fc3, fc4 = st.columns(4)
     with fc1:
         filt_mcap_max = st.number_input(
-            "MktCap max (M)", value=30000, min_value=500, step=1000, key="dh_mcap"
+            "Dimensione massima (milioni)", value=30000, min_value=500, step=1000, key="dh_mcap"
         )
     with fc2:
         filt_mom_max = st.slider(
-            "Momentum 6M max (%)", min_value=5, max_value=50, value=25,
+            "Salita massima in 6 mesi (%)", min_value=5, max_value=50, value=25,
             key="dh_mom_max"
         )
     with fc3:
         filt_fv_min = st.slider(
-            "Sottostima FV min (%)", min_value=0, max_value=40, value=5,
+            "Sconto minimo sul valore (%)", min_value=0, max_value=40, value=5,
             key="dh_fv_min"
         )
     with fc4:
         filt_top_n = st.number_input(
-            "Top N risultati", value=15, min_value=5, max_value=50,
+            "Quanti titoli mostrare", value=15, min_value=5, max_value=50,
             step=5, key="dh_topn"
         )
 
@@ -298,7 +287,7 @@ if btn:
     df_filtered = df[mask].copy()
 
     if df_filtered.empty:
-        st.warning("Nessun ticker soddisfa i criteri. Prova ad allargare i filtri.")
+        st.warning("Nessun titolo passa i filtri. Prova ad allargarli.")
         st.stop()
 
     # Calcola Diamond Score
@@ -312,10 +301,9 @@ if btn:
     top = df_filtered.nlargest(int(filt_top_n), "diamond_score").reset_index(drop=True)
     top.index = top.index + 1
 
-    st.session_state["diamond_data"] = top
+    st.session_state["diamond_data"], st.session_state["diamond_indice"] = top, indice
     st.success(
-        f"✅ Analisi completata su {len(df_filtered)} ticker filtrati da {len(df)} totali. "
-        f"Mostro i Top {len(top)} Diamond."
+        f"{len(df_filtered)} titoli su {len(df)} passano i filtri. Mostro i primi {len(top)}."
     )
 
 # ── Risultati ─────────────────────────────────────────────────
@@ -324,11 +312,10 @@ df_res: pd.DataFrame = st.session_state.get("diamond_data")
 if df_res is not None and not df_res.empty:
 
     # ── Grafico scatter: FV Discount vs Lateralità ────────────
-    st.subheader("🗺️ Mappa dei Diamanti")
+    st.subheader("La mappa")
     st.caption(
-        "Asse X: Momentum 6M (lateralità). "
-        "Asse Y: Sottostima rispetto al Fair Value. "
-        "Zona ideale: X vicino a 0, Y alto. Dimensione = Diamond Score."
+        "In orizzontale quanto è salito in 6 mesi, in verticale lo sconto sul valore stimato. "
+        "I titoli cercati stanno in alto, vicino allo zero. Punto più grande = punteggio più alto."
     )
 
     fig = go.Figure()
@@ -356,10 +343,10 @@ if df_res is not None and not df_res.empty:
             showlegend=False,
             hovertemplate=(
                 f"<b>{tk}</b><br>"
-                f"Diamond Score: {ds:.0f}<br>"
-                f"Momentum 6M: {x:+.1f}%<br>"
-                f"FV Discount: {y:+.1f}%<br>"
-                f"Pattern: {row.get('pattern','')}"
+                f"Punteggio: {ds:.0f}<br>"
+                f"6 mesi: {x:+.1f}%<br>"
+                f"Sconto: {y:+.1f}%<br>"
+                f"Andamento: {row.get('pattern','')}"
                 "<extra></extra>"
             ),
         ))
@@ -368,7 +355,7 @@ if df_res is not None and not df_res.empty:
     fig.add_shape(type="rect", x0=-5, x1=15, y0=10, y1=50,
                   fillcolor="rgba(45,122,45,0.08)",
                   line=dict(color="#2d7a2d", dash="dot", width=1))
-    fig.add_annotation(x=5, y=48, text="🎯 Zona Diamanti",
+    fig.add_annotation(x=5, y=48, text="Zona cercata",
                        showarrow=False, font=dict(color="#2d7a2d", size=11))
 
     fig.add_vline(x=0, line_dash="dash", line_color="#999", line_width=1)
@@ -376,18 +363,18 @@ if df_res is not None and not df_res.empty:
 
     fig.update_layout(
         height=420,
-        margin=dict(l=10, r=10, t=20, b=10),
+        margin=dict(l=10, r=10, t=20, b=10), dragmode=False,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="#f9f9f9",
-        xaxis=dict(title="Momentum 6M (%)", showgrid=True, gridcolor="#e0e0e0",
+        xaxis=dict(title="Rendimento in 6 mesi (%)", showgrid=True, gridcolor="#e0e0e0",
                    zeroline=True, zerolinecolor="#aaa"),
-        yaxis=dict(title="Sottostima FV (%)", showgrid=True, gridcolor="#e0e0e0",
+        yaxis=dict(title="Sconto sul valore (%)", showgrid=True, gridcolor="#e0e0e0",
                    zeroline=True, zerolinecolor="#aaa"),
     )
     st.plotly_chart(fig, width="stretch")
 
     # ── Tabella risultati ─────────────────────────────────────
-    st.subheader(f"💎 Top {len(df_res)} Diamanti Grezzi")
+    st.subheader(f"{st.session_state.get('diamond_indice', '')}: i primi {len(df_res)}")
 
     disp = df_res.copy()
     for pct_col in ["ret_6m", "ret_12m", "vol_ann", "roe", "gross_margin", "div_yield"]:
@@ -397,90 +384,50 @@ if df_res is not None and not df_res.empty:
         disp["fv_discount"] = pd.to_numeric(disp["fv_discount"], errors="coerce") * 100
 
     cols_show = [c for c in [
-        "diamond_score", "ticker", "nome", "settore",
+        "nome", "diamond_score", "fv_discount", "ret_6m", "ticker", "settore",
         "pattern", "valutazione_fv",
-        "mktcap_M", "prezzo", "fv_quick", "fv_discount",
-        "ret_6m", "ret_12m", "vol_ann",
+        "mktcap_M", "prezzo", "fv_quick", "ret_12m", "vol_ann",
         "pe", "roe", "de_ratio", "gross_margin",
     ] if c in disp.columns]
 
     st.dataframe(
         disp[cols_show],
         width="stretch",
-        hide_index=False,
+        hide_index=True,
         column_config={
             "diamond_score": st.column_config.ProgressColumn(
-                "💎 Score", min_value=0, max_value=100, width="small"
+                "Punteggio", min_value=0, max_value=100, format="%d", width="small"
             ),
-            "ticker":        st.column_config.TextColumn("Ticker", width="small"),
-            "nome":          st.column_config.TextColumn("Nome", width="medium"),
+            "ticker":        st.column_config.TextColumn("Sigla", width="small"),
+            "nome":          st.column_config.TextColumn("Titolo", width="small"),
             "settore":       st.column_config.TextColumn("Settore", width="medium"),
-            "pattern":       st.column_config.TextColumn("Pattern", width="small"),
-            "valutazione_fv":st.column_config.TextColumn("Val. FV", width="small"),
-            "mktcap_M":      st.column_config.NumberColumn("MktCap (M)", format="%,.0f", width="small"),
+            "pattern":       st.column_config.TextColumn("Andamento", width="small"),
+            "valutazione_fv":st.column_config.TextColumn("Prezzo o caro?", width="small"),
+            "mktcap_M":      st.column_config.NumberColumn("Dimensione (milioni)", format="%,.0f", width="small"),
             "prezzo":        st.column_config.NumberColumn("Prezzo", format="%.2f", width="small"),
-            "fv_quick":      st.column_config.NumberColumn("Fair Value", format="%.2f", width="small"),
-            "fv_discount":   st.column_config.NumberColumn("FV Disc%", format="%+.1f%%", width="small"),
-            "ret_6m":        st.column_config.NumberColumn("Ret 6M%", format="%+.1f%%", width="small"),
-            "ret_12m":       st.column_config.NumberColumn("Ret 12M%", format="%+.1f%%", width="small"),
-            "vol_ann":       st.column_config.NumberColumn("Vol%", format="%.1f%%", width="small"),
-            "pe":            st.column_config.NumberColumn("P/E", format="%.1f", width="small"),
-            "roe":           st.column_config.NumberColumn("ROE%", format="%.1f%%", width="small"),
-            "de_ratio":      st.column_config.NumberColumn("D/E", format="%.2f", width="small"),
-            "gross_margin":  st.column_config.NumberColumn("Margin%", format="%.1f%%", width="small"),
+            "fv_quick":      st.column_config.NumberColumn("Valore veloce", format="%.2f", width="small"),
+            "fv_discount":   st.column_config.NumberColumn("Sconto", format="%+.0f%%", width="small"),
+            "ret_6m":        st.column_config.NumberColumn("6 mesi", format="%+.1f%%", width="small"),
+            "ret_12m":       st.column_config.NumberColumn("1 anno", format="%+.1f%%", width="small"),
+            "vol_ann":       st.column_config.NumberColumn("Oscillazione", format="%.1f%%", width="small"),
+            "pe":            st.column_config.NumberColumn("Prezzo/utili", format="%.1f", width="small"),
+            "roe":           st.column_config.NumberColumn("Redditività (ROE)", format="%.1f%%", width="small"),
+            "de_ratio":      st.column_config.NumberColumn("Debito/capitale", format="%.2f", width="small"),
+            "gross_margin":  st.column_config.NumberColumn("Margine", format="%.1f%%", width="small"),
         }
     )
 
-    # ── Aggiungi a Watchlist ──────────────────────────────────
-    st.divider()
-    st.subheader("➕ Aggiungi alla Watchlist")
-    st.caption(
-        "Seleziona i diamanti che vuoi approfondire. "
-        "Verranno aggiunti alla Watchlist per l'analisi completa con lo scoring z-score."
-    )
-
-    col_a, col_b = st.columns([3, 2])
-    with col_a:
-        tickers_disponibili = df_res["ticker"].dropna().tolist()
-        sel = st.multiselect(
-            "Seleziona ticker",
-            options=tickers_disponibili,
-            key="dh_sel_wl",
-        )
-    with col_b:
-        st.write("")
-        if st.button("📋 Aggiungi alla Watchlist", width="stretch", key="dh_add_wl"):
-            if sel:
-                wl_esistente = list(st.session_state.get("watchlist_tickers", []))
-                nuovi = [t for t in sel if t not in wl_esistente]
-                st.session_state["watchlist_tickers"] = wl_esistente + nuovi
-                if nuovi:
-                    st.success(f"✅ Aggiunti {len(nuovi)} ticker alla Watchlist: {', '.join(nuovi)}")
-                else:
-                    st.info("I ticker selezionati sono già in Watchlist.")
-            else:
-                st.warning("Seleziona almeno un ticker.")
+    # ── Aggiungi ai Seguiti ───────────────────────────────────
+    st.subheader("Aggiungi ai Seguiti")
+    sel = st.multiselect("Quali titoli", options=df_res["ticker"].dropna().tolist(), format_func=nome,
+                         placeholder="Scegli", key="dh_sel_wl")
+    if st.button("Aggiungi", width="stretch", key="dh_add_wl", disabled=not sel):
+        segui(sel)
+        st.rerun()
 
     # ── Legenda Diamond Score ─────────────────────────────────
-    st.divider()
-    st.subheader("📖 Interpretazione Diamond Score")
-    col_l1, col_l2, col_l3, col_l4 = st.columns(4)
-    col_l1.success("**70-100** 💎💎💎\nDiamante di alta qualità. Pattern ideale: laterale + fortemente sottostimato + fondamentali ottimi.")
-    col_l2.warning("**50-70** 💎💎\nBuon candidato. Soddisfa la maggior parte dei criteri. Approfondire in Watchlist e Price Targets.")
-    col_l3.info("**30-50** 💎\nCandidato potenziale. Uno o più criteri parzialmente soddisfatti. Monitorare nei Preferiti.")
-    col_l4.error("**0-30** ⚠️\nCriteri insufficienti. Incluso per completezza ma non prioritario.")
-
-    st.warning("""
-    ⚠️ Il Diamond Score è un filtro esplorativo, non una raccomandazione di acquisto.
-    Un alto Diamond Score significa che l'azienda ha caratteristiche tipiche dei titoli
-    che si apprezzano nel medio periodo PRIMA che vengano scoperte dal mercato.
-    Richiede sempre verifica manuale e analisi approfondita in Watchlist e Price Targets.
-    """)
+    st.caption("Punteggio: sopra 70 quasi tutti i criteri sono rispettati, 50-70 la maggior parte, 30-50 solo alcuni, "
+               "sotto 30 pochi. Non è una probabilità di guadagno.")
 
 else:
-    st.info(
-        "Seleziona una borsa e un indice, poi premi **Cerca Diamanti** per avviare l'analisi.\n\n"
-        "💡 **Suggerimento:** Per trovare i migliori diamanti grezzi, prova con "
-        "**Euronext Milan** o **FTSE MIB** — il mercato italiano è meno coperto dagli analisti "
-        "e tende ad avere più inefficienze di prezzo rispetto all'S&P 500."
-    )
+    st.info("Scegli un indice e premi **Cerca**. FTSE MIB ed Euronext Milan sono i più veloci.")

@@ -20,6 +20,10 @@ COLUMNS = [
 ]
 
 
+class GoogleNonRisponde(Exception):
+    """Google è configurato ma la lettura è fallita: non vuol dire che il foglio sia vuoto."""
+
+
 def apri_foglio(nome_file: str, nome_foglio: str, colonne: List[str]):
     """
     Apre un foglio di Google Sheets, creandolo solo se davvero non esiste.
@@ -71,10 +75,10 @@ def gdrive_available() -> bool:
 
 
 def load_preferiti() -> pd.DataFrame:
-    """Carica tutti i snapshot da Google Sheets."""
+    """Carica tutti i salvataggi da Google Sheets. Solleva GoogleNonRisponde se la lettura fallisce."""
     ws = _get_sheet()
     if ws is None:
-        return pd.DataFrame(columns=COLUMNS)
+        raise GoogleNonRisponde
     try:
         records = leggi_righe(ws)
         if not records:
@@ -90,8 +94,8 @@ def load_preferiti() -> pd.DataFrame:
                     "de_ratio", "gross_margin", "div_yield", "score", "percentile"]:
             df[col] = pd.to_numeric(df[col], errors="coerce")
         return df[COLUMNS]
-    except Exception:
-        return pd.DataFrame(columns=COLUMNS)
+    except Exception as e:
+        raise GoogleNonRisponde from e
 
 
 def save_snapshot(ticker_data: dict, note: str = "", fonte: str = "manuale") -> bool:
