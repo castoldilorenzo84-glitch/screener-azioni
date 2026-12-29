@@ -21,22 +21,53 @@ from viste.comuni import (adesso, apri, chiedi_prezzo, con_sigla, euro, fatto, g
 st.title("Simulatore")
 
 # ── Il conto salvato ─────────────────────────────────────
-su_google = gdrive_available()
-if su_google:
+s = st.session_state
+su_google, guasto = False, s.get("sim_guasto")   # il guasto si ricorda, per non aspettare Google a ogni tocco
+if gdrive_available() and not guasto:
     try:
-        tutte = sim.leggi_google()
-    except GoogleNonRisponde:
-        st.error("Google Sheets non risponde. I tuoi acquisti non sono persi: riprova fra qualche minuto.")
-        if st.button("Riprova"):
-            st.rerun()
-        st.stop()
+        tutte, su_google = sim.leggi_google(), True
+    except GoogleNonRisponde as e:
+        guasto = s["sim_guasto"] = {"motivo": e.motivo, "da_sistemare": e.da_sistemare, "codice": e.codice}
+
+
+def riprova_google():
+    if st.button("Riprova con Google"):
+        s.pop("sim_guasto", None)
+        s.pop("sim_intanto", None)
+        st.rerun()
+
+
+if guasto and not guasto["da_sistemare"] and not s.get("sim_intanto"):
+    # Un guasto di passaggio: chi ha il conto su Google non deve trovarsi davanti un conto vuoto senza saperlo.
+    st.error("Google Sheets non risponde. Se avevi acquisti salvati lì non sono persi: riprova fra qualche minuto.")
+    riprova_google()
+    if st.button("Usa intanto un conto in questo browser"):
+        s["sim_intanto"] = True
+        st.rerun()
+    st.stop()
+
+nel_browser, avviso = sim.leggi_browser()
+if su_google:
+    presenti = set(sim.tabella(tutte)["id"])
+    da_portare = [r for r in nel_browser or [] if str(r["id"]) not in presenti]
+    if da_portare:
+        st.info("In questo browser ci sono operazioni fatte quando Google non funzionava.")
+        if st.button("Portale su Google", type="primary"):
+            if sim.scrivi_google({}, da_portare):
+                sim.svuota_browser()
+                fatto("Operazioni portate su Google")
+                st.rerun()
+            st.error("Google non risponde e non ho spostato niente. Riprova fra poco.")
 else:
-    tutte, avviso = sim.leggi_browser()
+    tutte = nel_browser
     if tutte is None:
         st.caption("Apro il tuo conto finto...")
         st.stop()
     if avviso:
         st.warning(avviso)
+    if guasto:
+        st.caption("⚠️ Il conto è salvato solo in questo browser: il collegamento a Google va sistemato. "
+                   "I dettagli sono in fondo, in «Dove è salvato il conto».")
 
 capitale, commissione, operazioni = sim.apri_conto(sim.tabella(tutte))
 aperte, chiuse = operazioni[operazioni["stato"] == "Aperta"], operazioni[operazioni["stato"] == "Chiusa"]
@@ -299,11 +330,14 @@ with st.expander("Capitale e commissioni"):
 
 with st.expander("Dove è salvato il conto"):
     if su_google:
-        st.markdown(f"Nel tuo Google Sheets, file `{sim.FOGLIO}`: lo ritrovi da ogni dispositivo.")
+        st.markdown("Nel tuo Google Sheets, foglio «Operazioni»: lo ritrovi da ogni dispositivo.")
     else:
         st.markdown("**Solo in questo browser.** Da un altro telefono o computer non lo vedi, e lo perdi se cancelli i dati "
                     "del browser. Su iPhone Safari può cancellarlo dopo 7 giorni senza aprire l'app. "
                     "Scarica una copia ogni tanto, oppure collega Google Sheets.")
+        if guasto:
+            st.warning(f"{guasto['motivo']}. Codice: {guasto['codice'] or 'nessuno'}.")
+            riprova_google()
         guida_google()
     if tutte:
         st.download_button("Scarica una copia", sim.json.dumps(tutte, ensure_ascii=False, default=str),

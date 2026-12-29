@@ -18,7 +18,7 @@ Quattro pagine per l'uso normale, più "Altro". Il titolo scelto segue l'utente 
 | **Altro** | Cerca per indice, sottovalutati, prova automatica, segnali, clima, Telegram | `pagine/` |
 
 La lista dei Seguiti si salva nel foglio "Watchlist" di `Screener_Preferiti` (vedi punto 4). Senza Google Sheets
-resta solo nell'indirizzo della pagina. Il conto del Simulatore sta nel file `Screener_PaperTrading`; senza Google
+resta solo nell'indirizzo della pagina. Il conto del Simulatore sta nel foglio "Operazioni" dello stesso file (o nel vecchio file `Screener_PaperTrading`, se c'è); senza Google
 Sheets resta solo nella memoria del browser, con una copia da scaricare.
 
 ---

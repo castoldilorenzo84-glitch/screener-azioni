@@ -118,7 +118,10 @@ VECCHIE = simulatore.COLONNE[:12]   # i fogli creati prima del simulatore
 
 def apri_simulatore(monkeypatch, foglio, prezzo=60.0):
     comuni.st.cache_data.clear()
-    monkeypatch.setattr(simulatore, "apri_foglio", lambda *a: foglio)
+    if not isinstance(foglio, Exception):
+        monkeypatch.setattr(simulatore, "apri_o_spiega", lambda *a: foglio)
+    if isinstance(foglio, Foglio):
+        monkeypatch.setattr(simulatore, "_browser", lambda dati: "")
     monkeypatch.setattr(storage, "gdrive_available", lambda: foglio is not None)
     monkeypatch.setattr(data, "cambi_in_euro", lambda: {"€": 1.0, "$": 0.5, "p ": 0.01})
     storia = pd.DataFrame({"close": [80.0, 60.0]}, index=pd.to_datetime(["2026-01-05", "2026-01-06"]))
@@ -224,6 +227,95 @@ def test_simulatore_nel_browser(monkeypatch):
     memoria["testo"] = "[]"
     a = a.run()
     assert metriche(a)["Da spendere"] == "1.000,00 €" and memoria["testo"] == "[]"
+
+
+def browser_finto(monkeypatch):
+    memoria = {"testo": ""}
+
+    def browser(dati):
+        if dati["testo"] is not None and memoria["testo"] in dati["prima"]:
+            memoria["testo"] = dati["testo"]
+        return memoria["testo"]
+    monkeypatch.setattr(simulatore, "_browser", browser)
+    return memoria
+
+
+def test_simulatore_con_google_da_sistemare(monkeypatch):
+    memoria, foglio = browser_finto(monkeypatch), Foglio([list(simulatore.COLONNE)])
+    stato = {"guasto": storage.GoogleNonRisponde("L'app non trova il file", True, "SpreadsheetNotFound")}
+
+    def apri(*a):
+        if stato["guasto"]:
+            raise stato["guasto"]
+        return foglio
+    monkeypatch.setattr(simulatore, "apri_o_spiega", apri)
+    a = apri_simulatore(monkeypatch, stato["guasto"], prezzo=40.0)
+    assert any("SpreadsheetNotFound" in w.value for w in a.warning)
+    a = a.selectbox[0].set_value("KO").run()
+    a = next(n for n in a.number_input if n.label == "Quanti euro").set_value(200.0).run()
+    a = premi(a, "Compra")
+    assert "KO" in memoria["testo"] and len(foglio.righe) == 1
+
+    # Sistemato Google, l'acquisto fatto nel browser si porta di là una volta sola.
+    stato["guasto"] = None
+    a = premi(a, "Riprova con Google")
+    a = premi(a, "Portale su Google")
+    assert [r[2] for r in foglio.righe] == ["ticker", "KO"] and memoria["testo"] == "[]"
+    assert metriche(a)["Da spendere"] == "799,00 €"
+    assert not any(b.label == "Portale su Google" for b in a.button)
+
+
+def test_simulatore_con_un_guasto_di_passaggio(monkeypatch):
+    browser_finto(monkeypatch)
+
+    def apri(*a):
+        raise storage.GoogleNonRisponde
+    monkeypatch.setattr(simulatore, "apri_o_spiega", apri)
+    a = apri_simulatore(monkeypatch, storage.GoogleNonRisponde())
+    assert a.error and not a.metric   # non un conto vuoto al posto di quello vero
+    assert metriche(premi(a, "Usa intanto un conto in questo browser"))["Da spendere"] == "1.000,00 €"
+
+
+def errore_api(codice, messaggio):
+    import gspread
+    import requests
+    r = requests.Response()
+    r.status_code = codice
+    r._content = simulatore.json.dumps({"error": {"code": codice, "message": messaggio}}).encode()
+    return gspread.exceptions.APIError(r)
+
+
+def test_il_file_mancante_diventa_un_foglio_del_file_principale():
+    import gspread
+
+    class Client:
+        def __init__(self, esistenti):
+            self.esistenti = esistenti
+
+        def open(self, nome):
+            if nome in self.esistenti:
+                return nome
+            raise gspread.SpreadsheetNotFound
+
+        def create(self, nome):
+            raise errore_api(403, "The user's Drive storage quota has been exceeded.")
+    principale = storage.SHEET_NAME_DEFAULT
+    assert storage._apri_file(Client([principale]), "Screener_PaperTrading") == principale
+    assert storage._apri_file(Client([principale, "Screener_PaperTrading"]), "Screener_PaperTrading") == "Screener_PaperTrading"
+    with pytest.raises(gspread.SpreadsheetNotFound):
+        storage._apri_file(Client([]), "Screener_PaperTrading")
+
+
+def test_motivi_degli_errori_di_google():
+    from google.auth.exceptions import RefreshError
+    casi = [(RefreshError("invalid_grant"), True, "chiave"), (KeyError("private_key"), True, "incompleta"),
+            (errore_api(403, "Google Drive API has not been used in project 1"), True, "autorizzazione"),
+            (errore_api(403, "The caller does not have permission"), True, "permesso"),
+            (errore_api(429, "Quota exceeded"), False, "non risponde"), (errore_api(503, "x"), False, "non risponde"),
+            (ConnectionError(), False, "non risponde")]
+    for errore, da_sistemare, parola in casi:
+        g = storage._spiega(errore)
+        assert g.da_sistemare == da_sistemare and parola in g.motivo, errore
 
 
 def test_copia_del_simulatore():

@@ -21,14 +21,58 @@ COLUMNS = [
 
 
 class GoogleNonRisponde(Exception):
-    """Google è configurato ma la lettura è fallita: non vuol dire che il foglio sia vuoto."""
+    """
+    Google è configurato ma la lettura è fallita: non vuol dire che il foglio sia vuoto.
+    `da_sistemare` distingue un collegamento da correggere da un guasto che passa da solo.
+    """
+
+    def __init__(self, motivo: str = "Google Sheets non risponde", da_sistemare: bool = False, codice: str = ""):
+        super().__init__(motivo)
+        self.motivo, self.da_sistemare, self.codice = motivo, da_sistemare, codice
 
 
-def apri_foglio(nome_file: str, nome_foglio: str, colonne: List[str]):
+def _spiega(e: Exception) -> GoogleNonRisponde:
+    """Il motivo di un errore di Google in parole semplici, senza mai mostrare le credenziali."""
+    import gspread
+    from google.auth.exceptions import RefreshError
+    codice = getattr(e, "code", None) or getattr(getattr(e, "response", None), "status_code", None)
+    causa = e.__cause__ if isinstance(e, PermissionError) and e.__cause__ else e
+    testo = str(causa).lower()
+    sigla = f"{type(e).__name__} {codice or ''}".strip()
+    if isinstance(e, RefreshError) and not getattr(e, "retryable", False):
+        return GoogleNonRisponde("Google non accetta più la chiave salvata nell'app", True, sigla)
+    if isinstance(e, (KeyError, ValueError, TypeError)):
+        return GoogleNonRisponde("La chiave di Google salvata nell'app è incompleta o scritta male", True, sigla)
+    if "has not been used" in testo or "is disabled" in testo:
+        return GoogleNonRisponde("Nel progetto Google manca un'autorizzazione: Google Sheets API o Google Drive API", True, sigla)
+    if isinstance(e, gspread.SpreadsheetNotFound):
+        return GoogleNonRisponde("L'app non trova il file di Google Sheets, o il file non è condiviso con lei", True, sigla)
+    if isinstance(e, PermissionError) or codice in (401, 403) and "rate" not in testo:
+        return GoogleNonRisponde("L'app non ha il permesso di scrivere nel file di Google Sheets", True, sigla)
+    return GoogleNonRisponde(codice=sigla)
+
+
+def _apri_file(client, nome_file: str):
     """
-    Apre un foglio di Google Sheets, creandolo solo se davvero non esiste.
-    Ritorna None se Google non è configurato o non risponde.
+    Il file chiesto; se non c'è, quello principale, l'unico che la guida fa condividere con l'app.
+    Un account di servizio non ha spazio su Drive e di solito non può creare file suoi.
     """
+    import gspread
+    for nome in dict.fromkeys([nome_file, leggi_segreto("GSHEET_NAME", SHEET_NAME_DEFAULT)]):
+        try:
+            return client.open(nome)
+        except gspread.SpreadsheetNotFound as e:
+            mancante = e
+    try:
+        return client.create(nome_file)
+    except gspread.exceptions.APIError as e:
+        if e.code == 403:
+            raise mancante
+        raise
+
+
+def apri_o_spiega(nome_file: str, nome_foglio: str, colonne: List[str]):
+    """Apre un foglio di Google Sheets, creandolo solo se davvero non esiste. Solleva GoogleNonRisponde con il motivo."""
     try:
         import gspread
         from google.oauth2.service_account import Credentials
@@ -37,18 +81,22 @@ def apri_foglio(nome_file: str, nome_foglio: str, colonne: List[str]):
             scopes=["https://www.googleapis.com/auth/spreadsheets",
                     "https://www.googleapis.com/auth/drive"],
         )
-        client = gspread.authorize(creds)
-        try:
-            sh = client.open(nome_file)
-        except gspread.SpreadsheetNotFound:
-            sh = client.create(nome_file)
+        sh = _apri_file(gspread.authorize(creds), nome_file)
         try:
             return sh.worksheet(nome_foglio)
         except gspread.WorksheetNotFound:
             ws = sh.add_worksheet(title=nome_foglio, rows=5000, cols=len(colonne))
             ws.append_row(colonne)
             return ws
-    except Exception:
+    except Exception as e:
+        raise _spiega(e) from e
+
+
+def apri_foglio(nome_file: str, nome_foglio: str, colonne: List[str]):
+    """Come `apri_o_spiega`, ma ritorna None se Google non è configurato o non risponde."""
+    try:
+        return apri_o_spiega(nome_file, nome_foglio, colonne)
+    except GoogleNonRisponde:
         return None
 
 

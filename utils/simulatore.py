@@ -1,6 +1,7 @@
 """
 simulatore.py — Il conto finto: le operazioni, i conti in euro e dove sono salvati.
-Con Google Sheets le operazioni stanno nel file Screener_PaperTrading; senza, nella memoria del browser.
+Con Google Sheets le operazioni stanno nel file Screener_PaperTrading o, se non c'è, nel foglio "Operazioni" del file
+principale. Senza Google, o se il collegamento non funziona, stanno nella memoria del browser.
 Anche il capitale è una riga (stato "Capitale"), così il salvataggio è uno solo; vale l'ultima.
 """
 
@@ -11,7 +12,7 @@ import pandas as pd
 import streamlit as st
 
 from utils.config import valuta
-from utils.storage import GoogleNonRisponde, apri_foglio, leggi_righe
+from utils.storage import GoogleNonRisponde, apri_o_spiega, leggi_righe
 
 FOGLIO = "Screener_PaperTrading"
 # Le colonne nuove vanno solo in fondo: i fogli già creati hanno le prime dodici.
@@ -123,15 +124,13 @@ def leggi_copia(testo: str) -> list:
 
 # ── Google Sheets ────────────────────────────────────────
 def _foglio():
-    return apri_foglio(FOGLIO, "Operazioni", COLONNE)
+    return apri_o_spiega(FOGLIO, "Operazioni", COLONNE)
 
 
 @st.cache_data(ttl=300, show_spinner=False)
 def leggi_google() -> list:
     """Le righe salvate. Un errore di Google non è un conto vuoto: solleva GoogleNonRisponde."""
     ws = _foglio()
-    if ws is None:
-        raise GoogleNonRisponde
     try:
         return leggi_righe(ws)
     except Exception as e:
@@ -140,10 +139,8 @@ def leggi_google() -> list:
 
 def scrivi_google(modifiche: dict, nuove: list) -> bool:
     """Applica modifiche (per id) e righe nuove in un colpo solo: o passa tutto o niente."""
-    ws = _foglio()
-    if ws is None:
-        return False
     try:
+        ws = _foglio()
         valori = ws.get_all_values(value_render_option="UNFORMATTED_VALUE")
         posto = {_testo_id(r[0]): n for n, r in enumerate(valori, start=1) if r and n > 1}
         ultima = chr(ord("A") + len(COLONNE) - 1)
@@ -225,3 +222,10 @@ def scrivi_browser(modifiche: dict, nuove: list) -> bool:
     s["sim_prima"] = [*s.get("sim_prima", []), s.get("sim_testo") or ""]
     s["sim_testo"] = json.dumps(righe, ensure_ascii=False)
     return True
+
+
+def svuota_browser() -> None:
+    """Dopo aver portato le operazioni su Google: due conti separati confonderebbero."""
+    s = st.session_state
+    s["sim_prima"] = [*s.get("sim_prima", []), s.get("sim_testo") or ""]
+    s["sim_testo"] = "[]"
