@@ -6,7 +6,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
-from utils.config import valuta
+from utils.config import pulisci_ticker, valuta
 from utils.data import fetch_price_history
 
 
@@ -20,7 +20,7 @@ with col1:
     if wl:
         ticker_sel = st.selectbox("Ticker", options=wl, key="storico_ticker")
     else:
-        ticker_sel = st.text_input("Ticker (es. AAPL)", key="storico_ticker_free").upper().strip()
+        ticker_sel = pulisci_ticker(st.text_input("Ticker (es. AAPL)", key="storico_ticker_free"))
 with col2:
     period = st.selectbox("Periodo", options=["6mo", "1y", "2y", "5y"], index=1, key="storico_period")
 with col3:

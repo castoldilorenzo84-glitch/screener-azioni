@@ -11,7 +11,7 @@ import plotly.graph_objects as go
 import plotly.express as px
 from datetime import datetime
 import yfinance as yf
-from utils.config import valuta
+from utils.config import pulisci_ticker, valuta
 from utils.storage import apri_foglio, gdrive_available, leggi_righe
 from utils.data import cambi_in_euro
 
@@ -253,7 +253,7 @@ with col_a:
     if wl_tickers:
         ticker_new = st.selectbox("Ticker", options=wl_tickers, key="pt_ticker")
     else:
-        ticker_new = st.text_input("Ticker (es. AAPL)", key="pt_ticker_free").upper().strip()
+        ticker_new = pulisci_ticker(st.text_input("Ticker (es. AAPL)", key="pt_ticker_free"))
 
     nome_new    = st.text_input("Nome azienda (opzionale)", key="pt_nome")
     quantita    = st.number_input("Quantità azioni", min_value=1, value=10, step=1, key="pt_qty")

@@ -6,7 +6,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
-from utils.config import valuta
+from utils.config import pulisci_ticker, valuta
 from utils.data import fetch_dividends, fetch_watchlist_ticker, MAX_DIVIDENDI
 
 
@@ -20,7 +20,7 @@ with col1:
     if wl:
         ticker_sel = st.selectbox("Ticker", options=wl, key="div_ticker")
     else:
-        ticker_sel = st.text_input("Ticker (es. JNJ, KO)", key="div_ticker_free").upper().strip()
+        ticker_sel = pulisci_ticker(st.text_input("Ticker (es. JNJ, KO)", key="div_ticker_free"))
 with col2:
     st.write("")
     st.write("")

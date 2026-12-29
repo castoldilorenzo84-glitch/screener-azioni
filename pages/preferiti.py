@@ -12,7 +12,7 @@ from utils.storage import (
     load_preferiti, save_snapshot, delete_ticker_history,
     get_ticker_evolution, get_tracked_tickers, gdrive_available
 )
-from utils.config import AIUTO_TIER, nome_tier, valuta
+from utils.config import AIUTO_TIER, nome_tier, pulisci_ticker, valuta
 from utils.data import fetch_watchlist_all, fetch_watchlist_ticker
 from utils.scoring import compute_watchlist_scores
 
@@ -57,11 +57,14 @@ if st.session_state.get("preferiti_df") is None:
 pref_df: pd.DataFrame = st.session_state["preferiti_df"]
 tracked = get_tracked_tickers(pref_df)
 
+if saltati := st.session_state.pop("preferiti_saltati", None):
+    st.warning(f"⚠️ Non aggiornati: **{saltati}**. Yahoo non ha risposto, riprova fra qualche minuto.")
+
 # ── Sezione: Aggiungi ticker ai Preferiti ─────────────────────────────────────
 with st.expander("➕ Aggiungi nuovo ticker ai Preferiti", expanded=(len(tracked) == 0)):
     a1, a2, a3 = st.columns([2, 2, 1])
     with a1:
-        new_pref = st.text_input("Ticker (es. AAPL, ENI.MI)", key="new_pref_ticker").upper().strip()
+        new_pref = pulisci_ticker(st.text_input("Ticker (es. AAPL, ENI.MI)", key="new_pref_ticker"))
     with a2:
         note_new = st.text_input("Note (opzionale)", key="note_new_pref")
     with a3:
@@ -74,8 +77,12 @@ with st.expander("➕ Aggiungi nuovo ticker ai Preferiti", expanded=(len(tracked
                 with st.spinner(f"Caricamento dati {new_pref}..."):
                     data = fetch_watchlist_ticker(new_pref)
                     # Lo score confronta più titoli: con uno solo resta vuoto
-                ok = save_snapshot(data, note=note_new, fonte="manuale")
-                if ok:
+                # Uno snapshot senza dati farebbe partire falsi avvisi al confronto successivo.
+                ok = data["risposto"] and save_snapshot(data, note=note_new, fonte="manuale")
+                if not data["risposto"]:
+                    st.error(f"Yahoo non ha dato i bilanci di {new_pref}, quindi non ho salvato. "
+                             "Controlla come è scritto il ticker o riprova fra qualche minuto.")
+                elif ok:
                     st.success(f"✅ Snapshot di {new_pref} salvato!")
                     st.session_state["preferiti_df"] = None
                     st.rerun()
@@ -95,11 +102,14 @@ if tracked:
                 dati = compute_watchlist_scores(dati)
             for i, (ticker, riga) in enumerate(dati.iterrows()):
                 prog.progress(0.7 + 0.3 * (i + 1) / len(dati), text=f"Salvataggio {ticker}...")
-                if pd.notna(riga["prezzo"]) and save_snapshot(
+                if pd.notna(riga["prezzo"]) and riga["risposto"] and save_snapshot(
                     {"ticker": ticker, **riga.to_dict()}, note=note_bulk, fonte="aggiornamento"
                 ):
                     saved += 1
             prog.empty()
+            saltati = dati.index[~dati["risposto"].astype(bool)]
+            if len(saltati):
+                st.session_state["preferiti_saltati"] = ", ".join(saltati)
             st.success(f"✅ {saved}/{len(tracked)} snapshot aggiornati.")
             st.session_state["preferiti_df"] = None
             st.rerun()

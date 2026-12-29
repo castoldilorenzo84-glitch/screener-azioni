@@ -3,6 +3,8 @@ config.py — Configurazione globale dello screener
 Contiene: parametri scoring, definizioni indici, ticker europei hardcoded.
 """
 
+import re
+
 # ══════════════════════════════════════════════
 # PARAMETRI MODELLO DI SCORING (Watchlist)
 # ══════════════════════════════════════════════
@@ -64,6 +66,15 @@ def settore_standard(nome) -> str:
     """Riporta il settore ai nomi usati dall'app (es. "Financial Services" → "Financials")."""
     testo = str(nome or "N/A").strip()
     return SETTORI_ALIAS.get(testo.lower(), testo)
+
+
+def pulisci_ticker(testo: str) -> str:
+    """
+    Ticker come lo vuole Yahoo. Toglie la punteggiatura ai bordi (la tastiera del telefono
+    aggiunge un punto dopo due spazi) e scrive BRK.B come BRK-B.
+    """
+    t = str(testo).strip(" .,;:'\"$").upper()
+    return re.sub(r"^([A-Z]+)\.([AB])$", r"\1-\2", t)
 
 
 def valuta(ticker: str) -> str:

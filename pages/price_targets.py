@@ -6,7 +6,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
-from utils.config import valuta
+from utils.config import pulisci_ticker, valuta
 from utils.price_targets import (
     calc_livelli_prezzo, calc_scale_out,
     LivelliPrezzo, ScaleOutPlan,
@@ -24,9 +24,7 @@ with col1:
     if wl:
         ticker_sel = st.selectbox("Ticker", options=wl, key="pt_ticker_sel")
     else:
-        ticker_sel = st.text_input(
-            "Ticker (es. AAPL, ENI.MI)", key="pt_ticker_free"
-        ).upper().strip()
+        ticker_sel = pulisci_ticker(st.text_input("Ticker (es. AAPL, ENI.MI)", key="pt_ticker_free"))
 
 with col2:
     # Ricava settore dalla watchlist se disponibile

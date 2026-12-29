@@ -8,7 +8,7 @@ pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest
 
 from utils import data, notifiche, scoring, storage
-from utils.config import TICKER_MAP, settore_standard, valuta
+from utils.config import TICKER_MAP, pulisci_ticker, settore_standard, valuta
 
 class Foglio:
     """Il minimo di un foglio gspread: righe numerate da 1, intestazione compresa."""
@@ -116,3 +116,39 @@ def test_nomi_della_qualita_dati(monkeypatch):
     monkeypatch.setattr(notifiche, "send_message", lambda testo, **k: inviati.append(testo) or True)
     notifiche.invia_digest_top5(pd.DataFrame([{"ticker": "KO", "nome": "Coca", "rank": 1, "score": 0.5, "tier": "Alta"}]))
     assert "🟢 Dati solidi" in inviati[0] and "Alta" not in inviati[0]
+
+
+def test_pulisce_i_ticker_scritti_dal_telefono():
+    casi = {"msft.": "MSFT", " ENI.MI. ": "ENI.MI", "$aapl,": "AAPL", "BRK.B": "BRK-B", "shel.l": "SHEL.L", "": ""}
+    assert {k: pulisci_ticker(k) for k in casi} == casi
+
+
+def test_riprova_chi_resta_vuoto_e_ricorda_solo_le_risposte(monkeypatch):
+    BUONA = {"longName": "Buona", "trailingPE": 10, "returnOnEquity": 0.1, "marketCap": 1e9}
+    chiamate = []
+
+    class Yahoo:
+        def __init__(self, t):
+            self.t = t
+
+        @property
+        def info(self):
+            chiamate.append(self.t)
+            # Yahoo rifiuta una volta "INCERTO" con una risposta vuota, e sempre "MAI".
+            vuota = self.t == "MAI" or (self.t == "INCERTO" and chiamate.count("INCERTO") == 1)
+            return {"trailingPegRatio": None} if vuota else BUONA
+
+    monkeypatch.setattr(data, "get_fmp_key", lambda: "")
+    monkeypatch.setattr(data.yf, "Ticker", Yahoo)
+    monkeypatch.setattr(data, "PAUSE_RIPROVA", (0, 0))
+    prezzi = pd.DataFrame({("Close", t): np.linspace(10, 12, 60) for t in ["OK1", "INCERTO", "MAI"]})
+    monkeypatch.setattr(data.yf, "download", lambda *a, **k: prezzi)
+    data._info_in_memoria.clear()
+
+    df = data.fetch_watchlist_all(["OK1", "INCERTO", "MAI", "SBAGLIATO"])
+    assert df["risposto"].to_dict() == {"OK1": True, "INCERTO": True, "MAI": False, "SBAGLIATO": True}
+    assert (chiamate.count("OK1"), chiamate.count("INCERTO"), chiamate.count("MAI")) == (1, 2, 3)
+    assert len(data.problemi(df)) == 1 and "MAI" in data.problemi(df)[0]
+    data.fetch_watchlist_all(["OK1", "MAI"])
+    assert chiamate.count("OK1") == 1 and chiamate.count("MAI") == 6
+    data._info_in_memoria.clear()

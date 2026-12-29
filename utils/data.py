@@ -21,6 +21,8 @@ FMP_BASE = "https://financialmodelingprep.com/stable"
 MAX_DIVIDENDI = 40       # distribuzioni mostrate: dieci anni se trimestrali
 FMP_PAUSA = 3600          # secondi di pausa quando la chiave è rifiutata o il limite è finito
 _fmp_fermo_fino = 0.0
+PAUSE_RIPROVA = (2, 4)    # secondi di attesa prima di richiedere i titoli rimasti vuoti
+MAX_RIPROVE = 15          # oltre, il rifiuto è generale e insistere non serve
 
 # ══════════════════════════════════════════════
 # HELPERS
@@ -328,7 +330,8 @@ def compute_price_metrics(prices: pd.DataFrame) -> pd.DataFrame:
 def _fetch_single_info(ticker: str) -> dict:
     """
     Fondamentali di un ticker: FMP se c'è la chiave (piano gratuito: solo titoli USA),
-    poi Yahoo per tutto ciò che manca. Un dato assente resta None.
+    poi Yahoo per tutto ciò che manca. Un dato assente resta None. `risposto` è falso
+    se nessuna fonte ha dato qualcosa: Yahoo rifiuta senza errore, con una risposta vuota.
     """
     dati = {"ticker": ticker, "nome": ticker, "settore": "N/A",
             "mktcap_M": None, "pe": None, "roe": None,
@@ -371,31 +374,50 @@ def _fetch_single_info(ticker: str) -> dict:
             gross_margin=info.get("grossMargins"),
         )
 
+    dati["risposto"] = any(v is not None for c, v in dati.items() if c not in ("ticker", "nome", "settore"))
     dati["settore"] = settore_standard(dati["settore"])
     return dati
 
 
+class NessunaRisposta(Exception):
+    """Yahoo non ha dato nulla per questo ticker; porta con sé la riga vuota."""
+
+
 @st.cache_data(ttl=14400, show_spinner=False)
+def _info_in_memoria(ticker: str) -> dict:
+    """Solo le risposte buone restano in memoria: un errore non viene ricordato e si riprova."""
+    dati = _fetch_single_info(ticker)
+    if not dati["risposto"]:
+        raise NessunaRisposta(dati)
+    return dati
+
+
 def fetch_fundamentals_batch(tickers: tuple, max_workers: int = 25) -> pd.DataFrame:
     """
-    Fetch fondamentali (P/E, ROE, D/E, mktcap, gross_margin) in parallelo.
-    Usa FMP quando disponibile, yfinance come fallback.
-    Nessun limite sul numero di ticker.
+    Fondamentali (P/E, ROE, D/E, mktcap, gross_margin) in parallelo.
+    Yahoo a volte rifiuta una richiesta e accetta la successiva: se i titoli rimasti
+    vuoti sono pochi, li richiede dopo una pausa. `risposto` dice se è arrivato qualcosa.
     """
-    if not tickers:
-        return pd.DataFrame()
-    results = []
-    with ThreadPoolExecutor(max_workers=max_workers) as executor:
-        futures = {executor.submit(_fetch_single_info, t): t for t in tickers}
-        for future in as_completed(futures):
-            try:
-                results.append(future.result())
-            except Exception:
-                pass
-    df = pd.DataFrame(results)
-    if df.empty:
-        return pd.DataFrame()
-    return df.set_index("ticker")
+    righe = {}
+
+    def uno(t):
+        try:
+            return t, _info_in_memoria(t)
+        except NessunaRisposta as e:
+            return t, e.args[0]
+        except Exception:
+            return t, None
+
+    da_fare = list(dict.fromkeys(tickers))
+    for pausa in (0, *PAUSE_RIPROVA):
+        time.sleep(pausa)
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            righe.update((t, d) for t, d in executor.map(uno, da_fare) if d)
+        da_fare = [t for t in da_fare if not righe.get(t, {}).get("risposto")]
+        if not da_fare or len(da_fare) > MAX_RIPROVE:
+            break
+    df = pd.DataFrame(list(righe.values()))
+    return df if df.empty else df.set_index("ticker")
 
 
 def senza_fondamentali(df: pd.DataFrame) -> int:
@@ -404,12 +426,26 @@ def senza_fondamentali(df: pd.DataFrame) -> int:
     return int(df[campi].isna().all(axis=1).sum())
 
 
-def _fondamentali_o_riprova(tickers: tuple, max_workers: int) -> pd.DataFrame:
-    """Come fetch_fundamentals_batch, ma non tiene in memoria per ore una risposta quasi vuota."""
-    df = fetch_fundamentals_batch(tickers, max_workers)
-    if df.empty or senza_fondamentali(df) > len(df) / 2:
-        fetch_fundamentals_batch.clear()
-    return df
+def problemi(df: pd.DataFrame) -> List[str]:
+    """Quali titoli sono senza dati e perché, in frasi da mostrare."""
+    def elenco(maschera):
+        return ", ".join(df.index[maschera])
+
+    campi = [c for c in ["pe", "roe", "gross_margin"] if c in df.columns]
+    vuoti = df[campi].isna().all(axis=1)
+    senza_prezzo = df["prezzo"].isna()
+    muto = ~df["risposto"].astype(bool)
+    frasi = []
+    if (senza_prezzo & muto).any():
+        frasi.append(f"**{elenco(senza_prezzo & muto)}**: nessun dato su Yahoo. Controlla come è scritto il ticker; "
+                     "se è giusto, riprova fra qualche minuto.")
+    if (~senza_prezzo & muto).any():
+        frasi.append(f"**{elenco(~senza_prezzo & muto)}**: c'è il prezzo, ma Yahoo non ha risposto sui bilanci. "
+                     "Riprova fra qualche minuto; per ora lo score si basa quasi solo sui prezzi.")
+    if (vuoti & ~muto).any():
+        frasi.append(f"**{elenco(vuoti & ~muto)}**: la fonte non pubblica P/E, ROE e margine. "
+                     "Lo score si basa quasi solo sui prezzi.")
+    return frasi
 
 
 # ══════════════════════════════════════════════
@@ -435,7 +471,7 @@ def fetch_universe_data(tickers_df: pd.DataFrame, progress_cb=None) -> pd.DataFr
     # Step 2: fondamentali (parallelo, tutti i ticker)
     if progress_cb:
         progress_cb(0.4, "Caricamento dati fondamentali...")
-    fund = _fondamentali_o_riprova(tuple(tickers), 25)
+    fund = fetch_fundamentals_batch(tuple(tickers), 25)
 
     # Step 3: merge
     if progress_cb:
@@ -487,7 +523,7 @@ def _empty_row(ticker: str) -> dict:
         "mktcap_M": None, "prezzo": None,
         "ret_6m": None, "ret_12m": None, "vol_ann": None,
         "pe": None, "roe": None, "de_ratio": None,
-        "gross_margin": None, "div_yield": None,
+        "gross_margin": None, "div_yield": None, "risposto": False,
     }
 
 
@@ -539,7 +575,7 @@ def fetch_watchlist_all(tickers: List[str], progress_cb=None) -> pd.DataFrame:
     # ── STEP 2: fondamentali ──
     if progress_cb:
         progress_cb(0.3, "Caricamento dati fondamentali...")
-    fondamentali = _fondamentali_o_riprova(tuple(tickers), 8)
+    fondamentali = fetch_fundamentals_batch(tuple(tickers), 8)
     for ticker, riga in fondamentali.iterrows():
         results[ticker].update(riga.where(riga.notna(), None).to_dict())
 

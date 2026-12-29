@@ -6,8 +6,8 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import time
-from utils.config import AIUTO_TIER, nome_tier
-from utils.data import fetch_watchlist_all, get_fmp_key, senza_fondamentali
+from utils.config import AIUTO_TIER, nome_tier, pulisci_ticker
+from utils.data import fetch_watchlist_all, get_fmp_key, problemi
 from utils.scoring import compute_watchlist_scores
 from utils.storage import save_snapshot, gdrive_available
 
@@ -39,9 +39,9 @@ with st.expander("✏️ Gestisci Watchlist", expanded=(len(wl) == 0)):
             "Aggiungi ticker manualmente",
             placeholder="Es. AAPL, MSFT, ENI.MI",
             key="add_ticker_input",
-        ).upper().strip()
+        )
         if st.button("➕ Aggiungi", key="btn_add"):
-            tokens = [t.strip() for t in new_ticker.replace(",", " ").split() if t.strip()]
+            tokens = [pulisci_ticker(t) for t in new_ticker.replace(",", " ").split()]
             added = []
             for t in tokens:
                 if t and t not in wl:
@@ -99,9 +99,8 @@ if btn_update:
     st.session_state["watchlist_data"] = df_scored
     st.session_state["last_update"] = pd.Timestamp.now().strftime("%Y-%m-%d %H:%M")
     st.success(f"✅ Dati aggiornati per {len(df_scored)} ticker")
-    mancanti = senza_fondamentali(df_scored)
-    if mancanti:
-        st.warning(f"⚠️ Per {mancanti} ticker mancano i fondamentali: il loro score si basa quasi solo sui prezzi.")
+    for frase in problemi(df_scored):
+        st.warning(f"⚠️ {frase}")
 
 # ── Tabella scoring ───────────────────────────────────────────────────────────
 df: pd.DataFrame = st.session_state.get("watchlist_data")
