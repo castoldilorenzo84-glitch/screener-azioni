@@ -1,7 +1,8 @@
 """
 esegui.py — Comandi del motore.
 
-    python -m motore.esegui sera        prezzi di 3 anni, segnali delle ultime sedute, classifica, schede e registro
+    python -m motore.esegui sera        prezzi di 3 anni, segnali delle ultime sedute, classifica, schede e registro,
+                                        poi i bilanci di oggi per l'app
     python -m motore.esegui backtest    prezzi di 10 anni e prova storica di segnali e punteggi
 """
 
@@ -13,8 +14,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from motore import backtest, prezzi, punteggi, registro
+from motore import backtest, fondamentali, prezzi, punteggi, registro
 from motore.segnali import SEGNALI
+from utils.config import TICKER_MAP
 
 DATI = Path(__file__).resolve().parent.parent / "dati"
 SEDUTE_RECENTI = 5
@@ -58,6 +60,18 @@ def scrivi(nome: str, contenuto: dict, compatto: bool = False) -> None:
     print(f"Scritto dati/{nome}")
 
 
+def aggiorna_fondamentali(universo: pd.DataFrame) -> None:
+    """Bilanci di tutti i titoli che l'app conosce. Chi stasera non risponde tiene i dati di ieri."""
+    tickers = dict.fromkeys([*universo["ticker"], *(t for lista in TICKER_MAP.values() for t in lista)])
+    nuovi, errori = fondamentali.scarica_tutti(fondamentali.Yahoo(), tickers)
+    print(f"Bilanci scaricati: {len(nuovi)} titoli, {len(errori)} senza dati: {errori}")
+    f = DATI / "fondamentali.json"
+    vecchi = json.loads(f.read_text(encoding="utf-8"))["titoli"] if f.exists() else {}
+    titoli = {t: d for t, d in {**vecchi, **nuovi}.items() if t in tickers}
+    if nuovi:
+        scrivi("fondamentali.json", {"titoli": dict(sorted(titoli.items()))}, compatto=True)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="Motore di segnali e backtest")
     p.add_argument("comando", choices=["sera", "backtest"])
@@ -79,6 +93,7 @@ def main() -> None:
         f = DATI / "registro.json"
         ieri = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
         scrivi("registro.json", registro.aggiorna(ieri, tabella, titoli))
+        aggiorna_fondamentali(universo)
     else:
         scrivi("backtest.json", backtest.valuta(eventi))
         scrivi("punteggi.json", punteggi.valuta(punteggi.tabella_mensile(tabella, universo)))

@@ -11,9 +11,12 @@ import streamlit as st
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
 from typing import Optional, Dict, List, Tuple
+import json
 import time
+from pathlib import Path
 from io import StringIO
 
+from motore import fondamentali
 from utils.config import TICKER_MAP, settore_standard
 from utils.segreti import leggi_segreto
 
@@ -21,7 +24,7 @@ FMP_BASE = "https://financialmodelingprep.com/stable"
 MAX_DIVIDENDI = 40       # distribuzioni mostrate: dieci anni se trimestrali
 FMP_PAUSA = 3600          # secondi di pausa quando la chiave è rifiutata o il limite è finito
 _fmp_fermo_fino = 0.0
-PAUSE_RIPROVA = (2, 4)    # secondi di attesa prima di richiedere i titoli rimasti vuoti
+PAUSE_RIPROVA = (2,)    # secondi di attesa prima di richiedere i titoli rimasti vuoti
 MAX_RIPROVE = 15          # oltre, il rifiuto è generale e insistere non serve
 
 # ══════════════════════════════════════════════
@@ -420,6 +423,39 @@ def fetch_fundamentals_batch(tickers: tuple, max_workers: int = 25) -> pd.DataFr
     return df if df.empty else df.set_index("ticker")
 
 
+@st.cache_data(ttl=900, show_spinner=False)
+def _archivio(nome: str) -> dict:
+    """Un file scritto ogni sera dal motore, vuoto se non c'è ancora."""
+    f = Path(__file__).resolve().parent.parent / "dati" / nome
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+@st.cache_data(ttl=14400, show_spinner=False)
+def _bilancio_dal_vivo(ticker: str) -> dict:
+    return fondamentali.Yahoo(pausa=0.5).scarica(ticker)
+
+
+def fondamentali_archivio(prezzi: Dict[str, float]) -> pd.DataFrame:
+    """
+    Fondamentali dai bilanci raccolti ogni sera, uniti al prezzo di oggi. I titoli che
+    mancano si chiedono allo stesso archivio di Yahoo, che regge molte più richieste di .info.
+    """
+    pronti = _archivio("fondamentali.json").get("titoli", {})
+    settori = _archivio("settori.json")
+
+    def uno(t):
+        try:
+            return t, pronti.get(t) or _bilancio_dal_vivo(t)
+        except Exception:
+            return t, None
+
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        trovati = dict(executor.map(uno, prezzi))
+    righe = [{"ticker": t, "nome": (d or {}).get("nome") or t, "settore": settori.get(t, "N/A"),
+              **fondamentali.con_prezzo(d, prezzi[t]), "risposto": d is not None} for t, d in trovati.items()]
+    return pd.DataFrame(righe).set_index("ticker") if righe else pd.DataFrame()
+
+
 def senza_fondamentali(df: pd.DataFrame) -> int:
     """Quanti titoli sono rimasti senza P/E, ROE e margine: il loro punteggio usa solo i prezzi."""
     campi = [c for c in ["pe", "roe", "gross_margin"] if c in df.columns]
@@ -471,7 +507,8 @@ def fetch_universe_data(tickers_df: pd.DataFrame, progress_cb=None) -> pd.DataFr
     # Step 2: fondamentali (parallelo, tutti i ticker)
     if progress_cb:
         progress_cb(0.4, "Caricamento dati fondamentali...")
-    fund = fetch_fundamentals_batch(tuple(tickers), 25)
+    prezzi_oggi = metrics["prezzo"].to_dict() if not metrics.empty else {}
+    fund = fondamentali_archivio({t: prezzi_oggi.get(t) for t in tickers})
 
     # Step 3: merge
     if progress_cb:
@@ -578,6 +615,11 @@ def fetch_watchlist_all(tickers: List[str], progress_cb=None) -> pd.DataFrame:
     fondamentali = fetch_fundamentals_batch(tuple(tickers), 8)
     for ticker, riga in fondamentali.iterrows():
         results[ticker].update(riga.where(riga.notna(), None).to_dict())
+    # Dove la fonte dal vivo non ha risposto si usano i bilanci raccolti ogni sera.
+    muti = {t: r["prezzo"] for t, r in results.items() if not r["risposto"]}
+    for ticker, riga in fondamentali_archivio(muti).iterrows():
+        if riga["risposto"]:
+            results[ticker].update(riga.where(riga.notna(), None).to_dict())
 
     if progress_cb:
         progress_cb(1.0, "Completato!")

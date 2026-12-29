@@ -144,11 +144,41 @@ def test_riprova_chi_resta_vuoto_e_ricorda_solo_le_risposte(monkeypatch):
     prezzi = pd.DataFrame({("Close", t): np.linspace(10, 12, 60) for t in ["OK1", "INCERTO", "MAI"]})
     monkeypatch.setattr(data.yf, "download", lambda *a, **k: prezzi)
     data._info_in_memoria.clear()
+    archivio = {}
+    monkeypatch.setattr(data, "_archivio", lambda nome: archivio.get(nome, {}))
+
+    def niente(t):
+        raise data.fondamentali.ErroreFondamentali(t)
+    monkeypatch.setattr(data, "_bilancio_dal_vivo", niente)
 
     df = data.fetch_watchlist_all(["OK1", "INCERTO", "MAI", "SBAGLIATO"])
     assert df["risposto"].to_dict() == {"OK1": True, "INCERTO": True, "MAI": False, "SBAGLIATO": True}
     assert (chiamate.count("OK1"), chiamate.count("INCERTO"), chiamate.count("MAI")) == (1, 2, 3)
     assert len(data.problemi(df)) == 1 and "MAI" in data.problemi(df)[0]
-    data.fetch_watchlist_all(["OK1", "MAI"])
+    # Se Yahoo continua a rifiutare, valgono i bilanci raccolti ogni sera.
+    archivio["fondamentali.json"] = {"titoli": {"MAI": {
+        "nome": "Mai Spa", "eps": 2.0, "azioni_M": 10.0, "dividendo": 0.6, "roe": 0.2, "de_ratio": 1.0,
+        "gross_margin": None, "valuta": "EUR", "al": "2026-09-30"}}}
+    archivio["settori.json"] = {"MAI": "Energy"}
+    mai = data.fetch_watchlist_all(["OK1", "MAI"]).loc["MAI"]
     assert chiamate.count("OK1") == 1 and chiamate.count("MAI") == 6
+    assert (mai["nome"], mai["settore"], mai["pe"], mai["mktcap_M"]) == ("Mai Spa", "Energy", 6, 120)
     data._info_in_memoria.clear()
+
+
+def test_universe_usa_i_bilanci_della_sera(monkeypatch):
+    prezzi = pd.DataFrame({"A.MI": np.linspace(10, 12, 60), "B.MI": np.linspace(10, 12, 60)})
+    monkeypatch.setattr(data, "fetch_prices_batch", lambda t: prezzi)
+    monkeypatch.setattr(data.yf, "Ticker", None)      # .info non va mai chiamato per interi indici
+    monkeypatch.setattr(data, "_archivio", lambda nome: {"titoli": {"A.MI": {
+        "nome": "A Spa", "eps": 1.0, "azioni_M": 500.0, "dividendo": 0.0, "roe": 0.2, "de_ratio": 0.5,
+        "gross_margin": 0.4, "valuta": "EUR", "al": "2026-09-30"}}} if nome == "fondamentali.json" else {"A.MI": "Energy"})
+
+    def niente(t):
+        raise data.fondamentali.ErroreFondamentali(t)
+    monkeypatch.setattr(data, "_bilancio_dal_vivo", niente)
+    df = scoring.apply_universe_ratings(data.fetch_universe_data(
+        pd.DataFrame({"ticker": ["A.MI", "B.MI"], "nome": ["A.MI", "B.MI"], "settore": "N/A"}))).set_index("ticker")
+    assert (df.at["A.MI", "nome"], df.at["A.MI", "settore"], df.at["A.MI", "pe"]) == ("A Spa", "Energy", 12)
+    assert (df.at["A.MI", "rating"], df.at["B.MI", "rating"]) == ("verde", "giallo")
+    assert data.senza_fondamentali(df) == 1
