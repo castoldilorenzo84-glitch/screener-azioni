@@ -3,6 +3,9 @@ Screener Azioni USA & Europa — Medio Periodo
 Applicazione Streamlit per ricerca di opportunità di investimento.
 """
 
+import sys
+from pathlib import Path
+
 import streamlit as st
 
 st.set_page_config(
@@ -16,6 +19,31 @@ st.set_page_config(
         "About": "Screener Azioni USA & Europa — Ricerca diamanti grezzi",
     },
 )
+
+
+# ── Codice aggiornato dopo una pubblicazione ─────────────
+@st.cache_resource
+def _codice_caricato() -> dict:
+    return {}
+
+
+def _ricarica_se_cambiato() -> None:
+    """
+    Dopo una pubblicazione Streamlit rilegge le pagine ma può tenere in memoria i vecchi moduli
+    di utils/ e motore/, e gli import falliscono. Se i file sono cambiati, li fa rileggere.
+    """
+    radice = Path(__file__).resolve().parent
+    file = sorted(f for c in ("utils", "motore") for f in (radice / c).glob("*.py"))
+    impronta = [(f.name, f.stat().st_mtime_ns, f.stat().st_size) for f in file]
+    caricato = _codice_caricato()
+    if caricato.get("impronta") != impronta:
+        for nome in list(sys.modules):
+            if nome.split(".")[0] in ("utils", "motore"):
+                sys.modules.pop(nome, None)
+        caricato["impronta"] = impronta
+
+
+_ricarica_se_cambiato()
 
 # ── CSS globale per mobile + stile ──────────────────────
 st.markdown("""
