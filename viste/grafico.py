@@ -143,6 +143,7 @@ def mostra(ticker):
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
         margin=dict(l=10, r=10, t=30, b=10),
     )
+    fig.update_xaxes(tickformat="%m/%y")
     st.plotly_chart(fig, width="stretch", config={"displayModeBar": False, "scrollZoom": False})
 
     # ── Volume ────────────────────────────────────────────────────────────────
@@ -160,7 +161,8 @@ def mostra(ticker):
             margin=dict(l=10, r=10, t=10, b=10),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="#f9f9f9",
-            yaxis=dict(title="Volume", showgrid=True, gridcolor="#e0e0e0"),
+            xaxis=dict(tickformat="%m/%y"),
+            yaxis=dict(title="Azioni scambiate", showgrid=True, gridcolor="#e0e0e0"),
             showlegend=False,
         )
         st.plotly_chart(fig_vol, width="stretch")
@@ -171,7 +173,7 @@ def mostra(ticker):
         df_m.name = "ret_%"
         df_m = df_m.reset_index()
         df_m.columns = ["mese", "ret_%"]
-        df_m["mese"] = df_m["mese"].dt.strftime("%Y-%m")
+        df_m["mese"] = df_m["mese"].dt.strftime("%m/%y")
         colors = ["#2d7a2d" if v >= 0 else "#c0392b" for v in df_m["ret_%"]]
         fig_m = go.Figure(go.Bar(
             x=df_m["mese"], y=df_m["ret_%"],

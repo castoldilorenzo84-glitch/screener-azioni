@@ -11,7 +11,7 @@ import streamlit as st
 
 from motore.punteggi import PUNTEGGI, STOP, fascia
 from utils.config import valuta
-from viste.comuni import PROFILI, in_classifica, leggi, pct, prezzi, scelta, soldi
+from viste.comuni import PROFILI, chiedi_prezzo, in_classifica, leggi, pct, prezzi, scelta, soldi
 
 A_FAVORE, CONTRO = 0.65, 0.35
 
@@ -81,7 +81,8 @@ def motivi_e_rischi(ticker, schede, prova):
     righe = [
         f"- Nell'ultimo anno è arrivato a perdere il **{pct(-rischi['calo_1a'])}** da un massimo.",
         f"- Il giorno peggiore dell'ultimo anno: **{pct(rischi['giorno_peggiore'], decimali=1)}**.",
-        f"- Oscilla più del **{pct(rango)}** dei titoli in {area}.",
+        f"- Oscilla più del **{pct(rango)}** dei titoli in {area}." if rango >= 0.5
+        else f"- È fra i più tranquilli: oscilla meno del **{pct(1 - rango)}** dei titoli in {area}.",
         f"- In passato i titoli con un punteggio simile hanno perso almeno il 20% in 3 mesi "
         f"nel **{pct(frequenze['crollo_3m'])}** dei casi (media {pct(prova['medie'][area]['crollo_3m'])}).",
     ]
@@ -111,8 +112,10 @@ def uscita(ticker):
     if st.toggle("L'ho già comprato", key=f"comprato_{ticker}"):
         giorno = st.date_input("Quando", value=date.today(), format="DD/MM/YYYY", max_value=date.today(),
                                min_value=date.today() - timedelta(days=360), key=f"quando_{ticker}")
-        pagato = st.number_input(f"Prezzo pagato ({valuta(ticker).strip()})", min_value=0.01,
-                                 value=float(round(ultimo, 2)), key=f"pagato_{ticker}")
+        pagato = chiedi_prezzo(f"Prezzo pagato ({valuta(ticker).strip()})", f"pagato_{ticker}", ultimo)
+        if pagato is None:
+            st.caption("Scrivi il prezzo pagato per vedere il tuo livello di uscita.")
+            return
         massimo = max([pagato, *chiusure[chiusure.index >= pd.Timestamp(giorno)]])
     else:
         massimo = ultimo
@@ -126,5 +129,6 @@ def uscita(ticker):
     grafico = go.Figure(go.Scatter(x=chiusure.index, y=chiusure, line={"width": 2}, name="Prezzo"))
     grafico.add_hline(y=livello, line_dash="dash", line_color="#d62728", annotation_text="Uscita",
                       annotation_position="bottom left")
-    grafico.update_layout(height=260, margin={"l": 0, "r": 0, "t": 10, "b": 0}, showlegend=False, dragmode=False)
+    grafico.update_layout(height=260, margin={"l": 0, "r": 0, "t": 10, "b": 0}, showlegend=False, dragmode=False,
+                          xaxis={"tickformat": "%m/%y"})
     st.plotly_chart(grafico, width="stretch", config={"displayModeBar": False, "scrollZoom": False})

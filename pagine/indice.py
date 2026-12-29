@@ -10,7 +10,7 @@ import time
 from utils.config import MERCATI, settore_standard
 from utils.data import get_tickers_for_index, fetch_universe_data, senza_fondamentali
 from utils.scoring import apply_universe_ratings, select_auto_top_n, compute_universe_score
-from viste.comuni import segui
+from viste.comuni import nome, segui
 from utils.settori import get_sector_momentum, build_sector_table, sector_status_label, sector_bonus
 
 
@@ -257,6 +257,7 @@ if df is not None and not df.empty:
     )
 
     # ── Pulsanti di selezione ────────────────────────────────────────────────
+    spuntati = int(edited["✅ Seleziona"].sum())
     st.subheader("Aggiungi ai Seguiti")
 
     btn_col1, btn_col2, btn_col3 = st.columns([2, 2, 3])
@@ -270,7 +271,7 @@ if df is not None and not df.empty:
         )
         btn_auto = st.button(
             "Aggiungi i migliori",
-            type="primary",
+            type="secondary" if spuntati else "primary",
             width="stretch",
             help="Seleziona i migliori N: prima tutte le verdi, poi le gialle per score",
         )
@@ -278,7 +279,8 @@ if df is not None and not df.empty:
     with btn_col2:
         st.write("")
         btn_manuale = st.button(
-            "Aggiungi quelli spuntati",
+            f"Aggiungi i {spuntati} spuntati" if spuntati > 1 else "Aggiungi quello spuntato" if spuntati else "Aggiungi quelli spuntati",
+            type="primary" if spuntati else "secondary",
             width="stretch",
             help="Trasferisci i ticker che hai flaggato manualmente con la checkbox",
         )
@@ -286,7 +288,8 @@ if df is not None and not df.empty:
     with btn_col3:
         current_wl = st.session_state.get("watchlist_tickers", [])
         if current_wl:
-            st.page_link("pagine/seguiti.py", label=f"Segui già {len(current_wl)} titoli: vai ai Seguiti", icon="⭐")
+            st.page_link("pagine/seguiti.py", label=f"Vai ai Seguiti ({len(current_wl)})", icon="⭐")
+            st.caption(", ".join(map(nome, current_wl[:8])) + ("..." if len(current_wl) > 8 else ""))
         else:
             st.caption("Non segui ancora nessun titolo.")
 

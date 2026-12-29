@@ -9,7 +9,7 @@ import streamlit as st
 
 from utils.price_targets import LivelliPrezzo, calc_livelli_prezzo, calc_scale_out
 from utils.scoring import _PE_SETTORE
-from viste.comuni import numero, pct, soldi
+from viste.comuni import chiedi_prezzo, numero, pct, soldi
 
 AUTOMATICO = "Automatico"
 
@@ -136,18 +136,16 @@ def vendita_a_tappe(ticker, livelli):
                "sopra: non dicono che il titolo salirà.")
 
     with st.container(horizontal=True):
-        prezzo_entrata = st.number_input(
-            "Prezzo di acquisto",
-            value=float(round(livelli.prezzo_corrente, 2)),
-            min_value=0.01, step=0.01,
-            key=f"so_prezzo_{ticker}",
-        )
+        prezzo_entrata = chiedi_prezzo("Prezzo di acquisto", f"so_prezzo_{ticker}", livelli.prezzo_corrente,
+                                       se_vuoto=livelli.prezzo_corrente)
         quantita = st.number_input(
             "Quante azioni",
             value=10, min_value=1, step=1,
             key=f"so_qty_{ticker}",
         )
 
+    if prezzo_entrata is None:
+        return
     quote = st.container(horizontal=True)
     with quote:
         pct1_inp = st.number_input(

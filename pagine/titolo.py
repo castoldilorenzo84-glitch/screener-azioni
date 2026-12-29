@@ -8,7 +8,7 @@ import streamlit as st
 from utils import seguiti
 from utils.config import pulisci_ticker
 from viste import breve, dividendi, grafico, valore
-from viste.comuni import fatto, nome, pct, prezzi, scegli_titolo, scelta, segui, soldi
+from viste.comuni import fatto, in_classifica, nome, pct, prezzi, scegli_titolo, scelta, segui, soldi
 
 SEZIONI = {"In breve": breve, "Valore": valore, "Grafico": grafico, "Dividendi": dividendi}
 
@@ -25,6 +25,11 @@ st.title(nome(ticker))
 storia = prezzi(ticker)
 if storia is None:
     st.warning(f"Yahoo non dà il prezzo di {ticker}. Controlla la sigla o riprova fra qualche minuto.")
+    if ticker not in in_classifica():
+        if ticker in seguiti.elenco() and st.button("Togli dai Seguiti"):
+            seguiti.togli([ticker])
+            st.rerun()
+        st.stop()
 else:
     chiusure = storia["close"]
     a, b = st.columns(2)

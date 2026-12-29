@@ -48,6 +48,9 @@ _ricarica_se_cambiato()
 from utils import seguiti  # noqa: E402  (dopo la rilettura dei moduli)
 
 # ── Stile ────────────────────────────────────────────────
+# La barra copre il testo che scorre sotto, quindi serve lo sfondo pieno del tema in uso.
+sfondo = "#171614" if st.context.theme.type == "dark" else "#ffffff"
+st.markdown("<style>.st-key-barra { background: %s; }</style>" % sfondo, unsafe_allow_html=True)
 st.markdown("""
 <style>
 [data-testid="stMainBlockContainer"] { padding-top: 3.5rem; padding-bottom: 4rem; }
@@ -58,8 +61,8 @@ st.markdown("""
 footer { visibility: hidden; }
 
 /* Barra delle pagine: sempre in vista, cinque voci uguali */
-.st-key-barra { position: sticky; top: 3rem; z-index: 100; background: var(--st-background-color, #fff);
-    border-bottom: 1px solid rgba(128,128,128,.3); padding: .3rem 0; }
+[data-testid="stLayoutWrapper"]:has(> .st-key-barra) { position: sticky; top: 3.7rem; z-index: 100; }
+.st-key-barra { border-bottom: 1px solid rgba(128,128,128,.3); padding: .3rem 0; }
 .st-key-barra [data-testid="stHorizontalBlock"], .st-key-barra { flex-wrap: nowrap; gap: .15rem; }
 .st-key-barra [data-testid="stElementContainer"], .st-key-barra [data-testid="stPageLink"] { flex: 1 1 0; min-width: 0; width: 100%; }
 .st-key-barra a { flex-direction: column; justify-content: center; gap: 0; padding: .3rem 0; min-height: 48px; }

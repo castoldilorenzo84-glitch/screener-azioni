@@ -8,7 +8,7 @@ import streamlit as st
 from utils import seguiti
 from utils.data import fetch_prices_batch
 from viste import confronto, storia
-from viste.comuni import apri, fatto, nome, pct, scegli_titolo, scelta, segui, soldi
+from viste.comuni import apri, fatto, guida_google, nome, pct, scegli_titolo, scelta, segui, soldi
 
 
 def lista():
@@ -22,6 +22,7 @@ def lista():
     elif s["seguiti_stato"] == "indirizzo" and seguiti.elenco():
         st.info("La lista è salvata nell'indirizzo di questa pagina: **aggiungila ai preferiti del telefono** per "
                 "ritrovarla. Con Google Sheets collegato si salva da sola.")
+        guida_google()
 
     giro = s.setdefault("seguiti_giro", 0)
     if nuovo := scegli_titolo("Aggiungi un titolo", chiave=f"seguiti_nuovo_{giro}"):
@@ -48,7 +49,7 @@ def lista():
             if st.button(testo, key=f"apri_{t}", width="stretch"):
                 apri(t)
     with st.expander("Togli titoli o aggiungine molti insieme"):
-        via = st.multiselect("Da togliere", titoli, format_func=nome, placeholder="Scegli")
+        via = st.pills("Da togliere", titoli, format_func=nome, selection_mode="multi", key=f"via_{len(titoli)}")
         if st.button("Togli", disabled=not via):
             seguiti.togli(via)
             fatto(f"Tolti dai Seguiti: {len(via)}")

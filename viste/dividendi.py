@@ -47,15 +47,13 @@ def mostra(ticker):
         y=df_plot["dividendo"],
         name="Dividendo",
         marker_color="#2d7a2d",
-        text=[soldi(v, ticker, decimali=3) for v in df_plot["dividendo"]],
-        textposition="outside",
     ))
     # Linea trend
     if len(df_plot) >= 4:
         ma = df_plot["dividendo"].rolling(4).mean()
         fig.add_trace(go.Scatter(
             x=df_plot["date"], y=ma,
-            name="Media mobile 4 periodi",
+            name="Media degli ultimi 4",
             line=dict(color="#b38600", width=2, dash="dash"),
         ))
 
@@ -77,19 +75,9 @@ def mostra(ticker):
     df_table["variazione"] = df_table["dividendo"].pct_change(-1) * 100  # rispetto al precedente
 
     st.dataframe(
-        df_table[["data", "dividendo", "variazione"]].rename(columns={
-            "data": "Data di stacco",
-            "dividendo": "Dividendo",
-            "variazione": "Variazione",
-        }),
-        column_config={
-            "Data di stacco": st.column_config.TextColumn("Data di stacco"),
-            "Dividendo": st.column_config.NumberColumn("Dividendo", format="%.4f"),
-            "Variazione": st.column_config.NumberColumn("Variazione", format="%.1f%%"),
-        },
-        width="stretch",
-        hide_index=True,
-    )
+        df_table[["data", "dividendo", "variazione"]].set_axis(["Data di stacco", "Dividendo", "Variazione"], axis=1)
+        .style.format({"Dividendo": lambda x: soldi(x, ticker, decimali=3), "Variazione": lambda x: pct(x / 100, True, 1)}),
+        width="stretch", hide_index=True)
 
     # Solo anni completi: quello in corso, e il primo se l'elenco è tagliato, falserebbero la crescita.
     per_anno = df_div.groupby(df_div["date"].dt.year.rename("anno"))["dividendo"].sum()

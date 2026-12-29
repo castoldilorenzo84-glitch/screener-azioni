@@ -8,6 +8,7 @@ pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest
 
 from utils import data, notifiche, scoring, seguiti, storage
+from viste import comuni
 from utils.config import TICKER_MAP, pulisci_ticker, settore_standard, valuta
 from utils.price_targets import ScaleOutPlan
 
@@ -29,6 +30,9 @@ class Foglio:
 
     def append_row(self, r):
         self.righe.append(r)
+
+    def insert_row(self, r, n):
+        self.righe.insert(n - 1, list(r))
 
     def append_rows(self, righe):
         self.righe.extend(righe)
@@ -95,14 +99,12 @@ def test_paper_trading_in_euro(monkeypatch):
                "prezzo_uscita", "data_uscita", "stato", "note", "score_entrata"]
     foglio = Foglio([colonne,
                      [1, "2026-01-01 10:00:00", "KO", "", "Long", 10, 50, "", "", "Aperta", "", ""],
-                     [2, "2026-01-01 10:00:00", "SHEL.L", "", "Long", 10, 2000, 3000, "2026-02-01 10:00:00", "Chiusa", "", ""]])
+                     [2, "2026-01-01 10:00:00", "SHEL.L", "", "Long", 10, 2000, 3000, 46054, "Chiusa", "", ""]])
     monkeypatch.setattr(storage, "apri_foglio", lambda *a: foglio)
     monkeypatch.setattr(storage, "gdrive_available", lambda: True)
     monkeypatch.setattr(data, "cambi_in_euro", lambda: {"€": 1.0, "$": 0.5, "p ": 0.01})
-    # Ultima riga senza prezzo per KO: borsa chiusa quel giorno.
-    prezzi = pd.DataFrame({("Close", "KO"): [60.0, np.nan], ("Close", "ENI.MI"): [1.0, 2.0]},
-                          index=pd.to_datetime(["2026-01-05", "2026-01-06"]))
-    monkeypatch.setattr(data.yf, "download", lambda *a, **k: prezzi)
+    storia = pd.DataFrame({"close": [80.0, 60.0]}, index=pd.to_datetime(["2026-01-05", "2026-01-06"]))
+    monkeypatch.setattr(comuni, "_prezzi", lambda t, anni: storia)
     pagina = pathlib.Path(__file__).resolve().parent.parent / "pagine" / "portafoglio.py"
     a = AppTest.from_file(str(pagina), default_timeout=30).run()
     assert not a.exception
@@ -110,6 +112,11 @@ def test_paper_trading_in_euro(monkeypatch):
     # KO: 10 x 10 $ x 0,5 = 50 €; Shell: 10 x 1000 pence x 0,01 = 100 €
     assert metriche["Guadagno totale"] == "+150,00 €"
     assert a.dataframe[0].value["Guadagno %"].iloc[0] == pytest.approx(20)
+    # Il massimo dopo l'acquisto è 80: si esce sotto 68, e 60 è già sotto.
+    assert a.dataframe[0].value["Esci sotto"].iloc[0] == pytest.approx(68)
+    assert any("Sotto il livello di uscita" in e.value for e in a.error)
+    # Google aveva trasformato la data di vendita in un numero: 46054 è il 1/2/2026.
+    assert any("Giorni" in d.value and d.value["Giorni"].iloc[0] == 30 for d in a.dataframe)
 
 
 def test_nomi_della_qualita_dati(monkeypatch):
@@ -201,3 +208,20 @@ def test_google_che_non_risponde_non_e_una_storia_vuota(monkeypatch):
 def test_terza_tappa_di_vendita():
     p = ScaleOutPlan("KO", 10, 100, 11, 12, 13, 0.5, 0.5, 0.4)
     assert (p.qty1, p.qty2, p.qty3) == (50, 25, 10)
+
+
+def test_seguiti_con_foglio_senza_intestazione(lista_su_google):
+    foglio, _, stato = lista_su_google
+    foglio.righe.clear()
+    seguiti.carica()
+    seguiti.aggiungi(["MSFT"])
+    seguiti.aggiungi(["KO"])
+    assert [r[0] for r in foglio.righe] == ["ticker", "MSFT", "KO"] and stato["seguiti_stato"] == "salvata"
+
+
+@pytest.mark.parametrize("scritto, letto", [("90,5", 90.5), ("90.5", 90.5), ("1.234,50 €", 1234.5), ("", None),
+                                            ("abc", None), ("-3", None)])
+def test_prezzo_scritto_con_la_virgola(monkeypatch, scritto, letto):
+    monkeypatch.setattr(comuni.st, "text_input", lambda *a, **k: scritto)
+    monkeypatch.setattr(comuni.st, "error", lambda *a: None)
+    assert comuni.chiedi_prezzo("Prezzo", "k") == letto

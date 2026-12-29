@@ -67,14 +67,14 @@ def pct(x, segno=False, decimali=0) -> str:
 
 # ── Prezzi ───────────────────────────────────────────────
 @st.cache_data(ttl=3600, show_spinner="Leggo il prezzo...")
-def _prezzi(ticker):
-    return Yahoo(pausa=0.5).scarica(ticker, 1)
+def _prezzi(ticker, anni=1):
+    return Yahoo(pausa=0.5).scarica(ticker, anni)
 
 
-def prezzi(ticker):
-    """Un anno di prezzi, o None se Yahoo non risponde (l'errore non resta in memoria)."""
+def prezzi(ticker, anni=1):
+    """I prezzi delle sedute chiuse, o None se Yahoo non risponde (l'errore non resta in memoria)."""
     try:
-        return _prezzi(ticker)
+        return _prezzi(ticker, anni)
     except ErroreFonte:
         return None
 
@@ -88,14 +88,46 @@ def scegli_titolo(etichetta, scelto=None, chiave=None):
         etichetta, opzioni, index=opzioni.index(scelto) if scelto else None, key=chiave,
         format_func=lambda t: f"{nome(t)} ({t})" if nome(t) != t else t,
         placeholder="Scrivi il nome o la sigla", accept_new_options=True)
-    return pulisci_ticker(risposta) if risposta else None
+    if not risposta or risposta in opzioni:
+        return risposta or None
+    # Scritto a mano: "eni" vuol dire Eni S.p.A., se nessun titolo ha quella sigla.
+    ticker = pulisci_ticker(risposta)
+    per_nome = [t for t in opzioni if nome(t).lower().split()[0].strip(".,") == risposta.strip(" .").lower()]
+    return ticker if ticker in opzioni or len(per_nome) != 1 else per_nome[0]
+
+
+def chiedi_prezzo(etichetta, chiave, ultimo=None, se_vuoto=None):
+    """
+    Un prezzo scritto a mano, con la virgola o con il punto. Parte vuoto: in un campo già pieno,
+    sul telefono, le cifre si aggiungono in coda e ne esce un prezzo sbagliato.
+    """
+    testo = st.text_input(etichetta, key=chiave, placeholder=f"Ultima chiusura: {numero(ultimo)}" if ultimo else "Es. 90,50")
+    pulito = testo.strip(" $€p").replace(" ", "")
+    if not pulito:
+        return se_vuoto
+    if "," in pulito:
+        pulito = pulito.replace(".", "").replace(",", ".")
+    try:
+        prezzo = float(pulito)
+    except ValueError:
+        prezzo = 0
+    if not 0 < prezzo < float("inf"):
+        st.error("Scrivi solo il prezzo, per esempio 90,50.")
+        return None
+    return prezzo
+
+
+def guida_google():
+    st.link_button("Come collegare Google Sheets (gratis)",
+                   "https://github.com/castoldilorenzo84-glitch/screener-azioni#4-google-sheets-per-i-preferiti")
 
 
 def apri(ticker, profilo=None):
     """Apre la scheda di un titolo."""
     st.session_state["titolo"], st.session_state["sezione"] = ticker, "In breve"
-    if profilo:
-        st.session_state["profilo"] = profilo
+    t = in_classifica().get(ticker)
+    if profilo or t:   # senza indicazioni, il profilo in cui il titolo è messo meglio
+        st.session_state["profilo"] = profilo or min(PROFILI, key=lambda p: t[f"posto_{p}"])
     st.switch_page("pagine/titolo.py")
 
 

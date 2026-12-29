@@ -8,13 +8,12 @@ from datetime import date, datetime
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-import yfinance as yf
 
 from motore.punteggi import STOP
 from utils.config import valuta
 from utils.data import cambi_in_euro
 from utils.storage import GoogleNonRisponde, apri_foglio, gdrive_available, leggi_righe
-from viste.comuni import apri, euro, fatto, nome, prezzi, scegli_titolo, soldi
+from viste.comuni import apri, chiedi_prezzo, euro, fatto, guida_google, nome, numero, pct, prezzi, scegli_titolo, soldi
 
 # ══════════════════════════════════════════════
 # STORAGE SU GOOGLE SHEETS
@@ -30,6 +29,13 @@ def _get_pt_sheet():
     return apri_foglio(PT_SHEET, "Operazioni", PT_COLS)
 
 
+def _data(x):
+    """Google può aver trasformato la data in un numero: i giorni dal 30/12/1899."""
+    if isinstance(x, (int, float)):
+        return pd.Timestamp("1899-12-30") + pd.Timedelta(days=x) if pd.notna(x) else pd.NaT
+    return pd.to_datetime(x, errors="coerce")
+
+
 @st.cache_data(ttl=300, show_spinner=False)
 def _load_operazioni() -> pd.DataFrame:
     """Le operazioni salvate. Un errore di Google non è un portafoglio vuoto: solleva GoogleNonRisponde."""
@@ -39,7 +45,7 @@ def _load_operazioni() -> pd.DataFrame:
     try:
         df = pd.DataFrame(leggi_righe(ws), columns=PT_COLS)
         for col in ["data_apertura", "data_uscita"]:
-            df[col] = pd.to_datetime(df[col], errors="coerce")
+            df[col] = df[col].map(_data)
         for col in ["quantita", "prezzo_entrata", "prezzo_uscita", "score_entrata"]:
             df[col] = pd.to_numeric(df[col], errors="coerce")
         return df
@@ -70,8 +76,9 @@ def _aggiorna_uscita(op_id: str, prezzo_uscita: float, giorno: date, note: str =
         valori = {"prezzo_uscita": prezzo_uscita, "data_uscita": f"{giorno} 00:00:00", "stato": "Chiusa"}
         if note:
             valori["note"] = note
-        for colonna, valore in valori.items():
-            ws.update_cell(cell.row, PT_COLS.index(colonna) + 1, valore)
+        # In un colpo solo, e RAW perché Google non trasformi la data in un numero.
+        ws.batch_update([{"range": f"{chr(ord('A') + PT_COLS.index(c))}{cell.row}", "values": [[v]]}
+                         for c, v in valori.items()], value_input_option="RAW")
         _load_operazioni.clear()
         return True
     except Exception:
@@ -102,14 +109,6 @@ def calc_pnl(row: pd.Series, prezzo_attuale: float = None) -> dict:
             "costo": p_in * qty}
 
 
-def scarica_chiusure(tickers: list) -> pd.DataFrame:
-    """Due anni di chiusure; una tabella vuota se Yahoo non risponde."""
-    try:
-        return yf.download(tickers, period="2y", interval="1d", auto_adjust=True, progress=False)["Close"]
-    except Exception:
-        return pd.DataFrame()
-
-
 # ══════════════════════════════════════════════
 # PAGINA
 # ══════════════════════════════════════════════
@@ -118,7 +117,7 @@ st.title("I miei acquisti")
 
 if not gdrive_available():
     st.info("**Per usare questa pagina serve Google Sheets**, dove l'app salva gli acquisti. Non è ancora collegato.")
-    st.caption("La guida passo per passo è nel README del progetto, punto 4. È gratis.")
+    guida_google()
     st.stop()
 try:
     df_op = _load_operazioni()
@@ -139,11 +138,11 @@ def registra():
     st.session_state["acquisto"] = ticker
     k = f"{ticker}_{giro}"
     storia = prezzi(ticker)
-    ultimo = float(round(storia["close"].iloc[-1], 2)) if storia is not None else None
+    ultimo = float(storia["close"].iloc[-1]) if storia is not None else None
     a, b = st.columns(2)
     quantita = a.number_input("Quante azioni", min_value=0.0001, value=None, step=1.0, format="%g", key=f"pt_qty_{k}")
-    prezzo = b.number_input(f"Prezzo pagato ({valuta(ticker).strip()})", min_value=0.0001, value=ultimo, step=0.01,
-                            key=f"pt_price_{k}", help="È già scritta l'ultima chiusura: metti il prezzo vero dell'ordine")
+    with b:
+        prezzo = chiedi_prezzo(f"Prezzo pagato ({valuta(ticker).strip()})", f"pt_price_{k}", ultimo)
     giorno = st.date_input("Quando", value=date.today(), max_value=date.today(), format="DD/MM/YYYY", key=f"pt_data_{k}")
     note = st.text_input("Perché lo compri (facoltativo)", key=f"pt_note_{k}")
 
@@ -173,9 +172,8 @@ with st.expander("➕ Registra un acquisto", expanded=bool(st.session_state.get(
 
 # ── Conti ────────────────────────────────────────────────
 aperte, chiuse = df_op[df_op["stato"] == "Aperta"], df_op[df_op["stato"] == "Chiusa"]
-chiusure = scarica_chiusure(aperte["ticker"].dropna().unique().tolist()) if len(aperte) else pd.DataFrame()
-# Le borse hanno festivi diversi: per ogni titolo vale l'ultima chiusura disponibile.
-ultimi = {t: float(chiusure[t].dropna().iloc[-1]) for t in chiusure if chiusure[t].notna().any()}
+chiusure = {t: storia["close"] for t in aperte["ticker"].unique() if t and (storia := prezzi(t, 2)) is not None}
+ultimi = {t: float(c.iloc[-1]) for t, c in chiusure.items()}
 cambi = cambi_in_euro() if not df_op.empty else {}
 
 
@@ -195,23 +193,22 @@ def righe(operazioni, chiusa):
             riga |= {"Venduto a": op["prezzo_uscita"], "Venduto il": op["data_uscita"],
                      "Giorni": (op["data_uscita"] - op["data_apertura"]).days}
         else:
-            dopo = chiusure.loc[chiusure.index >= op["data_apertura"], t].dropna() if t in ultimi else []
+            dopo = chiusure[t][chiusure[t].index >= op["data_apertura"]] if t in ultimi else []
             riga |= {"Prezzo ora": ultimi.get(t), "Esci sotto": max([op["prezzo_entrata"], *dopo]) * (1 - STOP)}
         elenco.append(riga)
     return pd.DataFrame(elenco)
 
 
 def tabella(df, colonne):
-    st.dataframe(df[colonne], width="stretch", hide_index=True, column_config={
-        "Titolo": st.column_config.TextColumn(width="small"),
-        "Guadagno %": st.column_config.NumberColumn(format="%+.1f%%", width="small"),
-        "Guadagno €": st.column_config.NumberColumn(format="%+.2f", width="small"),
-        "Esci sotto": st.column_config.NumberColumn(format="%.2f", width="small"),
-        "Guadagno in valuta": st.column_config.NumberColumn(format="%+.2f"),
-        **{c: st.column_config.NumberColumn(format="%.2f") for c in ("Pagato", "Prezzo ora", "Venduto a")},
-        **{c: st.column_config.DateColumn(format="DD/MM/YYYY") for c in ("Comprato il", "Venduto il")},
-        "Punteggio": st.column_config.NumberColumn(format="%.3f"),
-    })
+    percento = {c: lambda x: pct(x / 100, True, 1) for c in ("Guadagno %",)}
+    importi = {c: lambda x: numero(x, 2, True) for c in ("Guadagno €", "Guadagno in valuta")}
+    prezzi_ = {c: numero for c in ("Esci sotto", "Pagato", "Prezzo ora", "Venduto a")}
+    altri = {"Azioni": "{:g}".format, "Punteggio": lambda x: numero(x, 3), "Giorni": lambda x: numero(x, 0),
+             **{c: lambda x: f"{x:%d/%m/%Y}" if pd.notna(x) else "—" for c in ("Comprato il", "Venduto il")}}
+    formati = {c: f for c, f in {**percento, **importi, **prezzi_, **altri}.items() if c in colonne}
+    vista = df[colonne].astype({c: float for c in (*percento, *importi, *prezzi_, "Punteggio") if c in colonne})
+    st.dataframe(vista.style.format(formati), width="stretch", hide_index=True, column_config={
+        c: st.column_config.Column(width="small") for c in ("Titolo", "Guadagno %", "Guadagno €", "Esci sotto", "Giorni")})
 
 
 df_ap, df_ch = righe(aperte, False), righe(chiuse.sort_values("data_uscita"), True)
@@ -238,15 +235,19 @@ else:
     st.caption(f"«Esci sotto» è il {STOP:.0%} sotto il massimo dopo l'acquisto, nella valuta del titolo. "
                "Euro al cambio di oggi. Le commissioni non sono contate.")
 
-    voci = {f"{r['Titolo']} · {r['Azioni']:g} azioni del {r['Comprato il']:%d/%m/%Y}" if pd.notna(r["Comprato il"])
-            else f"{r['Titolo']} · {r['Azioni']:g} azioni ({r['id']})": r for _, r in df_ap.iterrows()}
+    voci = {r["id"]: r for _, r in df_ap.iterrows()}
+
+    def descrivi(i):
+        r = voci[i]
+        dal = f" il {r['Comprato il']:%d/%m/%Y}" if pd.notna(r["Comprato il"]) else ""
+        return f"{r['Titolo']}, {r['Azioni']:g} azioni a {soldi(r['Pagato'], r['Sigla'])}{dal}"
+
     with st.expander("Registra una vendita"):
-        r = voci[st.selectbox("Quale acquisto", list(voci), key="sel_close")]
-        adesso = r["Prezzo ora"]
-        p_out = st.number_input(f"Prezzo di vendita ({valuta(r['Sigla']).strip()})", min_value=0.0001, step=0.01,
-                                value=float(round(adesso, 2)) if pd.notna(adesso) else None, key=f"p_out_{r['id']}")
+        r = voci[st.selectbox("Quale acquisto", list(voci), format_func=descrivi, key="sel_close")]
+        p_out = chiedi_prezzo(f"Prezzo di vendita ({valuta(r['Sigla']).strip()})", f"p_out_{r['id']}", r["Prezzo ora"])
+        comprato = r["Comprato il"].date() if pd.notna(r["Comprato il"]) else None
         giorno = st.date_input("Quando", value=date.today(), max_value=date.today(), format="DD/MM/YYYY",
-                               key=f"d_out_{r['id']}")
+                               min_value=comprato, key=f"d_out_{r['id']}")
         note_ch = st.text_input("Note (facoltative)", key=f"note_close_{r['id']}")
         if st.button("Salva vendita", type="primary", width="stretch", disabled=not p_out):
             # La nota di vendita si aggiunge al motivo dell'acquisto, senza cancellarlo.

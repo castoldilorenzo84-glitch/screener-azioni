@@ -6,20 +6,20 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from utils.config import AIUTO_TIER, nome_tier, pulisci_ticker, valuta
+from utils.config import AIUTO_TIER, nome_tier, pulisci_ticker
 from utils.data import fetch_watchlist_all, fetch_watchlist_ticker
 from utils.scoring import compute_watchlist_scores
 from utils.storage import (GoogleNonRisponde, delete_ticker_history, gdrive_available, get_ticker_evolution,
                            get_tracked_tickers, load_preferiti, save_snapshot)
-from viste.comuni import fatto, nome
+from viste.comuni import fatto, guida_google, nome, numero, soldi
 
 
 def mostra():
     st.caption("Ogni salvataggio fotografa prezzo e bilanci di quel giorno. Serve a vedere come cambia un'azienda "
                "e a far partire gli avvisi su Telegram.")
     if not gdrive_available():
-        st.info("**Per la Storia serve Google Sheets**, che non è ancora collegato. "
-                "La guida passo per passo è nel README del progetto, punto 4.")
+        st.info("**Per la Storia serve Google Sheets**, che non è ancora collegato.")
+        guida_google()
         return
 
     # ── Carica dati ───────────────────────────────────────────────────────────────
@@ -112,7 +112,6 @@ def mostra():
     if not sel_ticker:
         return
 
-    simbolo = valuta(sel_ticker)
 
     # ── Evoluzione del ticker selezionato ────────────────────────────────────────
     evo = get_ticker_evolution(sel_ticker, pref_df)
@@ -132,8 +131,8 @@ def mostra():
         now  = float(val_now  * pct_mult) if pd.notna(val_now)  else None
         prev = float(val_first * pct_mult) if pd.notna(val_first) else None
         delta = now - prev if now is not None and prev is not None else None
-        val_str  = f"{now:{fmt}}" if now  is not None else "—"
-        dlt_str  = f"{delta:+{fmt}}" if delta is not None else None
+        val_str  = numero(now, int(fmt[1]))
+        dlt_str  = numero(delta, int(fmt[1]), True) if delta is not None else None
         return label, val_str, dlt_str
 
     m1, m2, m3, m4, m5 = st.columns(5)
@@ -167,14 +166,14 @@ def mostra():
                 y=float(first["prezzo"]),
                 line_dash="dash",
                 line_color="#999",
-                annotation_text=f"Inizio: {simbolo}{float(first['prezzo']):.2f}",
+                annotation_text=f"Inizio: {soldi(first['prezzo'], sel_ticker)}",
             )
             fig.update_layout(
                 height=320,
                 margin=dict(l=10, r=10, t=20, b=10),
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="#f9f9f9",
-                xaxis=dict(showgrid=True, gridcolor="#e0e0e0"),
+                xaxis=dict(tickformat="%m/%y", showgrid=True, gridcolor="#e0e0e0"),
                 yaxis=dict(title="Prezzo", showgrid=True, gridcolor="#e0e0e0"),
             )
             st.plotly_chart(fig, width="stretch")
@@ -209,7 +208,7 @@ def mostra():
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="#f9f9f9",
                 yaxis=dict(title="%", showgrid=True, gridcolor="#e0e0e0"),
-                xaxis=dict(showgrid=True, gridcolor="#e0e0e0"),
+                xaxis=dict(tickformat="%m/%y", showgrid=True, gridcolor="#e0e0e0"),
                 legend=dict(orientation="h"),
             )
             st.plotly_chart(fig2, width="stretch")

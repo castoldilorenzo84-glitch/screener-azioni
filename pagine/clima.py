@@ -32,8 +32,9 @@ with col_m:
     mercato_sel = st.selectbox(
         "Mercato",
         options=get_mercati_disponibili(),
-        key="ml_mercato",
+        index=get_mercati_disponibili().index(st.session_state.get("clima_mercato", get_mercati_disponibili()[0])),
     )
+    st.session_state["clima_mercato"] = mercato_sel
 with col_b:
     st.write("")
     if st.button("Aggiorna", width="stretch"):
@@ -156,6 +157,7 @@ with st.spinner(f"Caricamento {bench_ticker}..."):
                 x=ma200.index, y=ma200, name="Media 200 giorni",
                 line=dict(color="#8e44ad", width=2, dash="dash"),
             ))
+            fig2.update_xaxes(tickformat="%m/%y")
             fig2.update_layout(
                 height=320,
                 margin=dict(l=10, r=10, t=40, b=10),

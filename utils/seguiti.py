@@ -11,7 +11,7 @@ import streamlit as st
 
 from utils.config import pulisci_ticker
 from utils.segreti import leggi_segreto
-from utils.storage import SHEET_NAME_DEFAULT, apri_foglio, gdrive_available, leggi_righe
+from utils.storage import SHEET_NAME_DEFAULT, apri_foglio, gdrive_available
 
 COLONNE = ["ticker", "data"]
 PARAMETRO = "seguiti"
@@ -24,14 +24,19 @@ def _sincronizza() -> None:
         ws = apri_foglio(leggi_segreto("GSHEET_NAME", SHEET_NAME_DEFAULT), "Watchlist", COLONNE)
         if ws is None:
             raise ConnectionError
-        righe = [str(r["ticker"]) for r in leggi_righe(ws)]
-        for i in reversed(range(len(righe))):
-            if righe[i] in s["seguiti_da_togliere"]:
-                ws.delete_rows(i + 2)   # la riga 1 è l'intestazione
-        nuovi = [t for t in s["seguiti_da_aggiungere"] if t not in righe]
+        valori = ws.get_all_values()
+        if not valori or valori[0][:len(COLONNE)] != COLONNE:   # foglio creato a metà o a mano
+            ws.insert_row(COLONNE, 1)
+            valori = [COLONNE, *(v for v in valori if any(v))]
+        dal_foglio = {v[0]: v[1] for v in valori[1:] if v[0]}
+        for i in reversed(range(1, len(valori))):
+            if valori[i][0] in s["seguiti_da_togliere"]:
+                ws.delete_rows(i + 1)
+                dal_foglio.pop(valori[i][0], None)
+        nuovi = {t: s["seguiti_date"][t] for t in s["seguiti_da_aggiungere"] if t not in dal_foglio}
         if nuovi:
-            ws.append_rows([[t, s["seguiti_date"][t]] for t in nuovi])
-        dal_foglio = {str(r["ticker"]): str(r["data"]) for r in leggi_righe(ws) if r["ticker"]}
+            ws.append_rows([[t, d] for t, d in nuovi.items()])
+            dal_foglio |= nuovi
     except Exception:
         s["seguiti_stato"] = "errore"
         return
