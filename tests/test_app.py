@@ -1,4 +1,6 @@
 """Prove dell'app Streamlit senza rete: Google Sheets e Yahoo sono sostituiti."""
+import pathlib
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -94,7 +96,6 @@ def test_avvisi_solo_fra_score_confrontabili():
 
 
 def test_paper_trading_in_euro(monkeypatch):
-    import pathlib
     colonne = ["id", "data_apertura", "ticker", "nome", "direzione", "quantita", "prezzo_entrata",
                "prezzo_uscita", "data_uscita", "stato", "note", "score_entrata"]
     foglio = Foglio([colonne,
@@ -117,6 +118,28 @@ def test_paper_trading_in_euro(monkeypatch):
     assert any("Sotto il livello di uscita" in e.value for e in a.error)
     # Google aveva trasformato la data di vendita in un numero: 46054 è il 1/2/2026.
     assert any("Giorni" in d.value and d.value["Giorni"].iloc[0] == 30 for d in a.dataframe)
+
+
+def test_due_acquisti_uguali_restano_distinti(monkeypatch):
+    # Streamlit riconosce la scelta dal testo: con testi uguali la vendita finirebbe sull'acquisto sbagliato.
+    comuni.st.cache_data.clear()
+    colonne = ["id", "data_apertura", "ticker", "nome", "direzione", "quantita", "prezzo_entrata",
+               "prezzo_uscita", "data_uscita", "stato", "note", "score_entrata"]
+    foglio = Foglio([colonne] + [[i, "2026-01-01 10:00:00", "KO", "", "Long", 10, 50, "", "", "Aperta", "", ""]
+                                 for i in (1, 2, 3)])
+    monkeypatch.setattr(storage, "apri_foglio", lambda *a: foglio)
+    monkeypatch.setattr(storage, "gdrive_available", lambda: True)
+    monkeypatch.setattr(data, "cambi_in_euro", lambda: {"$": 0.5})
+    storia = pd.DataFrame({"close": [80.0, 60.0]}, index=pd.to_datetime(["2026-01-05", "2026-01-06"]))
+    monkeypatch.setattr(comuni, "_prezzi", lambda t, anni: storia)
+    pagina = pathlib.Path(__file__).resolve().parent.parent / "pagine" / "portafoglio.py"
+    a = AppTest.from_file(str(pagina), default_timeout=30).run()
+    scelta = a.selectbox(key="sel_close")
+    assert len(set(scelta.options)) == 3
+    primo = scelta.value
+    a = a.text_input(key=f"p_out_{primo}").input("70").run()
+    assert not a.exception and a.selectbox(key="sel_close").value == primo
+    assert a.text_input(key=f"p_out_{primo}").value == "70"
 
 
 def test_nomi_della_qualita_dati(monkeypatch):

@@ -8,7 +8,7 @@ import streamlit as st
 from utils import seguiti
 from utils.data import fetch_prices_batch
 from viste import confronto, storia
-from viste.comuni import apri, fatto, guida_google, nome, pct, scegli_titolo, scelta, segui, soldi
+from viste.comuni import apri, con_sigla, fatto, guida_google, nome, pct, scegli_titolo, scelta, segui, soldi
 
 
 def lista():
@@ -49,7 +49,7 @@ def lista():
             if st.button(testo, key=f"apri_{t}", width="stretch"):
                 apri(t)
     with st.expander("Togli titoli o aggiungine molti insieme"):
-        via = st.pills("Da togliere", titoli, format_func=nome, selection_mode="multi", key=f"via_{len(titoli)}")
+        via = st.pills("Da togliere", titoli, format_func=con_sigla, selection_mode="multi", key=f"via_{len(titoli)}")
         if st.button("Togli", disabled=not via):
             seguiti.togli(via)
             fatto(f"Tolti dai Seguiti: {len(via)}")

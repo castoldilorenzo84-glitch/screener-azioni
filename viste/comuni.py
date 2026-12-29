@@ -41,6 +41,15 @@ def nome(ticker: str) -> str:
     return in_classifica().get(ticker, {}).get("nome") or ticker
 
 
+def con_sigla(ticker: str) -> str:
+    """
+    Nome e sigla, per i menu di scelta. Streamlit riconosce la scelta dal testo mostrato: con il solo
+    nome, GOOG e GOOGL (entrambi "Alphabet Inc.") si scambierebbero fra loro.
+    """
+    n = nome(ticker)
+    return f"{n} ({ticker})" if n != ticker else ticker
+
+
 # ── Formati ──────────────────────────────────────────────
 def _vuoto(x) -> bool:
     return x is None or (isinstance(x, float) and not math.isfinite(x))
@@ -86,7 +95,7 @@ def scegli_titolo(etichetta, scelto=None, chiave=None):
     opzioni = sorted({*noti, *seguiti.elenco(), *([scelto] if scelto else [])}, key=lambda t: nome(t).lower())
     risposta = st.selectbox(
         etichetta, opzioni, index=opzioni.index(scelto) if scelto else None, key=chiave,
-        format_func=lambda t: f"{nome(t)} ({t})" if nome(t) != t else t,
+        format_func=con_sigla,
         placeholder="Scrivi il nome o la sigla", accept_new_options=True)
     if not risposta or risposta in opzioni:
         return risposta or None

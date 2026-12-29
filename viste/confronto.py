@@ -11,7 +11,7 @@ from utils.data import fetch_watchlist_all, get_fmp_key, problemi
 from utils.scoring import compute_watchlist_scores
 from utils.storage import gdrive_available, save_snapshot
 from viste import primi5
-from viste.comuni import nome
+from viste.comuni import con_sigla
 
 VOCI = {
     "mom_6m":  "Rendimento a 6 mesi",
@@ -110,7 +110,7 @@ def mostra():
             with pref_col1:
                 save_selection = st.multiselect(
                     "Quali titoli",
-                    options=display["ticker"].tolist(), format_func=nome, placeholder="Scegli",
+                    options=display["ticker"].tolist(), format_func=con_sigla, placeholder="Scegli",
                     key="save_pref_selection",
                 )
                 note_pref = st.text_input("Note (facoltative)", key="note_preferiti")

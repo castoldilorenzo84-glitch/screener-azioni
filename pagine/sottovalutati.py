@@ -18,7 +18,7 @@ import plotly.graph_objects as go
 
 from utils.config import MERCATI
 from utils.data import get_tickers_for_index, fetch_universe_data
-from viste.comuni import nome, segui
+from viste.comuni import con_sigla, segui
 from utils.scoring import _calc_fv_quick, _calc_fv_discount
 
 # ── Costanti Diamond Score ────────────────────────────────────
@@ -419,7 +419,7 @@ if df_res is not None and not df_res.empty:
 
     # ── Aggiungi ai Seguiti ───────────────────────────────────
     st.subheader("Aggiungi ai Seguiti")
-    sel = st.multiselect("Quali titoli", options=df_res["ticker"].dropna().tolist(), format_func=nome,
+    sel = st.multiselect("Quali titoli", options=df_res["ticker"].dropna().tolist(), format_func=con_sigla,
                          placeholder="Scegli", key="dh_sel_wl")
     if st.button("Aggiungi", width="stretch", key="dh_add_wl", disabled=not sel):
         segui(sel)

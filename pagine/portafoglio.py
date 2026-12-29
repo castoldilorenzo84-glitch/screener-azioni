@@ -13,7 +13,7 @@ from motore.punteggi import STOP
 from utils.config import valuta
 from utils.data import cambi_in_euro
 from utils.storage import GoogleNonRisponde, apri_foglio, gdrive_available, leggi_righe
-from viste.comuni import apri, chiedi_prezzo, euro, fatto, guida_google, nome, numero, pct, prezzi, scegli_titolo, soldi
+from viste.comuni import apri, chiedi_prezzo, con_sigla, euro, fatto, guida_google, nome, numero, pct, prezzi, scegli_titolo, soldi
 
 # ══════════════════════════════════════════════
 # STORAGE SU GOOGLE SHEETS
@@ -242,8 +242,14 @@ else:
         dal = f" il {r['Comprato il']:%d/%m/%Y}" if pd.notna(r["Comprato il"]) else ""
         return f"{r['Titolo']}, {r['Azioni']:g} azioni a {soldi(r['Pagato'], r['Sigla'])}{dal}"
 
+    # Due acquisti uguali devono avere testi diversi, altrimenti Streamlit li scambia fra loro.
+    testi = {}
+    for i in voci:
+        testo, n = descrivi(i), sum(t.split(" · n. ")[0] == descrivi(i) for t in testi.values())
+        testi[i] = f"{testo} · n. {n + 1}" if n else testo
+
     with st.expander("Registra una vendita"):
-        r = voci[st.selectbox("Quale acquisto", list(voci), format_func=descrivi, key="sel_close")]
+        r = voci[st.selectbox("Quale acquisto", list(voci), format_func=testi.get, key="sel_close")]
         p_out = chiedi_prezzo(f"Prezzo di vendita ({valuta(r['Sigla']).strip()})", f"p_out_{r['id']}", r["Prezzo ora"])
         comprato = r["Comprato il"].date() if pd.notna(r["Comprato il"]) else None
         giorno = st.date_input("Quando", value=date.today(), max_value=date.today(), format="DD/MM/YYYY",
@@ -258,7 +264,7 @@ else:
     with st.expander("Tutti i dati degli acquisti"):
         tabella(df_ap, ["Titolo", "Sigla", "Azioni", "Pagato", "Prezzo ora", "Guadagno in valuta", "Guadagno €",
                         "Comprato il", "Punteggio", "Note"])
-        scelto = st.selectbox("Apri la pagina di", df_ap["Sigla"].unique(), format_func=nome, index=None,
+        scelto = st.selectbox("Apri la pagina di", df_ap["Sigla"].unique(), format_func=con_sigla, index=None,
                               placeholder="Scegli un titolo")
         if scelto:
             apri(scelto)
