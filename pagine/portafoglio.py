@@ -207,7 +207,7 @@ def vendi():
 
     # Dopo una vendita la scelta riparte vuota: un secondo tocco su "Vendi" non deve vendere anche il resto.
     giro = st.session_state.setdefault("vendita_giro", 0)
-    scelto = st.selectbox("Quale acquisto", list(voci), index=None if giro else 0, format_func=testi.get,
+    scelto = st.selectbox("Quale acquisto", list(voci), index=None if giro else 0, format_func=lambda i: testi.get(i, i),
                           placeholder="Scegli cosa vendere", key=f"sel_close_{giro}")
     if not scelto:
         return
