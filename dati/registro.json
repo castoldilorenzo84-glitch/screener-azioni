@@ -1,29 +1,10 @@
 {
- "aggiornato": "2026-12-29T17:01+00:00",
+ "aggiornato": "2026-12-30T02:05+00:00",
  "sedute": {
   "Europa": "2026-12-29",
   "USA": "2026-12-28"
  },
- "novita": [
-  {
-   "tipo": "entra",
-   "ticker": "CRDA.L",
-   "nome": "Croda International Plc",
-   "area": "Europa",
-   "profilo": "spinta",
-   "scelto": "2026-12-29",
-   "fase": "in attesa"
-  },
-  {
-   "tipo": "entra",
-   "ticker": "HER.MI",
-   "nome": "Hera S.p.A.",
-   "area": "Europa",
-   "profilo": "valore",
-   "scelto": "2026-12-29",
-   "fase": "in attesa"
-  }
- ],
+ "novita": [],
  "riepilogo": [
   {
    "area": "Europa",
@@ -32,7 +13,7 @@
    "chiuse": 0,
    "tutte": {
     "rendimento": -0.0073,
-    "vantaggio": -0.0076,
+    "vantaggio": -0.0062,
     "battono": 0.0
    },
    "solo_chiuse": null
@@ -44,7 +25,7 @@
    "chiuse": 0,
    "tutte": {
     "rendimento": -0.012,
-    "vantaggio": -0.0123,
+    "vantaggio": -0.0109,
     "battono": 0.0
    },
    "solo_chiuse": null
@@ -73,12 +54,12 @@
    "area": "Europa",
    "profilo": "spinta",
    "scelto": "2026-12-28",
-   "fase": "aperta",
+   "fase": "in attesa",
    "ingresso": "2026-12-29",
    "al": "2026-12-29",
    "motivo": null,
    "rendimento": -0.0043,
-   "mercato": 0.0003
+   "mercato": -0.0011
   },
   {
    "ticker": "NG.L",
@@ -91,7 +72,7 @@
    "al": "2026-12-29",
    "motivo": null,
    "rendimento": -0.009,
-   "mercato": 0.0003
+   "mercato": -0.0011
   },
   {
    "ticker": "SN",

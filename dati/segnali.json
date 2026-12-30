@@ -1,15 +1,6 @@
 {
- "aggiornato": "2026-12-29T17:01+00:00",
+ "aggiornato": "2026-12-30T02:05+00:00",
  "segnali": [
-  {
-   "data": "2026-12-29",
-   "ticker": "ZURN.SW",
-   "nome": "Zurich Insurance Group AG",
-   "area": "Europa",
-   "segnale": "stella_cadente",
-   "descrizione": "Candela stella cadente",
-   "direzione": -1
-  },
   {
    "data": "2026-12-29",
    "ticker": "WPP.L",
@@ -48,30 +39,12 @@
   },
   {
    "data": "2026-12-29",
-   "ticker": "URW.PA",
-   "nome": "Unibail-Rodamco-Westfield SE",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
    "ticker": "ULVR.L",
    "nome": "Unilever PLC",
    "area": "Europa",
    "segnale": "flusso_giu",
    "descrizione": "Flusso di denaro (CMF) diventa negativo",
    "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "UCG.MI",
-   "nome": "UniCredit S.p.A.",
-   "area": "Europa",
-   "segnale": "massimo_52s",
-   "descrizione": "Nuovo massimo a 52 settimane",
-   "direzione": 1
   },
   {
    "data": "2026-12-29",
@@ -89,15 +62,6 @@
    "area": "Europa",
    "segnale": "engulfing_ribasso",
    "descrizione": "Engulfing ribassista",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "SHL.DE",
-   "nome": "Siemens Healthineers AG",
-   "area": "Europa",
-   "segnale": "rsi_esce_ipercomprato",
-   "descrizione": "RSI scende sotto 70",
    "direzione": -1
   },
   {
@@ -120,29 +84,11 @@
   },
   {
    "data": "2026-12-29",
-   "ticker": "RMS.PA",
-   "nome": "Hermès International Société en commandite par actions",
-   "area": "Europa",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
    "ticker": "PSON.L",
    "nome": "Pearson plc",
    "area": "Europa",
    "segnale": "engulfing_ribasso",
    "descrizione": "Engulfing ribassista",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "PIRC.MI",
-   "nome": "Pirelli & C. S.p.A.",
-   "area": "Europa",
-   "segnale": "stella_sera",
-   "descrizione": "Stella della sera",
    "direzione": -1
   },
   {
@@ -161,15 +107,6 @@
    "area": "Europa",
    "segnale": "engulfing_ribasso",
    "descrizione": "Engulfing ribassista",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "MUV2.DE",
-   "nome": "Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München",
-   "area": "Europa",
-   "segnale": "stella_cadente",
-   "descrizione": "Candela stella cadente",
    "direzione": -1
   },
   {
@@ -183,33 +120,6 @@
   },
   {
    "data": "2026-12-29",
-   "ticker": "MB.MI",
-   "nome": "Mediobanca Banca di Credito Finanziario S.p.A.",
-   "area": "Europa",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "LONN.SW",
-   "nome": "Lonza Group AG",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "LDO.MI",
-   "nome": "Leonardo S.p.a.",
-   "area": "Europa",
-   "segnale": "incrocio_oro",
-   "descrizione": "Media 50 sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
    "ticker": "JD.L",
    "nome": "JD Sports Fashion Plc",
    "area": "Europa",
@@ -219,80 +129,8 @@
   },
   {
    "data": "2026-12-29",
-   "ticker": "ISP.MI",
-   "nome": "Intesa Sanpaolo S.p.A.",
-   "area": "Europa",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "INW.MI",
-   "nome": "Infrastrutture Wireless Italiane S.p.A.",
-   "area": "Europa",
-   "segnale": "stella_cadente",
-   "descrizione": "Candela stella cadente",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "INGA.AS",
-   "nome": "ING Groep N.V.",
-   "area": "Europa",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "INGA.AS",
-   "nome": "ING Groep N.V.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
    "ticker": "IMI.L",
    "nome": "IMI plc",
-   "area": "Europa",
-   "segnale": "stella_cadente",
-   "descrizione": "Candela stella cadente",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "IG.MI",
-   "nome": "Italgas S.p.A.",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "IBE.MC",
-   "nome": "Iberdrola, S.A.",
-   "area": "Europa",
-   "segnale": "engulfing_ribasso",
-   "descrizione": "Engulfing ribassista",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "HOLN.SW",
-   "nome": "Holcim AG",
-   "area": "Europa",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "HNR1.DE",
-   "nome": "Hannover Rück SE",
    "area": "Europa",
    "segnale": "stella_cadente",
    "descrizione": "Candela stella cadente",
@@ -309,83 +147,11 @@
   },
   {
    "data": "2026-12-29",
-   "ticker": "HER.MI",
-   "nome": "Hera S.p.A.",
-   "area": "Europa",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "EXO.AS",
-   "nome": "Exor N.V.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "EOAN.DE",
-   "nome": "E.ON SE",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "ENEL.MI",
-   "nome": "Enel SpA",
-   "area": "Europa",
-   "segnale": "macd_giu",
-   "descrizione": "MACD incrocia al ribasso",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "ENEL.MI",
-   "nome": "Enel SpA",
-   "area": "Europa",
-   "segnale": "stella_sera",
-   "descrizione": "Stella della sera",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "CON.DE",
-   "nome": "Continental Aktiengesellschaft",
-   "area": "Europa",
-   "segnale": "stella_sera",
-   "descrizione": "Stella della sera",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
    "ticker": "CCH.L",
    "nome": "Coca-Cola HBC AG",
    "area": "Europa",
    "segnale": "engulfing_ribasso",
    "descrizione": "Engulfing ribassista",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "BZU.MI",
-   "nome": "Buzzi S.p.A.",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "BPE.MI",
-   "nome": "BPER Banca SpA",
-   "area": "Europa",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
    "direzione": -1
   },
   {
@@ -399,24 +165,6 @@
   },
   {
    "data": "2026-12-29",
-   "ticker": "BNR.DE",
-   "nome": "Brenntag SE",
-   "area": "Europa",
-   "segnale": "incrocio_morte",
-   "descrizione": "Media 50 sotto media 200",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "AZM.MI",
-   "nome": "Azimut Holding S.p.A.",
-   "area": "Europa",
-   "segnale": "stella_cadente",
-   "descrizione": "Candela stella cadente",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
    "ticker": "ANTO.L",
    "nome": "Antofagasta plc",
    "area": "Europa",
@@ -426,84 +174,12 @@
   },
   {
    "data": "2026-12-29",
-   "ticker": "ALO.PA",
-   "nome": "Alstom SA",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "AGN.AS",
-   "nome": "Aegon Ltd.",
-   "area": "Europa",
-   "segnale": "stella_cadente",
-   "descrizione": "Candela stella cadente",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "ADS.DE",
-   "nome": "adidas AG",
-   "area": "Europa",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "AD.AS",
-   "nome": "Koninklijke Ahold Delhaize N.V.",
-   "area": "Europa",
-   "segnale": "macd_giu",
-   "descrizione": "MACD incrocia al ribasso",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "AD.AS",
-   "nome": "Koninklijke Ahold Delhaize N.V.",
-   "area": "Europa",
-   "segnale": "stella_sera",
-   "descrizione": "Stella della sera",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "ACX.MC",
-   "nome": "Acerinox, S.A.",
-   "area": "Europa",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "ABN.AS",
-   "nome": "ABN AMRO Bank N.V.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
    "ticker": "AAL.L",
    "nome": "Anglo American plc",
    "area": "Europa",
    "segnale": "martello",
    "descrizione": "Candela martello",
    "direzione": 1
-  },
-  {
-   "data": "2026-12-29",
-   "ticker": "A2A.MI",
-   "nome": "A2A S.p.A.",
-   "area": "Europa",
-   "segnale": "engulfing_ribasso",
-   "descrizione": "Engulfing ribassista",
-   "direzione": -1
   },
   {
    "data": "2026-12-28",
