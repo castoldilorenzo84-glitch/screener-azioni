@@ -1,10 +1,29 @@
 {
- "aggiornato": "2026-12-30T02:05+00:00",
+ "aggiornato": "2026-12-31T01:51+00:00",
  "sedute": {
   "Europa": "2026-12-29",
-  "USA": "2026-12-28"
+  "USA": "2026-12-29"
  },
- "novita": [],
+ "novita": [
+  {
+   "tipo": "entra",
+   "ticker": "MSI",
+   "nome": "Motorola Solutions",
+   "area": "USA",
+   "profilo": "spinta",
+   "scelto": "2026-12-29",
+   "fase": "in attesa"
+  },
+  {
+   "tipo": "entra",
+   "ticker": "AON",
+   "nome": "Aon plc",
+   "area": "USA",
+   "profilo": "valore",
+   "scelto": "2026-12-29",
+   "fase": "in attesa"
+  }
+ ],
  "riepilogo": [
   {
    "area": "Europa",
@@ -13,7 +32,7 @@
    "chiuse": 0,
    "tutte": {
     "rendimento": -0.0073,
-    "vantaggio": -0.0062,
+    "vantaggio": -0.0076,
     "battono": 0.0
    },
    "solo_chiuse": null
@@ -25,7 +44,7 @@
    "chiuse": 0,
    "tutte": {
     "rendimento": -0.012,
-    "vantaggio": -0.0109,
+    "vantaggio": -0.0123,
     "battono": 0.0
    },
    "solo_chiuse": null
@@ -33,17 +52,25 @@
   {
    "area": "USA",
    "profilo": "spinta",
-   "aperte": 0,
+   "aperte": 1,
    "chiuse": 0,
-   "tutte": null,
+   "tutte": {
+    "rendimento": -0.0063,
+    "vantaggio": -0.0063,
+    "battono": 0.0
+   },
    "solo_chiuse": null
   },
   {
    "area": "USA",
    "profilo": "valore",
-   "aperte": 0,
+   "aperte": 1,
    "chiuse": 0,
-   "tutte": null,
+   "tutte": {
+    "rendimento": 0.0016,
+    "vantaggio": 0.0016,
+    "battono": 1.0
+   },
    "solo_chiuse": null
   }
  ],
@@ -54,12 +81,12 @@
    "area": "Europa",
    "profilo": "spinta",
    "scelto": "2026-12-28",
-   "fase": "in attesa",
+   "fase": "aperta",
    "ingresso": "2026-12-29",
    "al": "2026-12-29",
    "motivo": null,
    "rendimento": -0.0043,
-   "mercato": -0.0011
+   "mercato": 0.0003
   },
   {
    "ticker": "NG.L",
@@ -72,7 +99,7 @@
    "al": "2026-12-29",
    "motivo": null,
    "rendimento": -0.009,
-   "mercato": -0.0011
+   "mercato": 0.0003
   },
   {
    "ticker": "SN",
@@ -80,7 +107,12 @@
    "area": "USA",
    "profilo": "spinta",
    "scelto": "2026-12-28",
-   "fase": "in attesa"
+   "fase": "aperta",
+   "ingresso": "2026-12-29",
+   "al": "2026-12-29",
+   "motivo": null,
+   "rendimento": -0.0033,
+   "mercato": -0.0
   },
   {
    "ticker": "LHX",
@@ -88,7 +120,12 @@
    "area": "USA",
    "profilo": "valore",
    "scelto": "2026-12-28",
-   "fase": "in attesa"
+   "fase": "aperta",
+   "ingresso": "2026-12-29",
+   "al": "2026-12-29",
+   "motivo": null,
+   "rendimento": 0.0046,
+   "mercato": -0.0
   },
   {
    "ticker": "CRDA.L",
@@ -102,6 +139,22 @@
    "ticker": "HER.MI",
    "nome": "Hera S.p.A.",
    "area": "Europa",
+   "profilo": "valore",
+   "scelto": "2026-12-29",
+   "fase": "in attesa"
+  },
+  {
+   "ticker": "MSI",
+   "nome": "Motorola Solutions",
+   "area": "USA",
+   "profilo": "spinta",
+   "scelto": "2026-12-29",
+   "fase": "in attesa"
+  },
+  {
+   "ticker": "AON",
+   "nome": "Aon plc",
+   "area": "USA",
    "profilo": "valore",
    "scelto": "2026-12-29",
    "fase": "in attesa"
