@@ -1,26 +1,44 @@
 {
- "aggiornato": "2026-12-31T01:51+00:00",
+ "aggiornato": "2027-01-01T02:00+00:00",
  "sedute": {
-  "Europa": "2026-12-29",
-  "USA": "2026-12-29"
+  "Europa": "2026-12-30",
+  "USA": "2026-12-30"
  },
  "novita": [
   {
    "tipo": "entra",
-   "ticker": "MSI",
-   "nome": "Motorola Solutions",
-   "area": "USA",
+   "ticker": "LSEG.L",
+   "nome": "London Stock Exchange Group plc",
+   "area": "Europa",
    "profilo": "spinta",
-   "scelto": "2026-12-29",
+   "scelto": "2026-12-30",
    "fase": "in attesa"
   },
   {
    "tipo": "entra",
-   "ticker": "AON",
-   "nome": "Aon plc",
+   "ticker": "NXT.L",
+   "nome": "NEXT plc",
+   "area": "Europa",
+   "profilo": "valore",
+   "scelto": "2026-12-30",
+   "fase": "in attesa"
+  },
+  {
+   "tipo": "entra",
+   "ticker": "DRI",
+   "nome": "Darden Restaurants",
+   "area": "USA",
+   "profilo": "spinta",
+   "scelto": "2026-12-30",
+   "fase": "in attesa"
+  },
+  {
+   "tipo": "entra",
+   "ticker": "HD",
+   "nome": "Home Depot (The)",
    "area": "USA",
    "profilo": "valore",
-   "scelto": "2026-12-29",
+   "scelto": "2026-12-30",
    "fase": "in attesa"
   }
  ],
@@ -28,23 +46,23 @@
   {
    "area": "Europa",
    "profilo": "spinta",
-   "aperte": 1,
+   "aperte": 2,
    "chiuse": 0,
    "tutte": {
-    "rendimento": -0.0073,
-    "vantaggio": -0.0076,
-    "battono": 0.0
+    "rendimento": -0.0023,
+    "vantaggio": -0.0016,
+    "battono": 0.5
    },
    "solo_chiuse": null
   },
   {
    "area": "Europa",
    "profilo": "valore",
-   "aperte": 1,
+   "aperte": 2,
    "chiuse": 0,
    "tutte": {
-    "rendimento": -0.012,
-    "vantaggio": -0.0123,
+    "rendimento": -0.011,
+    "vantaggio": -0.0103,
     "battono": 0.0
    },
    "solo_chiuse": null
@@ -52,24 +70,24 @@
   {
    "area": "USA",
    "profilo": "spinta",
-   "aperte": 1,
+   "aperte": 2,
    "chiuse": 0,
    "tutte": {
-    "rendimento": -0.0063,
-    "vantaggio": -0.0063,
-    "battono": 0.0
+    "rendimento": -0.0096,
+    "vantaggio": -0.0005,
+    "battono": 0.5
    },
    "solo_chiuse": null
   },
   {
    "area": "USA",
    "profilo": "valore",
-   "aperte": 1,
+   "aperte": 2,
    "chiuse": 0,
    "tutte": {
-    "rendimento": 0.0016,
-    "vantaggio": 0.0016,
-    "battono": 1.0
+    "rendimento": -0.0031,
+    "vantaggio": 0.0061,
+    "battono": 0.5
    },
    "solo_chiuse": null
   }
@@ -83,10 +101,10 @@
    "scelto": "2026-12-28",
    "fase": "aperta",
    "ingresso": "2026-12-29",
-   "al": "2026-12-29",
+   "al": "2026-12-30",
    "motivo": null,
-   "rendimento": -0.0043,
-   "mercato": 0.0003
+   "rendimento": -0.0028,
+   "mercato": -0.0001
   },
   {
    "ticker": "NG.L",
@@ -96,10 +114,10 @@
    "scelto": "2026-12-24",
    "fase": "aperta",
    "ingresso": "2026-12-29",
-   "al": "2026-12-29",
+   "al": "2026-12-30",
    "motivo": null,
-   "rendimento": -0.009,
-   "mercato": 0.0003
+   "rendimento": -0.0098,
+   "mercato": -0.0001
   },
   {
    "ticker": "SN",
@@ -109,10 +127,10 @@
    "scelto": "2026-12-28",
    "fase": "aperta",
    "ingresso": "2026-12-29",
-   "al": "2026-12-29",
+   "al": "2026-12-30",
    "motivo": null,
-   "rendimento": -0.0033,
-   "mercato": -0.0
+   "rendimento": -0.0143,
+   "mercato": -0.0092
   },
   {
    "ticker": "LHX",
@@ -122,10 +140,10 @@
    "scelto": "2026-12-28",
    "fase": "aperta",
    "ingresso": "2026-12-29",
-   "al": "2026-12-29",
+   "al": "2026-12-30",
    "motivo": null,
-   "rendimento": 0.0046,
-   "mercato": -0.0
+   "rendimento": 0.0122,
+   "mercato": -0.0092
   },
   {
    "ticker": "CRDA.L",
@@ -133,7 +151,12 @@
    "area": "Europa",
    "profilo": "spinta",
    "scelto": "2026-12-29",
-   "fase": "in attesa"
+   "fase": "aperta",
+   "ingresso": "2026-12-30",
+   "al": "2026-12-30",
+   "motivo": null,
+   "rendimento": 0.0041,
+   "mercato": -0.0014
   },
   {
    "ticker": "HER.MI",
@@ -141,7 +164,12 @@
    "area": "Europa",
    "profilo": "valore",
    "scelto": "2026-12-29",
-   "fase": "in attesa"
+   "fase": "aperta",
+   "ingresso": "2026-12-30",
+   "al": "2026-12-30",
+   "motivo": null,
+   "rendimento": -0.0063,
+   "mercato": -0.0014
   },
   {
    "ticker": "MSI",
@@ -149,7 +177,12 @@
    "area": "USA",
    "profilo": "spinta",
    "scelto": "2026-12-29",
-   "fase": "in attesa"
+   "fase": "aperta",
+   "ingresso": "2026-12-30",
+   "al": "2026-12-30",
+   "motivo": null,
+   "rendimento": 0.0011,
+   "mercato": -0.009
   },
   {
    "ticker": "AON",
@@ -157,6 +190,43 @@
    "area": "USA",
    "profilo": "valore",
    "scelto": "2026-12-29",
+   "fase": "aperta",
+   "ingresso": "2026-12-30",
+   "al": "2026-12-30",
+   "motivo": null,
+   "rendimento": -0.0123,
+   "mercato": -0.009
+  },
+  {
+   "ticker": "LSEG.L",
+   "nome": "London Stock Exchange Group plc",
+   "area": "Europa",
+   "profilo": "spinta",
+   "scelto": "2026-12-30",
+   "fase": "in attesa"
+  },
+  {
+   "ticker": "NXT.L",
+   "nome": "NEXT plc",
+   "area": "Europa",
+   "profilo": "valore",
+   "scelto": "2026-12-30",
+   "fase": "in attesa"
+  },
+  {
+   "ticker": "DRI",
+   "nome": "Darden Restaurants",
+   "area": "USA",
+   "profilo": "spinta",
+   "scelto": "2026-12-30",
+   "fase": "in attesa"
+  },
+  {
+   "ticker": "HD",
+   "nome": "Home Depot (The)",
+   "area": "USA",
+   "profilo": "valore",
+   "scelto": "2026-12-30",
    "fase": "in attesa"
   }
  ]
