@@ -1,44 +1,44 @@
 {
- "aggiornato": "2027-01-01T02:00+00:00",
+ "aggiornato": "2027-01-02T02:08+00:00",
  "sedute": {
-  "Europa": "2026-12-30",
-  "USA": "2026-12-30"
+  "Europa": "2026-12-31",
+  "USA": "2026-12-31"
  },
  "novita": [
   {
    "tipo": "entra",
-   "ticker": "LSEG.L",
-   "nome": "London Stock Exchange Group plc",
+   "ticker": "LOG.MC",
+   "nome": "Logista Integral, S.A.",
    "area": "Europa",
    "profilo": "spinta",
-   "scelto": "2026-12-30",
+   "scelto": "2026-12-31",
    "fase": "in attesa"
   },
   {
    "tipo": "entra",
-   "ticker": "NXT.L",
-   "nome": "NEXT plc",
+   "ticker": "UMG.AS",
+   "nome": "Universal Music Group N.V.",
    "area": "Europa",
    "profilo": "valore",
-   "scelto": "2026-12-30",
+   "scelto": "2026-12-31",
    "fase": "in attesa"
   },
   {
    "tipo": "entra",
-   "ticker": "DRI",
-   "nome": "Darden Restaurants",
+   "ticker": "DIS",
+   "nome": "Walt Disney Company (The)",
    "area": "USA",
    "profilo": "spinta",
-   "scelto": "2026-12-30",
+   "scelto": "2026-12-31",
    "fase": "in attesa"
   },
   {
    "tipo": "entra",
-   "ticker": "HD",
-   "nome": "Home Depot (The)",
+   "ticker": "MCD",
+   "nome": "McDonald's",
    "area": "USA",
    "profilo": "valore",
-   "scelto": "2026-12-30",
+   "scelto": "2026-12-31",
    "fase": "in attesa"
   }
  ],
@@ -46,23 +46,23 @@
   {
    "area": "Europa",
    "profilo": "spinta",
-   "aperte": 2,
+   "aperte": 3,
    "chiuse": 0,
    "tutte": {
-    "rendimento": -0.0023,
-    "vantaggio": -0.0016,
-    "battono": 0.5
+    "rendimento": -0.0028,
+    "vantaggio": -0.0023,
+    "battono": 0.3333
    },
    "solo_chiuse": null
   },
   {
    "area": "Europa",
    "profilo": "valore",
-   "aperte": 2,
+   "aperte": 3,
    "chiuse": 0,
    "tutte": {
-    "rendimento": -0.011,
-    "vantaggio": -0.0103,
+    "rendimento": -0.0096,
+    "vantaggio": -0.0092,
     "battono": 0.0
    },
    "solo_chiuse": null
@@ -70,24 +70,24 @@
   {
    "area": "USA",
    "profilo": "spinta",
-   "aperte": 2,
+   "aperte": 3,
    "chiuse": 0,
    "tutte": {
-    "rendimento": -0.0096,
-    "vantaggio": -0.0005,
-    "battono": 0.5
+    "rendimento": -0.0208,
+    "vantaggio": -0.0068,
+    "battono": 0.3333
    },
    "solo_chiuse": null
   },
   {
    "area": "USA",
    "profilo": "valore",
-   "aperte": 2,
+   "aperte": 3,
    "chiuse": 0,
    "tutte": {
-    "rendimento": -0.0031,
-    "vantaggio": 0.0061,
-    "battono": 0.5
+    "rendimento": -0.0093,
+    "vantaggio": 0.0047,
+    "battono": 0.3333
    },
    "solo_chiuse": null
   }
@@ -114,10 +114,10 @@
    "scelto": "2026-12-24",
    "fase": "aperta",
    "ingresso": "2026-12-29",
-   "al": "2026-12-30",
+   "al": "2026-12-31",
    "motivo": null,
-   "rendimento": -0.0098,
-   "mercato": -0.0001
+   "rendimento": -0.0129,
+   "mercato": -0.0009
   },
   {
    "ticker": "SN",
@@ -127,10 +127,10 @@
    "scelto": "2026-12-28",
    "fase": "aperta",
    "ingresso": "2026-12-29",
-   "al": "2026-12-30",
+   "al": "2026-12-31",
    "motivo": null,
-   "rendimento": -0.0143,
-   "mercato": -0.0092
+   "rendimento": -0.033,
+   "mercato": -0.0181
   },
   {
    "ticker": "LHX",
@@ -140,10 +140,10 @@
    "scelto": "2026-12-28",
    "fase": "aperta",
    "ingresso": "2026-12-29",
-   "al": "2026-12-30",
+   "al": "2026-12-31",
    "motivo": null,
-   "rendimento": 0.0122,
-   "mercato": -0.0092
+   "rendimento": 0.0034,
+   "mercato": -0.0181
   },
   {
    "ticker": "CRDA.L",
@@ -153,10 +153,10 @@
    "scelto": "2026-12-29",
    "fase": "aperta",
    "ingresso": "2026-12-30",
-   "al": "2026-12-30",
+   "al": "2026-12-31",
    "motivo": null,
-   "rendimento": 0.0041,
-   "mercato": -0.0014
+   "rendimento": -0.0015,
+   "mercato": -0.0023
   },
   {
    "ticker": "HER.MI",
@@ -179,10 +179,10 @@
    "scelto": "2026-12-29",
    "fase": "aperta",
    "ingresso": "2026-12-30",
-   "al": "2026-12-30",
+   "al": "2026-12-31",
    "motivo": null,
-   "rendimento": 0.0011,
-   "mercato": -0.009
+   "rendimento": -0.0129,
+   "mercato": -0.0178
   },
   {
    "ticker": "AON",
@@ -192,10 +192,10 @@
    "scelto": "2026-12-29",
    "fase": "aperta",
    "ingresso": "2026-12-30",
-   "al": "2026-12-30",
+   "al": "2026-12-31",
    "motivo": null,
-   "rendimento": -0.0123,
-   "mercato": -0.009
+   "rendimento": -0.0158,
+   "mercato": -0.0178
   },
   {
    "ticker": "LSEG.L",
@@ -203,7 +203,12 @@
    "area": "Europa",
    "profilo": "spinta",
    "scelto": "2026-12-30",
-   "fase": "in attesa"
+   "fase": "aperta",
+   "ingresso": "2026-12-31",
+   "al": "2026-12-31",
+   "motivo": null,
+   "rendimento": 0.005,
+   "mercato": 0.0011
   },
   {
    "ticker": "NXT.L",
@@ -211,7 +216,12 @@
    "area": "Europa",
    "profilo": "valore",
    "scelto": "2026-12-30",
-   "fase": "in attesa"
+   "fase": "aperta",
+   "ingresso": "2026-12-31",
+   "al": "2026-12-31",
+   "motivo": null,
+   "rendimento": -0.0007,
+   "mercato": 0.0011
   },
   {
    "ticker": "DRI",
@@ -219,7 +229,12 @@
    "area": "USA",
    "profilo": "spinta",
    "scelto": "2026-12-30",
-   "fase": "in attesa"
+   "fase": "aperta",
+   "ingresso": "2026-12-31",
+   "al": "2026-12-31",
+   "motivo": null,
+   "rendimento": -0.0075,
+   "mercato": -0.0061
   },
   {
    "ticker": "HD",
@@ -227,6 +242,43 @@
    "area": "USA",
    "profilo": "valore",
    "scelto": "2026-12-30",
+   "fase": "aperta",
+   "ingresso": "2026-12-31",
+   "al": "2026-12-31",
+   "motivo": null,
+   "rendimento": -0.0066,
+   "mercato": -0.0061
+  },
+  {
+   "ticker": "LOG.MC",
+   "nome": "Logista Integral, S.A.",
+   "area": "Europa",
+   "profilo": "spinta",
+   "scelto": "2026-12-31",
+   "fase": "in attesa"
+  },
+  {
+   "ticker": "UMG.AS",
+   "nome": "Universal Music Group N.V.",
+   "area": "Europa",
+   "profilo": "valore",
+   "scelto": "2026-12-31",
+   "fase": "in attesa"
+  },
+  {
+   "ticker": "DIS",
+   "nome": "Walt Disney Company (The)",
+   "area": "USA",
+   "profilo": "spinta",
+   "scelto": "2026-12-31",
+   "fase": "in attesa"
+  },
+  {
+   "ticker": "MCD",
+   "nome": "McDonald's",
+   "area": "USA",
+   "profilo": "valore",
+   "scelto": "2026-12-31",
    "fase": "in attesa"
   }
  ]

@@ -1,6 +1,1662 @@
 {
- "aggiornato": "2027-01-01T02:00+00:00",
+ "aggiornato": "2027-01-02T02:08+00:00",
  "segnali": [
+  {
+   "data": "2026-12-31",
+   "ticker": "WTW",
+   "nome": "Willis Towers Watson",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "WST",
+   "nome": "West Pharmaceutical Services",
+   "area": "USA",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "WFC",
+   "nome": "Wells Fargo",
+   "area": "USA",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "WEIR.L",
+   "nome": "Weir PLC",
+   "area": "Europa",
+   "segnale": "stella_cadente",
+   "descrizione": "Candela stella cadente",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "WEC",
+   "nome": "WEC Energy Group",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "WAT",
+   "nome": "Waters Corporation",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "VRSN",
+   "nome": "Verisign",
+   "area": "USA",
+   "segnale": "rsi_esce_ipercomprato",
+   "descrizione": "RSI scende sotto 70",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "VMRK",
+   "nome": "Vivmark Residential",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "VMRK",
+   "nome": "Vivmark Residential",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "VMC",
+   "nome": "Vulcan Materials Company",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "VICI",
+   "nome": "Vici Properties",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "V",
+   "nome": "Visa Inc.",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "UTG.L",
+   "nome": "Unite Group PLC",
+   "area": "Europa",
+   "segnale": "stella_sera",
+   "descrizione": "Stella della sera",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "ULVR.L",
+   "nome": "Unilever PLC",
+   "area": "Europa",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "UDR",
+   "nome": "UDR, Inc.",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "UAL",
+   "nome": "United Airlines Holdings",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "TYL",
+   "nome": "Tyler Technologies",
+   "area": "USA",
+   "segnale": "macd_su",
+   "descrizione": "MACD incrocia al rialzo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "TT",
+   "nome": "Trane Technologies",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "TT",
+   "nome": "Trane Technologies",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "TRGP",
+   "nome": "Targa Resources",
+   "area": "USA",
+   "segnale": "stella_sera",
+   "descrizione": "Stella della sera",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "TPR",
+   "nome": "Tapestry, Inc.",
+   "area": "USA",
+   "segnale": "stella_sera",
+   "descrizione": "Stella della sera",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "TPL",
+   "nome": "Texas Pacific Land Corporation",
+   "area": "USA",
+   "segnale": "engulfing_ribasso",
+   "descrizione": "Engulfing ribassista",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "TKO",
+   "nome": "TKO Group Holdings",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "TER",
+   "nome": "Teradyne",
+   "area": "USA",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "TDG",
+   "nome": "TransDigm Group",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "SYK",
+   "nome": "Stryker Corporation",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "SWK",
+   "nome": "Stanley Black & Decker",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "SSE.L",
+   "nome": "SSE plc",
+   "area": "Europa",
+   "segnale": "macd_su",
+   "descrizione": "MACD incrocia al rialzo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "SRE",
+   "nome": "Sempra",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "SOLV",
+   "nome": "Solventum",
+   "area": "USA",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "SO",
+   "nome": "Southern Company",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "SNPS",
+   "nome": "Synopsys",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "SKYD",
+   "nome": "Skydance",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "SBAC",
+   "nome": "SBA Communications",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "SAN.MC",
+   "nome": "Banco Santander, S.A.",
+   "area": "Europa",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "RMD",
+   "nome": "ResMed",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "RL",
+   "nome": "Ralph Lauren Corporation",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "RL",
+   "nome": "Ralph Lauren Corporation",
+   "area": "USA",
+   "segnale": "martello",
+   "descrizione": "Candela martello",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "REL.L",
+   "nome": "RELX PLC",
+   "area": "Europa",
+   "segnale": "rsi_esce_ipercomprato",
+   "descrizione": "RSI scende sotto 70",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "RED.MC",
+   "nome": "Redeia Corporación, S.A.",
+   "area": "Europa",
+   "segnale": "martello",
+   "descrizione": "Candela martello",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "RAND.AS",
+   "nome": "Randstad N.V.",
+   "area": "Europa",
+   "segnale": "stella_cadente",
+   "descrizione": "Candela stella cadente",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "Q",
+   "nome": "Qnity Electronics",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "Q",
+   "nome": "Qnity Electronics",
+   "area": "USA",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "PWR",
+   "nome": "Quanta Services",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "PLTR",
+   "nome": "Palantir Technologies",
+   "area": "USA",
+   "segnale": "rsi_esce_ipercomprato",
+   "descrizione": "RSI scende sotto 70",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "PKG",
+   "nome": "Packaging Corporation of America",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "PKG",
+   "nome": "Packaging Corporation of America",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "PH",
+   "nome": "Parker Hannifin",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "PFE",
+   "nome": "Pfizer",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "PEP",
+   "nome": "PepsiCo",
+   "area": "USA",
+   "segnale": "sopra_media200",
+   "descrizione": "Prezzo torna sopra media 200",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "PEG",
+   "nome": "Public Service Enterprise Group",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "PCG",
+   "nome": "PG&E Corporation",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "PANW",
+   "nome": "Palo Alto Networks",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "PANW",
+   "nome": "Palo Alto Networks",
+   "area": "USA",
+   "segnale": "engulfing_ribasso",
+   "descrizione": "Engulfing ribassista",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "OTIS",
+   "nome": "Otis Worldwide",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "ORLY",
+   "nome": "O'Reilly Automotive",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "OMC",
+   "nome": "Omnicom Group",
+   "area": "USA",
+   "segnale": "volume_vendita",
+   "descrizione": "Volume doppio in giornata negativa",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "O",
+   "nome": "Realty Income",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "NXPI",
+   "nome": "NXP Semiconductors",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "NWSA",
+   "nome": "News Corp (Class A)",
+   "area": "USA",
+   "segnale": "volume_vendita",
+   "descrizione": "Volume doppio in giornata negativa",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "NWS",
+   "nome": "News Corp (Class B)",
+   "area": "USA",
+   "segnale": "volume_vendita",
+   "descrizione": "Volume doppio in giornata negativa",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "NRG",
+   "nome": "NRG Energy",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "NOC",
+   "nome": "Northrop Grumman",
+   "area": "USA",
+   "segnale": "incrocio_oro",
+   "descrizione": "Media 50 sopra media 200",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "NDAQ",
+   "nome": "Nasdaq, Inc.",
+   "area": "USA",
+   "segnale": "engulfing_ribasso",
+   "descrizione": "Engulfing ribassista",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "NCLH",
+   "nome": "Norwegian Cruise Line Holdings",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "MTD",
+   "nome": "Mettler Toledo",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "MT.AS",
+   "nome": "ArcelorMittal S.A.",
+   "area": "Europa",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "MSI",
+   "nome": "Motorola Solutions",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "MSI",
+   "nome": "Motorola Solutions",
+   "area": "USA",
+   "segnale": "rsi_esce_ipercomprato",
+   "descrizione": "RSI scende sotto 70",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "MSI",
+   "nome": "Motorola Solutions",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "MSI",
+   "nome": "Motorola Solutions",
+   "area": "USA",
+   "segnale": "stella_sera",
+   "descrizione": "Stella della sera",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "MRSH",
+   "nome": "Marsh McLennan",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "MNST",
+   "nome": "Monster Beverage",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "MNG.L",
+   "nome": "M&G plc",
+   "area": "Europa",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "MLM",
+   "nome": "Martin Marietta Materials",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "MAA",
+   "nome": "Mid-America Apartment Communities",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "MA",
+   "nome": "Mastercard",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "LYV",
+   "nome": "Live Nation Entertainment",
+   "area": "USA",
+   "segnale": "volume_vendita",
+   "descrizione": "Volume doppio in giornata negativa",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "LUV",
+   "nome": "Southwest Airlines",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "LULU",
+   "nome": "Lululemon Athletica",
+   "area": "USA",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "LOW",
+   "nome": "Lowe's",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "LOW",
+   "nome": "Lowe's",
+   "area": "USA",
+   "segnale": "martello",
+   "descrizione": "Candela martello",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "LOG.MC",
+   "nome": "Logista Integral, S.A.",
+   "area": "Europa",
+   "segnale": "martello",
+   "descrizione": "Candela martello",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "LNT",
+   "nome": "Alliant Energy",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "LNG",
+   "nome": "Cheniere Energy",
+   "area": "USA",
+   "segnale": "engulfing_ribasso",
+   "descrizione": "Engulfing ribassista",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "LDOS",
+   "nome": "Leidos",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "LAND.L",
+   "nome": "Land Securities Group Plc",
+   "area": "Europa",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "KO",
+   "nome": "Coca-Cola Company (The)",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "KMI",
+   "nome": "Kinder Morgan",
+   "area": "USA",
+   "segnale": "engulfing_ribasso",
+   "descrizione": "Engulfing ribassista",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "KLAC",
+   "nome": "KLA Corporation",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "KIM",
+   "nome": "Kimco Realty",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "JPM",
+   "nome": "JPMorgan Chase",
+   "area": "USA",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "JD.L",
+   "nome": "JD Sports Fashion Plc",
+   "area": "Europa",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "JBHT",
+   "nome": "J.B. Hunt",
+   "area": "USA",
+   "segnale": "stella_cadente",
+   "descrizione": "Candela stella cadente",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "IVZ",
+   "nome": "Invesco",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "INGA.AS",
+   "nome": "ING Groep N.V.",
+   "area": "Europa",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "INCY",
+   "nome": "Incyte",
+   "area": "USA",
+   "segnale": "martello",
+   "descrizione": "Candela martello",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "IMI.L",
+   "nome": "IMI plc",
+   "area": "Europa",
+   "segnale": "incrocio_oro",
+   "descrizione": "Media 50 sopra media 200",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "IMCD.AS",
+   "nome": "IMCD N.V.",
+   "area": "Europa",
+   "segnale": "stella_cadente",
+   "descrizione": "Candela stella cadente",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "IMB.L",
+   "nome": "Imperial Brands PLC",
+   "area": "Europa",
+   "segnale": "macd_su",
+   "descrizione": "MACD incrocia al rialzo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "III.L",
+   "nome": "3i Group Ord",
+   "area": "Europa",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "IFF",
+   "nome": "International Flavors & Fragrances",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "IEX",
+   "nome": "IDEX Corporation",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "ICE",
+   "nome": "Intercontinental Exchange",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "IBM",
+   "nome": "IBM",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "IBKR",
+   "nome": "Interactive Brokers",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "HWM",
+   "nome": "Howmet Aerospace",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "HWDN.L",
+   "nome": "Howden Joinery Group Plc",
+   "area": "Europa",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "HSIC",
+   "nome": "Henry Schein",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "HD",
+   "nome": "Home Depot (The)",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "GSK.L",
+   "nome": "GSK plc",
+   "area": "Europa",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "GSK.L",
+   "nome": "GSK plc",
+   "area": "Europa",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "GRF.MC",
+   "nome": "Grifols, S.A.",
+   "area": "Europa",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "GPN",
+   "nome": "Global Payments",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "GPC",
+   "nome": "Genuine Parts Company",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "GOOGL",
+   "nome": "Alphabet Inc. (Class A)",
+   "area": "USA",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "GOOG",
+   "nome": "Alphabet Inc. (Class C)",
+   "area": "USA",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "GNRC",
+   "nome": "Generac",
+   "area": "USA",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "GEN",
+   "nome": "Gen Digital",
+   "area": "USA",
+   "segnale": "rsi_esce_ipercomprato",
+   "descrizione": "RSI scende sotto 70",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "FRT",
+   "nome": "Federal Realty Investment Trust",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "FOX",
+   "nome": "Fox Corporation (Class B)",
+   "area": "USA",
+   "segnale": "volume_vendita",
+   "descrizione": "Volume doppio in giornata negativa",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "FERG",
+   "nome": "Ferguson Enterprises",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "FER.MC",
+   "nome": "Ferrovial N.V.",
+   "area": "Europa",
+   "segnale": "incrocio_oro",
+   "descrizione": "Media 50 sopra media 200",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "FDX",
+   "nome": "FedEx",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "FCX",
+   "nome": "Freeport-McMoRan",
+   "area": "USA",
+   "segnale": "volume_acquisto",
+   "descrizione": "Volume doppio in giornata positiva",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "FCX",
+   "nome": "Freeport-McMoRan",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "FAST",
+   "nome": "Fastenal",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "EXC",
+   "nome": "Exelon",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "ELV",
+   "nome": "Elevance Health",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "EIX",
+   "nome": "Edison International",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "ED",
+   "nome": "Consolidated Edison",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "ECL",
+   "nome": "Ecolab",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "ECL",
+   "nome": "Ecolab",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "EBAY",
+   "nome": "eBay Inc.",
+   "area": "USA",
+   "segnale": "martello",
+   "descrizione": "Candela martello",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "DUK",
+   "nome": "Duke Energy",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "DPLM.L",
+   "nome": "Diploma PLC",
+   "area": "Europa",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "DPLM.L",
+   "nome": "Diploma PLC",
+   "area": "Europa",
+   "segnale": "stella_cadente",
+   "descrizione": "Candela stella cadente",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "DLTR",
+   "nome": "Dollar Tree",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "DLR",
+   "nome": "Digital Realty",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "DIS",
+   "nome": "Walt Disney Company (The)",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "DE",
+   "nome": "Deere & Company",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "DCC.L",
+   "nome": "DCC Energy plc",
+   "area": "Europa",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "DCC.L",
+   "nome": "DCC Energy plc",
+   "area": "Europa",
+   "segnale": "stella_cadente",
+   "descrizione": "Candela stella cadente",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CVS",
+   "nome": "CVS Health",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CRM",
+   "nome": "Salesforce",
+   "area": "USA",
+   "segnale": "incrocio_morte",
+   "descrizione": "Media 50 sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CPRT",
+   "nome": "Copart",
+   "area": "USA",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CPAY",
+   "nome": "Corpay",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CPAY",
+   "nome": "Corpay",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "COO",
+   "nome": "Cooper Companies (The)",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CNP",
+   "nome": "CenterPoint Energy",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CNA.L",
+   "nome": "Centrica plc",
+   "area": "Europa",
+   "segnale": "stella_mattino",
+   "descrizione": "Stella del mattino",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CMS",
+   "nome": "CMS Energy",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CME",
+   "nome": "CME Group",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CIEN",
+   "nome": "Ciena",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CCL",
+   "nome": "Carnival Corporation",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CCL",
+   "nome": "Carnival Corporation",
+   "area": "USA",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CCH.L",
+   "nome": "Coca-Cola HBC AG",
+   "area": "Europa",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CBOE",
+   "nome": "Cboe Global Markets",
+   "area": "USA",
+   "segnale": "macd_su",
+   "descrizione": "MACD incrocia al rialzo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CASY",
+   "nome": "Casey's",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "CARR",
+   "nome": "Carrier Global",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "BXP",
+   "nome": "BXP, Inc.",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "BXP",
+   "nome": "BXP, Inc.",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "BX",
+   "nome": "Blackstone Inc.",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "BP.L",
+   "nome": "BP p.l.c.",
+   "area": "Europa",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "BKNG",
+   "nome": "Booking Holdings",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "BE",
+   "nome": "Bloom Energy",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "BALL",
+   "nome": "Ball Corporation",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "BAC",
+   "nome": "Bank of America",
+   "area": "USA",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "AUTO.L",
+   "nome": "Autotrader Group plc",
+   "area": "Europa",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "ARES",
+   "nome": "Ares Management",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "APP",
+   "nome": "AppLovin",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "APH",
+   "nome": "Amphenol",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "APA",
+   "nome": "APA Corporation",
+   "area": "USA",
+   "segnale": "engulfing_ribasso",
+   "descrizione": "Engulfing ribassista",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "AOS",
+   "nome": "A. O. Smith",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "AMGN",
+   "nome": "Amgen",
+   "area": "USA",
+   "segnale": "flusso_giu",
+   "descrizione": "Flusso di denaro (CMF) diventa negativo",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "AME",
+   "nome": "Ametek",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "ALO.PA",
+   "nome": "Alstom SA",
+   "area": "Europa",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "AKAM",
+   "nome": "Akamai Technologies",
+   "area": "USA",
+   "segnale": "rsi_esce_ipercomprato",
+   "descrizione": "RSI scende sotto 70",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "AEE",
+   "nome": "Ameren",
+   "area": "USA",
+   "segnale": "sotto_media200",
+   "descrizione": "Prezzo scende sotto media 200",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "ADSK",
+   "nome": "Autodesk",
+   "area": "USA",
+   "segnale": "macd_su",
+   "descrizione": "MACD incrocia al rialzo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "ADP",
+   "nome": "Automatic Data Processing",
+   "area": "USA",
+   "segnale": "stella_sera",
+   "descrizione": "Stella della sera",
+   "direzione": -1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "AD.AS",
+   "nome": "Koninklijke Ahold Delhaize N.V.",
+   "area": "Europa",
+   "segnale": "flusso_su",
+   "descrizione": "Flusso di denaro (CMF) diventa positivo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "AAL.L",
+   "nome": "Anglo American plc",
+   "area": "Europa",
+   "segnale": "macd_su",
+   "descrizione": "MACD incrocia al rialzo",
+   "direzione": 1
+  },
+  {
+   "data": "2026-12-31",
+   "ticker": "A",
+   "nome": "Agilent Technologies",
+   "area": "USA",
+   "segnale": "macd_giu",
+   "descrizione": "MACD incrocia al ribasso",
+   "direzione": -1
+  },
   {
    "data": "2026-12-30",
    "ticker": "ZBRA",
@@ -6362,1707 +8018,6 @@
    "area": "USA",
    "segnale": "stella_mattino",
    "descrizione": "Stella del mattino",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "XOM",
-   "nome": "ExxonMobil",
-   "area": "USA",
-   "segnale": "engulfing_rialzo",
-   "descrizione": "Engulfing rialzista",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "WTW",
-   "nome": "Willis Towers Watson",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "WMT",
-   "nome": "Walmart",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "VZ",
-   "nome": "Verizon",
-   "area": "USA",
-   "segnale": "massimo_52s",
-   "descrizione": "Nuovo massimo a 52 settimane",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "VRTX",
-   "nome": "Vertex Pharmaceuticals",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "VRSK",
-   "nome": "Verisk Analytics",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "VMRK",
-   "nome": "Vivmark Residential",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "V",
-   "nome": "Visa Inc.",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "USB",
-   "nome": "U.S. Bancorp",
-   "area": "USA",
-   "segnale": "incrocio_morte",
-   "descrizione": "Media 50 sotto media 200",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "URW.PA",
-   "nome": "Unibail-Rodamco-Westfield SE",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "UPS",
-   "nome": "United Parcel Service",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "UDR",
-   "nome": "UDR, Inc.",
-   "area": "USA",
-   "segnale": "incrocio_oro",
-   "descrizione": "Media 50 sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "UCG.MI",
-   "nome": "UniCredit S.p.A.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "UBER",
-   "nome": "Uber",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "UAL",
-   "nome": "United Airlines Holdings",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "TXT",
-   "nome": "Textron",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "TTE.PA",
-   "nome": "TotalEnergies SE",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "TTE.PA",
-   "nome": "TotalEnergies SE",
-   "area": "Europa",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "TT",
-   "nome": "Trane Technologies",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "TRE.MC",
-   "nome": "Técnicas Reunidas, S.A.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "TFC",
-   "nome": "Truist Financial",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SYY",
-   "nome": "Sysco",
-   "area": "USA",
-   "segnale": "stella_mattino",
-   "descrizione": "Stella del mattino",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "STLAM.MI",
-   "nome": "Stellantis N.V.",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SREN.SW",
-   "nome": "Swiss Re AG",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SRE",
-   "nome": "Sempra",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SPGI",
-   "nome": "S&P Global",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SNA",
-   "nome": "Snap-on",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SMIN.L",
-   "nome": "Smiths Group plc",
-   "area": "Europa",
-   "segnale": "massimo_52s",
-   "descrizione": "Nuovo massimo a 52 settimane",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SLHN.SW",
-   "nome": "Swiss Life Holding AG",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SKYD",
-   "nome": "Skydance",
-   "area": "USA",
-   "segnale": "rsi_esce_ipercomprato",
-   "descrizione": "RSI scende sotto 70",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SIKA.SW",
-   "nome": "Sika AG",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SIE.DE",
-   "nome": "Siemens Aktiengesellschaft",
-   "area": "Europa",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SIE.DE",
-   "nome": "Siemens Aktiengesellschaft",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SHL.DE",
-   "nome": "Siemens Healthineers AG",
-   "area": "Europa",
-   "segnale": "massimo_52s",
-   "descrizione": "Nuovo massimo a 52 settimane",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SBAC",
-   "nome": "SBA Communications",
-   "area": "USA",
-   "segnale": "stella_cadente",
-   "descrizione": "Candela stella cadente",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "SAF.PA",
-   "nome": "Safran SA",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "RWE.DE",
-   "nome": "RWE Aktiengesellschaft",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "RTX",
-   "nome": "RTX Corporation",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "RTO.L",
-   "nome": "Rentokil Initial plc",
-   "area": "Europa",
-   "segnale": "engulfing_rialzo",
-   "descrizione": "Engulfing rialzista",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ROVI.MC",
-   "nome": "Laboratorios Farmaceuticos Rovi, S.A.",
-   "area": "Europa",
-   "segnale": "rsi_esce_ipercomprato",
-   "descrizione": "RSI scende sotto 70",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ROP.SW",
-   "nome": "Roche Holding AG",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ROL",
-   "nome": "Rollins, Inc.",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ROL",
-   "nome": "Rollins, Inc.",
-   "area": "USA",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "REP.MC",
-   "nome": "Repsol, S.A.",
-   "area": "Europa",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "REL.L",
-   "nome": "RELX PLC",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "Q",
-   "nome": "Qnity Electronics",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PYPL",
-   "nome": "PayPal",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PSN.L",
-   "nome": "Persimmon Plc",
-   "area": "Europa",
-   "segnale": "stella_cadente",
-   "descrizione": "Candela stella cadente",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PRY.MI",
-   "nome": "Prysmian S.p.A.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PRU",
-   "nome": "Prudential Financial",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PNW",
-   "nome": "Pinnacle West Capital",
-   "area": "USA",
-   "segnale": "volume_vendita",
-   "descrizione": "Volume doppio in giornata negativa",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PNW",
-   "nome": "Pinnacle West Capital",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PNC",
-   "nome": "PNC Financial Services",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PLD",
-   "nome": "Prologis",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PIRC.MI",
-   "nome": "Pirelli & C. S.p.A.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PG",
-   "nome": "Procter & Gamble",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PEP",
-   "nome": "PepsiCo",
-   "area": "USA",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PEP",
-   "nome": "PepsiCo",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PEG",
-   "nome": "Public Service Enterprise Group",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "PEG",
-   "nome": "Public Service Enterprise Group",
-   "area": "USA",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "OKE",
-   "nome": "Oneok",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "OKE",
-   "nome": "Oneok",
-   "area": "USA",
-   "segnale": "engulfing_rialzo",
-   "descrizione": "Engulfing rialzista",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "NWG.L",
-   "nome": "NatWest Group plc",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "NTRS",
-   "nome": "Northern Trust",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "NSC",
-   "nome": "Norfolk Southern",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "NRG",
-   "nome": "NRG Energy",
-   "area": "USA",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "MUV2.DE",
-   "nome": "Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "MUV2.DE",
-   "nome": "Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München",
-   "area": "Europa",
-   "segnale": "massimo_52s",
-   "descrizione": "Nuovo massimo a 52 settimane",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "MTD",
-   "nome": "Mettler Toledo",
-   "area": "USA",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "MSFT",
-   "nome": "Microsoft",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "MRNA",
-   "nome": "Moderna",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "MRNA",
-   "nome": "Moderna",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "MRK.DE",
-   "nome": "Merck KGaA",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "MONC.MI",
-   "nome": "Moncler S.p.A.",
-   "area": "Europa",
-   "segnale": "rsi_esce_ipervenduto",
-   "descrizione": "RSI risale sopra 30",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "MNG.L",
-   "nome": "M&G plc",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "MLM",
-   "nome": "Martin Marietta Materials",
-   "area": "USA",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "MCO",
-   "nome": "Moody's Corporation",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "MB.MI",
-   "nome": "Mediobanca Banca di Credito Finanziario S.p.A.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "LUV",
-   "nome": "Southwest Airlines",
-   "area": "USA",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "LR.PA",
-   "nome": "Legrand SA",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "LOW",
-   "nome": "Lowe's",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "LOGN.SW",
-   "nome": "Logitech International S.A.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "LOG.MC",
-   "nome": "Logista Integral, S.A.",
-   "area": "Europa",
-   "segnale": "stella_mattino",
-   "descrizione": "Stella del mattino",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "LII",
-   "nome": "Lennox International",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "LEN",
-   "nome": "Lennar",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "KMI",
-   "nome": "Kinder Morgan",
-   "area": "USA",
-   "segnale": "engulfing_rialzo",
-   "descrizione": "Engulfing rialzista",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "KLAC",
-   "nome": "KLA Corporation",
-   "area": "USA",
-   "segnale": "engulfing_rialzo",
-   "descrizione": "Engulfing rialzista",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "JCI",
-   "nome": "Johnson Controls",
-   "area": "USA",
-   "segnale": "incrocio_morte",
-   "descrizione": "Media 50 sotto media 200",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "JCI",
-   "nome": "Johnson Controls",
-   "area": "USA",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "IVZ",
-   "nome": "Invesco",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "IRM",
-   "nome": "Iron Mountain",
-   "area": "USA",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "INVH",
-   "nome": "Invitation Homes",
-   "area": "USA",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "INVH",
-   "nome": "Invitation Homes",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "IMI.L",
-   "nome": "IMI plc",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "IMB.L",
-   "nome": "Imperial Brands PLC",
-   "area": "Europa",
-   "segnale": "stella_mattino",
-   "descrizione": "Stella del mattino",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ICG.L",
-   "nome": "ICG plc",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "IBE.MC",
-   "nome": "Iberdrola, S.A.",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "IAG.MC",
-   "nome": "International Consolidated Airlines Group S.A.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "HWM",
-   "nome": "Howmet Aerospace",
-   "area": "USA",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "HWDN.L",
-   "nome": "Howden Joinery Group Plc",
-   "area": "Europa",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "HUBB",
-   "nome": "Hubbell Incorporated",
-   "area": "USA",
-   "segnale": "engulfing_rialzo",
-   "descrizione": "Engulfing rialzista",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "HSBA.L",
-   "nome": "HSBC Holdings plc",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "HOLN.SW",
-   "nome": "Holcim AG",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "HLMA.L",
-   "nome": "Halma plc",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "HEI.DE",
-   "nome": "Heidelberg Materials AG",
-   "area": "Europa",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "HD",
-   "nome": "Home Depot (The)",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "HAS",
-   "nome": "Hasbro",
-   "area": "USA",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "GWW",
-   "nome": "W. W. Grainger",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "GLE.PA",
-   "nome": "Société Générale Société anonyme",
-   "area": "Europa",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "GLE.PA",
-   "nome": "Société Générale Société anonyme",
-   "area": "Europa",
-   "segnale": "stella_cadente",
-   "descrizione": "Candela stella cadente",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "GL",
-   "nome": "Globe Life",
-   "area": "USA",
-   "segnale": "rsi_esce_ipervenduto",
-   "descrizione": "RSI risale sopra 30",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "GDDY",
-   "nome": "GoDaddy",
-   "area": "USA",
-   "segnale": "engulfing_ribasso",
-   "descrizione": "Engulfing ribassista",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "GD",
-   "nome": "General Dynamics",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "FR.PA",
-   "nome": "Valeo SE",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "FITB",
-   "nome": "Fifth Third Bancorp",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "FITB",
-   "nome": "Fifth Third Bancorp",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "FFIV",
-   "nome": "F5, Inc.",
-   "area": "USA",
-   "segnale": "incrocio_morte",
-   "descrizione": "Media 50 sotto media 200",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "FDX",
-   "nome": "FedEx",
-   "area": "USA",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "FDX",
-   "nome": "FedEx",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "FDX",
-   "nome": "FedEx",
-   "area": "USA",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "FANG",
-   "nome": "Diamondback Energy",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "EXPE",
-   "nome": "Expedia Group",
-   "area": "USA",
-   "segnale": "incrocio_morte",
-   "descrizione": "Media 50 sotto media 200",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "EXO.AS",
-   "nome": "Exor N.V.",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "EXC",
-   "nome": "Exelon",
-   "area": "USA",
-   "segnale": "incrocio_oro",
-   "descrizione": "Media 50 sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ETR",
-   "nome": "Entergy",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ESS",
-   "nome": "Essex Property Trust",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "EOG",
-   "nome": "EOG Resources",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "EOAN.DE",
-   "nome": "E.ON SE",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ENG.MC",
-   "nome": "Enagás, S.A.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ENG.MC",
-   "nome": "Enagás, S.A.",
-   "area": "Europa",
-   "segnale": "engulfing_rialzo",
-   "descrizione": "Engulfing rialzista",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ELE.MC",
-   "nome": "Endesa, S.A.",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "DVN",
-   "nome": "Devon Energy",
-   "area": "USA",
-   "segnale": "engulfing_rialzo",
-   "descrizione": "Engulfing rialzista",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "DRI",
-   "nome": "Darden Restaurants",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "DOV",
-   "nome": "Dover Corporation",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "DLTR",
-   "nome": "Dollar Tree",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "DLTR",
-   "nome": "Dollar Tree",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "DHL.DE",
-   "nome": "DHL AG",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "DECK",
-   "nome": "Deckers Brands",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "DB1.DE",
-   "nome": "Deutsche Börse AG",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "COR",
-   "nome": "Cencora",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "CON.DE",
-   "nome": "Continental Aktiengesellschaft",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "CMCSA",
-   "nome": "Comcast",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "CLNX.MC",
-   "nome": "Cellnex Telecom, S.A.",
-   "area": "Europa",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "CHRW",
-   "nome": "C.H. Robinson",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "CHRW",
-   "nome": "C.H. Robinson",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "CFR.SW",
-   "nome": "Compagnie Financière Richemont SA",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "CFG",
-   "nome": "Citizens Financial Group",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "CDW",
-   "nome": "CDW Corporation",
-   "area": "USA",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "CDNS",
-   "nome": "Cadence Design Systems",
-   "area": "USA",
-   "segnale": "macd_giu",
-   "descrizione": "MACD incrocia al ribasso",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "CBRE",
-   "nome": "CBRE Group",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "CAH",
-   "nome": "Cardinal Health",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "CAH",
-   "nome": "Cardinal Health",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "C",
-   "nome": "Citigroup",
-   "area": "USA",
-   "segnale": "engulfing_rialzo",
-   "descrizione": "Engulfing rialzista",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "BXP",
-   "nome": "BXP, Inc.",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "BWY.L",
-   "nome": "Bellway p.l.c.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "BPE.MI",
-   "nome": "BPER Banca SpA",
-   "area": "Europa",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "BNY",
-   "nome": "BNY Mellon",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "BNY",
-   "nome": "BNY Mellon",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "BKR",
-   "nome": "Baker Hughes",
-   "area": "USA",
-   "segnale": "engulfing_rialzo",
-   "descrizione": "Engulfing rialzista",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "BKNG",
-   "nome": "Booking Holdings",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "BGN.MI",
-   "nome": "Banca Generali S.p.A.",
-   "area": "Europa",
-   "segnale": "stella_cadente",
-   "descrizione": "Candela stella cadente",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "BESI.AS",
-   "nome": "BE Semiconductor Industries N.V.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "BBVA.MC",
-   "nome": "Banco Bilbao Vizcaya Argentaria, S.A.",
-   "area": "Europa",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "BBVA.MC",
-   "nome": "Banco Bilbao Vizcaya Argentaria, S.A.",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "BAX",
-   "nome": "Baxter International",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "BAS.DE",
-   "nome": "BASF SE",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "AZO",
-   "nome": "AutoZone",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "AZM.MI",
-   "nome": "Azimut Holding S.p.A.",
-   "area": "Europa",
-   "segnale": "stella_cadente",
-   "descrizione": "Candela stella cadente",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "AXP",
-   "nome": "American Express",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "AV.L",
-   "nome": "Aviva plc",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ASRNL.AS",
-   "nome": "ASR Nederland N.V.",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "APO",
-   "nome": "Apollo Global Management",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "APO",
-   "nome": "Apollo Global Management",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ANTO.L",
-   "nome": "Antofagasta plc",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ANA.MC",
-   "nome": "Acciona, S.A.",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "AMP",
-   "nome": "Ameriprise Financial",
-   "area": "USA",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ALV.DE",
-   "nome": "Allianz SE",
-   "area": "Europa",
-   "segnale": "massimo_52s",
-   "descrizione": "Nuovo massimo a 52 settimane",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ALGN",
-   "nome": "Align Technology",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ALC.SW",
-   "nome": "Alcon Inc.",
-   "area": "Europa",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ALC.SW",
-   "nome": "Alcon Inc.",
-   "area": "Europa",
-   "segnale": "stella_cadente",
-   "descrizione": "Candela stella cadente",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "AKAM",
-   "nome": "Akamai Technologies",
-   "area": "USA",
-   "segnale": "rsi_esce_ipercomprato",
-   "descrizione": "RSI scende sotto 70",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "AIR.PA",
-   "nome": "Airbus SE",
-   "area": "Europa",
-   "segnale": "flusso_su",
-   "descrizione": "Flusso di denaro (CMF) diventa positivo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "AIG",
-   "nome": "American International Group",
-   "area": "USA",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "AIG",
-   "nome": "American International Group",
-   "area": "USA",
-   "segnale": "martello",
-   "descrizione": "Candela martello",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "AGN.AS",
-   "nome": "Aegon Ltd.",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ACX.MC",
-   "nome": "Acerinox, S.A.",
-   "area": "Europa",
-   "segnale": "sopra_media200",
-   "descrizione": "Prezzo torna sopra media 200",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ABN.AS",
-   "nome": "ABN AMRO Bank N.V.",
-   "area": "Europa",
-   "segnale": "macd_su",
-   "descrizione": "MACD incrocia al rialzo",
-   "direzione": 1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "ABBV",
-   "nome": "AbbVie",
-   "area": "USA",
-   "segnale": "flusso_giu",
-   "descrizione": "Flusso di denaro (CMF) diventa negativo",
-   "direzione": -1
-  },
-  {
-   "data": "2026-12-23",
-   "ticker": "AAL.L",
-   "nome": "Anglo American plc",
-   "area": "Europa",
-   "segnale": "volume_acquisto",
-   "descrizione": "Volume doppio in giornata positiva",
    "direzione": 1
   }
  ]
